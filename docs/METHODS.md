@@ -160,7 +160,4 @@ cover is also missing for about half of the countries in 2025.
 
 ## Sources
 
-- World Bank, World Development Indicators and Worldwide Governance Indicators: https://data.worldbank.org
-- ACLED, https://acleddata.com, via HDX: https://data.humdata.org/dataset/hdx-hapi-conflict-event (ACLED terms of use and attribution apply)
-- FAO food series, via World Development Indicators
-- IMF World Economic Outlook, via MetricsHour: https://metricshour.com
+Full list, with references to paste into the report: [DATA_SOURCES.md](DATA_SOURCES.md)

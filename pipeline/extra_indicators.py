@@ -5,7 +5,7 @@ Output: data/processed/extra_country_year.csv
 
     Governance : World Bank Worldwide Governance Indicators (API database 3), scale about -2.5 (weak) to +2.5 (strong)
     Food       : FAO series republished in World Bank WDI (API database 2)
-    Finance    : IMF World Economic Outlook / World Bank, via the MetricsHour compilation (Kaggle download)
+    Finance    : IMF World Economic Outlook / World Bank, via the MetricsHour compilation (metricshour.com)
 """
 from pathlib import Path
 
