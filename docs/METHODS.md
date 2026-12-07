@@ -68,8 +68,8 @@ The 3-point and 10% cut-offs are our design choices, not official definitions.
 - **Logistic regression:** a weighted sum of the features turned into a probability. Simple linear baseline.
 - **Random forest:** the average of 300 decision trees, each built on a random sample of the data.
 - **XGBoost (used by the system):** 200 small trees (depth 3) built one after another, each correcting the errors of the
-  ones before it. It captures combinations of factors and handles blank values. It was our planned model, and it had the
-  highest validation ROC-AUC of the three trained models.
+  ones before it. It captures combinations of factors and handles blank values. It was our planned model from the start.
+  On validation the three trained models were close (averages: logistic 0.783, XGBoost 0.775, random forest 0.759).
 - **SHAP (explanations):** splits each prediction into the contribution of each feature. The contributions add up exactly.
 
 *Example, Bolivia's forecast for 2026.* Starting point -1.19, plus all feature contributions +3.12, gives 1.93. Converting
@@ -103,6 +103,9 @@ ROC-AUC is the chance that a disrupted country is ranked above a non-disrupted o
 
 In plain words: XGBoost caught 106 of 132 disruptions (80%), and 44% of its alerts were correct.
 
+**Stability.** XGBoost uses some randomness, so we repeated it with 20 random seeds. Test ROC-AUC stayed between 0.830 and
+0.846 (average 0.839). Precision (0.37-0.53) and recall (0.72-0.96) vary more, because the alert cut-off moves.
+
 **Where the model adds value** (ROC-AUC on the same test rows):
 
 | Question | Naive | XGBoost | Difference (95% interval) |
@@ -115,18 +118,22 @@ In plain words: XGBoost caught 106 of 132 disruptions (80%), and 44% of its aler
 High inflation tends to continue, so a simple rule predicts it very well. The model is useful for the harder case:
 spotting trouble in countries that still look stable.
 
-**Does each dataset help?** (XGBoost, datasets added one at a time)
+**Does each dataset help?** (XGBoost, datasets added one at a time, average of 20 seeds)
 
 | Data used | Validation ROC-AUC | Test ROC-AUC |
 |---|---|---|
-| Economy | 0.755 | 0.834 |
-| + debt and current account | 0.798 | 0.836 |
-| + governance | 0.788 | 0.844 |
-| + food | 0.790 | 0.852 |
-| + unrest (full model) | 0.798 | 0.838 |
+| Economy | 0.768 | 0.834 |
+| + debt and current account | 0.788 | 0.832 |
+| + governance | 0.789 | 0.845 |
+| + food | 0.782 | 0.844 |
+| + unrest (full model) | 0.775 | 0.839 |
 
-Economic data does most of the work. The other datasets change the result only slightly, and unrest data did not give a
-clear improvement. One likely reason is that ACLED covered only about 60-75 countries before 2018.
+Economic data does most of the work. Debt and governance add a little. Food and unrest data did not improve the result.
+One likely reason for unrest is that ACLED covered only about 60-75 countries before 2018.
+
+**Tried and not adopted: foreign reserves, import cover and external debt.** We decided in advance to keep them only if they
+helped in both 2014-2018 and 2020-2021. They helped in 2020-2021 (ROC-AUC +0.016) but not in 2014-2018 (-0.001). Import
+cover is also missing for about half of the countries in 2025.
 
 ## 7. Limitations
 
@@ -144,8 +151,8 @@ clear improvement. One likely reason is that ACLED covered only about 60-75 coun
 
 ## 8. Questions to be ready for
 
-- **Why XGBoost if random forest scored higher on the test?** We chose before testing, using validation. Switching
-  afterwards would be picking a winner with the answers in hand. The gap (0.850 vs 0.838) is small next to the uncertainty.
+- **Why XGBoost if random forest scored higher on the test?** XGBoost was our planned model, chosen before testing.
+  Switching afterwards would be picking a winner with the answers in hand. The gap (0.850 vs 0.838) is small next to the uncertainty.
 - **Why not a random train/test split?** It would let the model learn from 2023 to "predict" 2022.
 - **Isn't it just predicting inflation?** Partly, and we measured it (section 6). Where inflation is still low, the naive
   rule is near a coin flip (0.55) and the model reaches 0.71.
