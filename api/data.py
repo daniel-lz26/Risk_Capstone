@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data" / "processed"
 ART = ROOT / "model" / "artifacts"
 HISTORY_FEATURES = ["unrest", "unrest_per_m", "fatalities", "gdp_growth", "inflation", "trade_pct_gdp"]
-SCORE_UNITS = "percentage-point growth shortfall"
+SCORE_UNITS = "log-odds of a disruption next year"
 
 # Records helper function
 def records(df: pd.DataFrame) -> list[dict]:

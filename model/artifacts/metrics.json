@@ -1,118 +1,124 @@
 {
   "classification": {
+    "naive_inflation": {
+      "val": {
+        "n": 336,
+        "positives": 94,
+        "roc_auc": 0.848,
+        "pr_auc": 0.76,
+        "precision": 0.718,
+        "recall": 0.596,
+        "f1": 0.651,
+        "brier": null,
+        "threshold": 6.1
+      },
+      "test": {
+        "n": 504,
+        "positives": 132,
+        "roc_auc": 0.8,
+        "pr_auc": 0.731,
+        "precision": 0.422,
+        "recall": 0.758,
+        "f1": 0.542,
+        "brier": null,
+        "threshold": 6.1,
+        "roc_auc_ci95": [
+          0.73,
+          0.856
+        ]
+      }
+    },
     "logistic": {
       "val": {
-        "n": 42,
-        "positives": 9,
-        "roc_auc": 0.438,
-        "pr_auc": 0.294,
-        "precision": 0.214,
-        "recall": 0.333,
-        "f1": 0.261
+        "n": 336,
+        "positives": 94,
+        "roc_auc": 0.783,
+        "pr_auc": 0.642,
+        "precision": 0.489,
+        "recall": 0.691,
+        "f1": 0.573,
+        "brier": 0.157,
+        "threshold": 0.206
       },
       "test": {
-        "n": 46,
-        "positives": 10,
-        "roc_auc": 0.414,
-        "pr_auc": 0.195,
-        "precision": 0.158,
-        "recall": 0.3,
-        "f1": 0.207
+        "n": 504,
+        "positives": 132,
+        "roc_auc": 0.833,
+        "pr_auc": 0.677,
+        "precision": 0.367,
+        "recall": 0.947,
+        "f1": 0.529,
+        "brier": 0.158,
+        "threshold": 0.206,
+        "roc_auc_ci95": [
+          0.783,
+          0.872
+        ]
       }
     },
     "random_forest": {
       "val": {
-        "n": 42,
-        "positives": 9,
-        "roc_auc": 0.424,
-        "pr_auc": 0.207,
-        "precision": 0.15,
-        "recall": 0.333,
-        "f1": 0.207
+        "n": 336,
+        "positives": 94,
+        "roc_auc": 0.771,
+        "pr_auc": 0.689,
+        "precision": 0.735,
+        "recall": 0.532,
+        "f1": 0.617,
+        "brier": 0.148,
+        "threshold": 0.32
       },
       "test": {
-        "n": 46,
-        "positives": 10,
-        "roc_auc": 0.644,
-        "pr_auc": 0.315,
-        "precision": 0.25,
-        "recall": 0.6,
-        "f1": 0.353
+        "n": 504,
+        "positives": 132,
+        "roc_auc": 0.85,
+        "pr_auc": 0.735,
+        "precision": 0.512,
+        "recall": 0.795,
+        "f1": 0.623,
+        "brier": 0.134,
+        "threshold": 0.32,
+        "roc_auc_ci95": [
+          0.798,
+          0.892
+        ]
       }
     },
     "xgboost": {
       "val": {
-        "n": 42,
-        "positives": 9,
-        "roc_auc": 0.407,
-        "pr_auc": 0.194,
-        "precision": 0.214,
-        "recall": 0.333,
-        "f1": 0.261
+        "n": 336,
+        "positives": 94,
+        "roc_auc": 0.798,
+        "pr_auc": 0.701,
+        "precision": 0.732,
+        "recall": 0.553,
+        "f1": 0.63,
+        "brier": 0.142,
+        "threshold": 0.349
       },
       "test": {
-        "n": 46,
-        "positives": 10,
-        "roc_auc": 0.564,
-        "pr_auc": 0.274,
-        "precision": 0.261,
-        "recall": 0.6,
-        "f1": 0.364
-      }
-    }
-  },
-  "regression": {
-    "ridge": {
-      "val": {
-        "n": 42,
-        "mae": 4.668,
-        "r2": -0.221
-      },
-      "test": {
-        "n": 46,
-        "mae": 3.356,
-        "r2": -0.79
-      }
-    },
-    "random_forest": {
-      "val": {
-        "n": 42,
-        "mae": 4.717,
-        "r2": -0.174
-      },
-      "test": {
-        "n": 46,
-        "mae": 3.46,
-        "r2": -0.325
-      }
-    },
-    "xgboost": {
-      "val": {
-        "n": 42,
-        "mae": 5.015,
-        "r2": -0.286
-      },
-      "test": {
-        "n": 46,
-        "mae": 4.004,
-        "r2": -0.5
+        "n": 504,
+        "positives": 132,
+        "roc_auc": 0.838,
+        "pr_auc": 0.7,
+        "precision": 0.442,
+        "recall": 0.803,
+        "f1": 0.57,
+        "brier": 0.157,
+        "threshold": 0.349,
+        "roc_auc_ci95": [
+          0.788,
+          0.877
+        ]
       }
     }
   },
   "split": {
-    "train": 115,
-    "val": 42,
-    "test": 46,
-    "forecast": 24
+    "train": 1354,
+    "val": 336,
+    "test": 504
   },
   "features": [
-    "unrest_per_m",
-    "fatalities_per_m",
-    "violent_per_m",
-    "riot_share",
-    "unrest_yoy",
-    "violent_events_yoy",
-    "fatalities_yoy",
     "gdp_growth",
     "inflation",
     "trade_pct_gdp",
@@ -125,11 +131,171 @@
     "inflation_vol3",
     "gdp_growth_lag1",
     "inflation_lag1",
-    "trade_pct_gdp_lag1",
     "export_growth_lag1",
-    "manuf_pct_gdp_lag1",
-    "fdi_pct_gdp_lag1",
-    "log_gdp_pc_lag1",
-    "unemployment_lag1"
+    "unemployment_lag1",
+    "gov_debt",
+    "current_account",
+    "pol_stability",
+    "gov_effectiveness",
+    "rule_of_law",
+    "food_prod_growth",
+    "undernourishment",
+    "food_import_share",
+    "unrest_per_m",
+    "violent_per_m",
+    "fatalities_per_m",
+    "unrest_yoy",
+    "violent_events_yoy",
+    "fatalities_yoy"
+  ],
+  "feature_groups": {
+    "economy": [
+      "gdp_growth",
+      "inflation",
+      "trade_pct_gdp",
+      "export_growth",
+      "manuf_pct_gdp",
+      "fdi_pct_gdp",
+      "log_gdp_pc",
+      "unemployment",
+      "gdp_growth_vol3",
+      "inflation_vol3",
+      "gdp_growth_lag1",
+      "inflation_lag1",
+      "export_growth_lag1",
+      "unemployment_lag1"
+    ],
+    "finance": [
+      "gov_debt",
+      "current_account"
+    ],
+    "governance": [
+      "pol_stability",
+      "gov_effectiveness",
+      "rule_of_law"
+    ],
+    "food": [
+      "food_prod_growth",
+      "undernourishment",
+      "food_import_share"
+    ],
+    "unrest": [
+      "unrest_per_m",
+      "violent_per_m",
+      "fatalities_per_m",
+      "unrest_yoy",
+      "violent_events_yoy",
+      "fatalities_yoy"
+    ]
+  },
+  "threshold": 0.349,
+  "brier_base_rate": 0.195,
+  "test_breakdown_roc_auc": {
+    "growth_drop_only": {
+      "n": 504,
+      "positives": 60,
+      "naive_inflation": 0.536,
+      "logistic": 0.648,
+      "random_forest": 0.644,
+      "xgboost": 0.666
+    },
+    "high_inflation_only": {
+      "n": 504,
+      "positives": 89,
+      "naive_inflation": 0.953,
+      "logistic": 0.916,
+      "random_forest": 0.942,
+      "xgboost": 0.912
+    },
+    "new_disruptions_inflation_now_under_10": {
+      "n": 375,
+      "positives": 48,
+      "naive_inflation": 0.546,
+      "logistic": 0.711,
+      "random_forest": 0.724,
+      "xgboost": 0.713
+    },
+    "asia_pacific": {
+      "n": 69,
+      "positives": 13,
+      "naive_inflation": 0.9,
+      "logistic": 0.93,
+      "random_forest": 0.878,
+      "xgboost": 0.905
+    }
+  },
+  "xgboost_gain_over_naive_roc_auc": {
+    "all_test_rows": {
+      "gain": 0.037,
+      "ci95": [
+        -0.001,
+        0.083
+      ]
+    },
+    "growth_drop_only": {
+      "gain": 0.131,
+      "ci95": [
+        0.071,
+        0.2
+      ]
+    },
+    "high_inflation_only": {
+      "gain": -0.041,
+      "ci95": [
+        -0.064,
+        -0.019
+      ]
+    },
+    "new_disruptions_inflation_now_under_10": {
+      "gain": 0.167,
+      "ci95": [
+        0.069,
+        0.261
+      ]
+    },
+    "asia_pacific": {
+      "gain": 0.005,
+      "ci95": [
+        -0.085,
+        0.103
+      ]
+    }
+  },
+  "ablation_xgboost": {
+    "+ economy": {
+      "val_roc_auc": 0.755,
+      "test_roc_auc": 0.834
+    },
+    "+ finance": {
+      "val_roc_auc": 0.798,
+      "test_roc_auc": 0.836
+    },
+    "+ governance": {
+      "val_roc_auc": 0.788,
+      "test_roc_auc": 0.844
+    },
+    "+ food": {
+      "val_roc_auc": 0.79,
+      "test_roc_auc": 0.852
+    },
+    "+ unrest": {
+      "val_roc_auc": 0.798,
+      "test_roc_auc": 0.838
+    }
+  },
+  "xgboost_test_if_covid_kept": {
+    "n": 504,
+    "positives": 132,
+    "roc_auc": 0.812,
+    "pr_auc": 0.703,
+    "precision": 0.326,
+    "recall": 0.932,
+    "f1": 0.483,
+    "brier": 0.228,
+    "threshold": 0.349
+  },
+  "no_forecast_missing_data": [
+    "Eritrea",
+    "Syria"
   ]
 }

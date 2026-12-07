@@ -80,7 +80,7 @@
 <body>
 <header>
   <h1>SentinX</h1>
-  <p>Supply-chain disruption early warning · Asia-Pacific prototype · ACLED unrest + World Bank macro → XGBoost + SHAP</p>
+  <p>Supply-chain disruption early warning · Worldwide · ACLED unrest, World Bank economy and governance, IMF debt, FAO food → XGBoost + SHAP</p>
 </header>
 <main>
   <section class="card">
@@ -91,7 +91,7 @@
 
   <section class="card">
     <h2>Country ranking</h2>
-    <p class="sub">Sorted by fragility score. Alert = P(disruption next year) ≥ 0.5.</p>
+    <p class="sub">Sorted by fragility score. Score = 100 × modelled chance of a disruption next year. <span id="thr"></span></p>
     <div class="scroll"><table id="rank"><thead><tr>
       <th>Country</th><th class="num">Score</th><th class="num">P(alert)</th><th>Alert</th>
     </tr></thead><tbody></tbody></table></div>
@@ -104,22 +104,22 @@
       <div class="kpis" id="kpis"></div>
     </div>
     <div class="trend-grid">
-      <div><p class="sub">Fragility score over time</p><div id="trend-score" class="plot" style="height:260px"></div></div>
-      <div><p class="sub">Civil unrest (protests + riots) per million people</p><div id="trend-unrest" class="plot" style="height:260px"></div></div>
+      <div><p class="sub">Fragility score over time (each year predicted using only earlier data)</p><div id="trend-score" class="plot" style="height:260px"></div></div>
+      <div><p class="sub">Demonstrations per million people</p><div id="trend-unrest" class="plot" style="height:260px"></div></div>
     </div>
   </section>
 
   <section class="card">
     <h2>Score drivers</h2>
-    <p class="sub" id="drivers-sub">Top SHAP contributions for the latest year (percentage points of growth shortfall).</p>
+    <p class="sub" id="drivers-sub">Top SHAP contributions for the latest year (log-odds).</p>
     <div id="drivers" class="plot" style="height:280px"></div>
   </section>
 
   <section class="card">
     <h2>Model metrics</h2>
-    <p class="sub">Temporal holdout: train ≤2019 · test 2022–23. Preliminary: small sample.</p>
-    <table id="metrics"><thead><tr><th>Model</th><th class="num">Alert ROC-AUC</th><th class="num">Alert F1</th><th class="num">Score MAE</th></tr></thead><tbody></tbody></table>
-    <p class="note">Validation (2020–21) numbers in <code>/metrics</code>.</p>
+    <p class="sub">Tested on 2022–24, years the models never saw. 0.5 = coin flip, 1 = perfect.</p>
+    <table id="metrics"><thead><tr><th>Model</th><th class="num">ROC-AUC</th><th class="num">New disruptions*</th><th class="num">F1</th></tr></thead><tbody></tbody></table>
+    <p class="note">*ROC-AUC for countries whose inflation is still 10% or lower. Full report in <code>/metrics</code>.</p>
   </section>
 </main>
 
@@ -130,7 +130,10 @@ const get = p => fetch(API + p).then(r => { if (!r.ok) throw new Error(`${p}: ${
 const fmt = (v, d = 1) => v == null ? "–" : Number(v).toFixed(d);
 const NICE = {
   unrest_per_m: "Unrest per million", fatalities_per_m: "Fatalities per million", violent_per_m: "Violent events per million",
-  riot_share: "Riot share of unrest", unrest_yoy: "Unrest YoY change", violent_events_yoy: "Violence YoY change",
+  gov_debt: "Government debt % GDP", current_account: "Current account % GDP", pol_stability: "Political stability",
+  gov_effectiveness: "Government effectiveness", rule_of_law: "Rule of law", food_prod_growth: "Food production growth %",
+  undernourishment: "Undernourishment %", food_import_share: "Food share of imports %",
+  unrest_yoy: "Unrest YoY change", violent_events_yoy: "Violence YoY change",
   fatalities_yoy: "Fatalities YoY change", gdp_growth: "GDP growth %", inflation: "Inflation %",
   trade_pct_gdp: "Trade % GDP", export_growth: "Export growth %", manuf_pct_gdp: "Manufacturing % GDP",
   fdi_pct_gdp: "FDI % GDP", log_gdp_pc: "log GDP per capita", unemployment: "Unemployment %",
@@ -166,7 +169,7 @@ function drawMap() {
                 tickfont: { color: css("--text-secondary") }, titlefont: { color: css("--text-secondary") } },
   }], baseLayout({
     margin: { l: 0, r: 0, t: 0, b: 0 },
-    geo: { projection: { type: "natural earth" }, lonaxis: { range: [58, 182] }, lataxis: { range: [-50, 56] },
+    geo: { projection: { type: "natural earth" }, lataxis: { range: [-58, 85] },
            showframe: false, showcoastlines: false, showland: true, landcolor: css("--grid"),
            showcountries: true, countrycolor: css("--surface-1"), bgcolor: "rgba(0,0,0,0)", showocean: false },
   }), CFG);
@@ -191,7 +194,7 @@ async function select(iso3) {
   const [hist, drv] = await Promise.all([get(`/countries/${iso3}/history`), get(`/countries/${iso3}/attribution?top=5`)]);
   const h = hist.history, last = h[h.length - 1];
   document.getElementById("kpis").innerHTML = `
-    <div class="kpi"><div class="v">${fmt(last.fragility_score)}</div><div class="l">Fragility score (${last.year})</div></div>
+    <div class="kpi"><div class="v">${fmt(last.fragility_score)}</div><div class="l">Fragility score for ${last.year + 1}</div></div>
     <div class="kpi"><div class="v">${fmt(last.alert_prob, 2)}</div><div class="l">P(disruption next yr)</div></div>
     <div class="kpi"><div class="v">${last.alert ? "⚠ Alert" : "No alert"}</div><div class="l">Alert status</div></div>`;
 
@@ -209,23 +212,25 @@ async function select(iso3) {
   const lo = Math.min(0, ...ds.map(d => d.shap)), hi = Math.max(0, ...ds.map(d => d.shap)), pad = (hi - lo) * 0.18 || 0.5;
   const xr = [lo < 0 ? lo - pad : 0, hi > 0 ? hi + pad : 0];
   document.getElementById("drivers-sub").textContent =
-    `${hist.country}, ${drv.year}: top SHAP contributions (pp of growth shortfall). Red raises risk, blue lowers it.`;
+    `${hist.country}, ${drv.year}: top SHAP contributions (log-odds). Red raises risk, blue lowers it.`;
   Plotly.react("drivers", [{
     type: "bar", orientation: "h", y: ds.map(d => nice(d.feature)), x: ds.map(d => d.shap),
     marker: { color: ds.map(d => d.shap >= 0 ? css("--up") : css("--down")), line: { width: 0 } },
     text: ds.map(d => (d.shap >= 0 ? "+" : "") + d.shap.toFixed(2)), textposition: "outside", cliponaxis: false,
     textfont: { color: css("--text-secondary") },
     customdata: ds.map(d => d.value == null ? "n/a" : d.value.toFixed(2)),
-    hovertemplate: "<b>%{y}</b><br>value %{customdata}<br>SHAP %{x:+.2f} pp<extra></extra>",
+    hovertemplate: "<b>%{y}</b><br>value %{customdata}<br>SHAP %{x:+.2f}<extra></extra>",
   }], baseLayout({ margin: { l: 190, r: 48, t: 4, b: 30 }, bargap: 0.35,
                    xaxis: { ...baseLayout().xaxis, zeroline: true, zerolinecolor: css("--text-muted"), range: xr } }), CFG);
 }
 
 function drawMetrics(m) {
-  const rows = [["Logistic / Ridge", "logistic", "ridge"], ["Random Forest", "random_forest", "random_forest"], ["XGBoost", "xgboost", "xgboost"]];
-  document.querySelector("#metrics tbody").innerHTML = rows.map(([label, c, r]) => {
-    const ct = m.classification[c].test, rt = m.regression[r].test;
-    return `<tr><td>${label}</td><td class="num">${fmt(ct.roc_auc, 2)}</td><td class="num">${fmt(ct.f1, 2)}</td><td class="num">${fmt(rt.mae, 2)}</td></tr>`;
+  const rows = [["Naive: current inflation", "naive_inflation"], ["Logistic regression", "logistic"],
+                ["Random forest", "random_forest"], ["XGBoost (used)", "xgboost"]];
+  const fresh = m.test_breakdown_roc_auc.new_disruptions_inflation_now_under_10;
+  document.querySelector("#metrics tbody").innerHTML = rows.map(([label, k]) => {
+    const t = m.classification[k].test;
+    return `<tr><td>${label}</td><td class="num">${fmt(t.roc_auc, 2)}</td><td class="num">${fmt(fresh[k], 2)}</td><td class="num">${fmt(t.f1, 2)}</td></tr>`;
   }).join("");
 }
 
@@ -237,7 +242,8 @@ async function init() {
     sel.innerHTML = countries.map(c => `<option value="${c.iso3}">${c.country}</option>`).join("");
     sel.onchange = () => select(sel.value);
     document.getElementById("map-sub").textContent =
-      `Fragility score (0–100) for the ${lat[0]?.year} forecast. ${lat.filter(d => d.alert).length} of ${lat.length} countries on alert. Click a country.`;
+      `Fragility score (0–100) for ${lat[0]?.year + 1}, from ${lat[0]?.year} data. ${lat.filter(d => d.alert).length} of ${lat.length} countries on alert. Click a country.`;
+    document.getElementById("thr").textContent = `Alert at ${Math.round(metrics.threshold * 100)} or higher.`;
     drawMap(); drawMetrics(metrics);
     await select(lat[0].iso3);
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { drawMap(); select(selected); });

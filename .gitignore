@@ -225,3 +225,6 @@ data/raw/acled/*.xlsx
 data/raw/metricshour/
 data/raw/worldbank/*.zip
 dashboard/node_modules/
+
+# worldwide ACLED yearly files from HDX (~370 MB, re-download with pipeline/download_acled_hdx.py)
+data/raw/acled_hdx/

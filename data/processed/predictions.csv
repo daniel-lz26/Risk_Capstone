@@ -1,258 +1,2683 @@
-iso3,country,year,is_forecast_row,fragility_raw_pp,fragility_score,alert_prob,alert
-AFG,Afghanistan,2017,False,1.035,10.4,0.0751,0
-AFG,Afghanistan,2018,False,0.976,9.8,0.179,0
-AFG,Afghanistan,2019,False,4.38,43.8,0.8895,1
-AFG,Afghanistan,2020,False,18.949,100.0,0.9263,1
-AFG,Afghanistan,2021,False,1.728,17.3,0.9583,1
-AFG,Afghanistan,2022,False,0.716,7.2,0.1559,0
-AFG,Afghanistan,2023,False,-0.067,0.0,0.0282,0
-AFG,Afghanistan,2024,False,0.435,4.4,0.2656,0
-AFG,Afghanistan,2025,True,6.041,60.4,0.0443,0
-AUS,Australia,2021,False,0.135,1.4,0.0179,0
-AUS,Australia,2022,False,0.658,6.6,0.0295,0
-AUS,Australia,2023,False,1.737,17.4,0.0542,0
-AUS,Australia,2024,False,1.916,19.2,0.2015,0
-AUS,Australia,2025,True,2.145,21.4,0.2066,0
-BGD,Bangladesh,2010,False,6.771,67.7,0.8999,1
-BGD,Bangladesh,2011,False,-0.112,0.0,0.015,0
-BGD,Bangladesh,2012,False,0.024,0.2,0.0117,0
-BGD,Bangladesh,2013,False,1.599,16.0,0.1796,0
-BGD,Bangladesh,2014,False,0.153,1.5,0.0441,0
-BGD,Bangladesh,2015,False,0.406,4.1,0.0469,0
-BGD,Bangladesh,2016,False,0.117,1.2,0.01,0
-BGD,Bangladesh,2017,False,0.542,5.4,0.0385,0
-BGD,Bangladesh,2018,False,0.511,5.1,0.122,0
-BGD,Bangladesh,2019,False,2.876,28.8,0.9439,1
-BGD,Bangladesh,2020,False,0.91,9.1,0.0805,0
-BGD,Bangladesh,2021,False,0.51,5.1,0.1,0
-BGD,Bangladesh,2022,False,0.578,5.8,0.0808,0
-BGD,Bangladesh,2023,False,1.928,19.3,0.9201,1
-BGD,Bangladesh,2024,False,2.172,21.7,0.1686,0
-BGD,Bangladesh,2025,True,1.25,12.5,0.1095,0
-CHN,China,2018,False,1.297,13.0,0.0326,0
-CHN,China,2019,False,2.71,27.1,0.8608,1
-CHN,China,2020,False,0.612,6.1,0.0869,0
-CHN,China,2021,False,1.09,10.9,0.017,0
-CHN,China,2022,False,0.332,3.3,0.0802,0
-CHN,China,2023,False,0.798,8.0,0.1769,0
-CHN,China,2024,False,0.882,8.8,0.1514,0
-CHN,China,2025,True,2.166,21.7,0.4598,0
-IDN,Indonesia,2015,False,0.74,7.4,0.0172,0
-IDN,Indonesia,2016,False,0.44,4.4,0.022,0
-IDN,Indonesia,2017,False,0.495,5.0,0.066,0
-IDN,Indonesia,2018,False,1.511,15.1,0.2442,0
-IDN,Indonesia,2019,False,5.15,51.5,0.9267,1
-IDN,Indonesia,2020,False,0.349,3.5,0.0291,0
-IDN,Indonesia,2021,False,0.448,4.5,0.0709,0
-IDN,Indonesia,2022,False,0.513,5.1,0.0772,0
-IDN,Indonesia,2023,False,1.132,11.3,0.11,0
-IDN,Indonesia,2024,False,0.719,7.2,0.0796,0
-IDN,Indonesia,2025,True,2.308,23.1,0.6064,1
-IND,India,2016,False,0.691,6.9,0.0087,0
-IND,India,2017,False,1.602,16.0,0.1546,0
-IND,India,2018,False,3.476,34.8,0.9655,1
-IND,India,2019,False,7.006,70.1,0.897,1
-IND,India,2020,False,0.1,1.0,0.0299,0
-IND,India,2021,False,-0.551,0.0,0.0221,0
-IND,India,2022,False,1.088,10.9,0.1224,0
-IND,India,2023,False,1.429,14.3,0.1866,0
-IND,India,2024,False,0.462,4.6,0.0371,0
-IND,India,2025,True,0.827,8.3,0.0927,0
-JPN,Japan,2018,False,0.754,7.5,0.105,0
-JPN,Japan,2019,False,3.542,35.4,0.8563,1
-JPN,Japan,2020,False,0.009,0.1,0.0292,0
-JPN,Japan,2021,False,0.287,2.9,0.0256,0
-JPN,Japan,2022,False,0.622,6.2,0.0878,0
-JPN,Japan,2023,False,1.591,15.9,0.0573,0
-JPN,Japan,2024,False,0.842,8.4,0.1743,0
-JPN,Japan,2025,True,1.5,15.0,0.0548,0
-KHM,Cambodia,2010,False,5.894,58.9,0.1408,0
-KHM,Cambodia,2011,False,-0.643,0.0,0.0033,0
-KHM,Cambodia,2012,False,-0.096,0.0,0.0038,0
-KHM,Cambodia,2013,False,0.16,1.6,0.0123,0
-KHM,Cambodia,2014,False,0.702,7.0,0.1151,0
-KHM,Cambodia,2015,False,-0.138,0.0,0.0139,0
-KHM,Cambodia,2016,False,1.154,11.5,0.0874,0
-KHM,Cambodia,2017,False,-0.131,0.0,0.0208,0
-KHM,Cambodia,2018,False,2.105,21.0,0.2397,0
-KHM,Cambodia,2019,False,9.692,96.9,0.8554,1
-KHM,Cambodia,2020,False,1.914,19.1,0.1351,0
-KHM,Cambodia,2021,False,-0.15,0.0,0.0095,0
-KHM,Cambodia,2022,False,-0.114,0.0,0.0078,0
-KHM,Cambodia,2023,False,0.2,2.0,0.0345,0
-KHM,Cambodia,2024,False,0.573,5.7,0.029,0
-KHM,Cambodia,2025,True,1.128,11.3,0.0567,0
-KOR,South Korea,2018,False,0.695,7.0,0.0216,0
-KOR,South Korea,2019,False,3.21,32.1,0.9021,1
-KOR,South Korea,2020,False,0.505,5.1,0.0894,0
-KOR,South Korea,2021,False,-0.069,0.0,0.0632,0
-KOR,South Korea,2022,False,0.746,7.5,0.021,0
-KOR,South Korea,2023,False,1.608,16.1,0.1404,0
-KOR,South Korea,2024,False,1.317,13.2,0.1145,0
-KOR,South Korea,2025,True,1.337,13.4,0.1479,0
-LAO,Laos,2011,False,-0.353,0.0,0.0204,0
-LAO,Laos,2012,False,0.582,5.8,0.0384,0
-LAO,Laos,2013,False,0.357,3.6,0.0435,0
-LAO,Laos,2014,False,0.219,2.2,0.0299,0
-LAO,Laos,2015,False,0.997,10.0,0.1321,0
-LAO,Laos,2016,False,0.601,6.0,0.1152,0
-LAO,Laos,2017,False,0.851,8.5,0.0567,0
-LAO,Laos,2018,False,0.903,9.0,0.2234,0
-LAO,Laos,2019,False,4.082,40.8,0.9397,1
-LAO,Laos,2020,False,0.719,7.2,0.2072,0
-LAO,Laos,2021,False,0.075,0.8,0.877,1
-LAO,Laos,2022,False,0.587,5.9,0.9518,1
-LAO,Laos,2023,False,0.505,5.1,0.9312,1
-LAO,Laos,2024,False,0.209,2.1,0.2575,0
-LAO,Laos,2025,True,1.011,10.1,0.8108,1
-LKA,Sri Lanka,2010,False,6.841,68.4,0.0993,0
-LKA,Sri Lanka,2011,False,0.385,3.8,0.1291,0
-LKA,Sri Lanka,2012,False,3.0,30.0,0.8998,1
-LKA,Sri Lanka,2013,False,1.578,15.8,0.1538,0
-LKA,Sri Lanka,2014,False,0.932,9.3,0.0596,0
-LKA,Sri Lanka,2015,False,1.094,10.9,0.1801,0
-LKA,Sri Lanka,2016,False,1.399,14.0,0.2184,0
-LKA,Sri Lanka,2017,False,1.693,16.9,0.2164,0
-LKA,Sri Lanka,2018,False,4.635,46.3,0.9398,1
-LKA,Sri Lanka,2019,False,5.531,55.3,0.9552,1
-LKA,Sri Lanka,2020,False,0.097,1.0,0.0223,0
-LKA,Sri Lanka,2021,False,4.15,41.5,0.8883,1
-LKA,Sri Lanka,2022,False,0.162,1.6,0.9234,1
-LKA,Sri Lanka,2023,False,-0.144,0.0,0.0969,0
-LKA,Sri Lanka,2024,False,-0.244,0.0,0.0208,0
-LKA,Sri Lanka,2025,True,0.878,8.8,0.1197,0
-MDV,Maldives,2020,False,0.504,5.0,0.0795,0
-MDV,Maldives,2021,False,-0.143,0.0,0.0275,0
-MDV,Maldives,2022,False,3.359,33.6,0.0419,0
-MDV,Maldives,2023,False,13.35,100.0,0.9019,1
-MDV,Maldives,2024,False,1.179,11.8,0.1116,0
-MDV,Maldives,2025,True,4.249,42.5,0.213,0
-MMR,Myanmar,2010,False,5.556,55.6,0.1617,0
-MMR,Myanmar,2011,False,0.88,8.8,0.0764,0
-MMR,Myanmar,2012,False,0.201,2.0,0.0173,0
-MMR,Myanmar,2013,False,0.912,9.1,0.0495,0
-MMR,Myanmar,2014,False,0.981,9.8,0.0265,0
-MMR,Myanmar,2015,False,1.428,14.3,0.0732,0
-MMR,Myanmar,2016,False,1.034,10.3,0.0757,0
-MMR,Myanmar,2017,False,0.316,3.2,0.074,0
-MMR,Myanmar,2018,False,1.4,14.0,0.1227,0
-MMR,Myanmar,2019,False,13.35,100.0,0.9058,1
-MMR,Myanmar,2020,False,10.235,100.0,0.9063,1
-MMR,Myanmar,2021,False,0.587,5.9,0.1076,0
-MMR,Myanmar,2022,False,0.379,3.8,0.1584,0
-MMR,Myanmar,2023,False,1.024,10.2,0.1529,0
-MMR,Myanmar,2024,False,2.36,23.6,0.9075,1
-MMR,Myanmar,2025,True,2.894,28.9,0.7098,1
-MNG,Mongolia,2018,False,0.219,2.2,0.019,0
-MNG,Mongolia,2019,False,8.666,86.7,0.9635,1
-MNG,Mongolia,2020,False,0.916,9.2,0.2216,0
-MNG,Mongolia,2021,False,0.748,7.5,0.958,1
-MNG,Mongolia,2022,False,-0.303,0.0,0.9347,1
-MNG,Mongolia,2023,False,0.075,0.8,0.0362,0
-MNG,Mongolia,2024,False,0.479,4.8,0.1083,0
-MNG,Mongolia,2025,True,1.258,12.6,0.3155,0
-MYS,Malaysia,2018,False,1.187,11.9,0.0489,0
-MYS,Malaysia,2019,False,6.046,60.5,0.8505,1
-MYS,Malaysia,2020,False,0.245,2.4,0.0289,0
-MYS,Malaysia,2021,False,-0.125,0.0,0.0292,0
-MYS,Malaysia,2022,False,-0.208,0.0,0.0132,0
-MYS,Malaysia,2023,False,0.795,8.0,0.0259,0
-MYS,Malaysia,2024,False,0.401,4.0,0.0277,0
-MYS,Malaysia,2025,True,3.038,30.4,0.6026,1
-NPL,Nepal,2010,False,6.933,69.3,0.288,0
-NPL,Nepal,2011,False,0.165,1.6,0.0106,0
-NPL,Nepal,2012,False,0.786,7.9,0.0245,0
-NPL,Nepal,2013,False,0.937,9.4,0.1192,0
-NPL,Nepal,2014,False,0.213,2.1,0.0282,0
-NPL,Nepal,2015,False,3.829,38.3,0.9306,1
-NPL,Nepal,2016,False,-0.037,0.0,0.0117,0
-NPL,Nepal,2017,False,0.014,0.1,0.0283,0
-NPL,Nepal,2018,False,1.028,10.3,0.146,0
-NPL,Nepal,2019,False,7.327,73.3,0.8962,1
-NPL,Nepal,2020,False,0.894,8.9,0.068,0
-NPL,Nepal,2021,False,-0.638,0.0,0.011,0
-NPL,Nepal,2022,False,0.787,7.9,0.0599,0
-NPL,Nepal,2023,False,0.806,8.1,0.1428,0
-NPL,Nepal,2024,False,0.984,9.8,0.0714,0
-NPL,Nepal,2025,True,6.405,64.1,0.4314,0
-NZL,New Zealand,2021,False,0.073,0.7,0.0377,0
-NZL,New Zealand,2022,False,1.187,11.9,0.1411,0
-NZL,New Zealand,2023,False,1.78,17.8,0.8377,1
-NZL,New Zealand,2024,False,1.336,13.4,0.1175,0
-NZL,New Zealand,2025,True,1.123,11.2,0.0938,0
-PAK,Pakistan,2010,False,6.128,61.3,0.9552,1
-PAK,Pakistan,2011,False,0.077,0.8,0.0454,0
-PAK,Pakistan,2012,False,0.691,6.9,0.1485,0
-PAK,Pakistan,2013,False,-0.031,0.0,0.0266,0
-PAK,Pakistan,2014,False,0.257,2.6,0.1681,0
-PAK,Pakistan,2015,False,0.689,6.9,0.0301,0
-PAK,Pakistan,2016,False,0.219,2.2,0.0184,0
-PAK,Pakistan,2017,False,0.642,6.4,0.1049,0
-PAK,Pakistan,2018,False,2.237,22.4,0.9138,1
-PAK,Pakistan,2019,False,4.477,44.8,0.9627,1
-PAK,Pakistan,2020,False,0.113,1.1,0.1708,0
-PAK,Pakistan,2021,False,0.489,4.9,0.926,1
-PAK,Pakistan,2022,False,2.731,27.3,0.985,1
-PAK,Pakistan,2023,False,1.047,10.5,0.9446,1
-PAK,Pakistan,2024,False,0.331,3.3,0.4052,0
-PAK,Pakistan,2025,True,2.744,27.4,0.3362,0
-PHL,Philippines,2016,False,0.816,8.2,0.0343,0
-PHL,Philippines,2017,False,1.676,16.8,0.0207,0
-PHL,Philippines,2018,False,1.141,11.4,0.1158,0
-PHL,Philippines,2019,False,12.367,100.0,0.8135,1
-PHL,Philippines,2020,False,0.536,5.4,0.0922,0
-PHL,Philippines,2021,False,-0.445,0.0,0.0287,0
-PHL,Philippines,2022,False,0.343,3.4,0.0322,0
-PHL,Philippines,2023,False,2.505,25.0,0.4371,0
-PHL,Philippines,2024,False,1.106,11.1,0.0391,0
-PHL,Philippines,2025,True,1.762,17.6,0.3118,0
-PNG,Papua New Guinea,2021,False,0.184,1.8,0.0541,0
-PNG,Papua New Guinea,2022,False,0.245,2.4,0.1287,0
-PNG,Papua New Guinea,2023,False,0.741,7.4,0.2028,0
-PNG,Papua New Guinea,2024,False,0.674,6.7,0.0998,0
-PNG,Papua New Guinea,2025,True,2.907,29.1,0.0682,0
-PRK,North Korea,2018,False,7.085,70.9,0.1059,0
-PRK,North Korea,2019,False,7.058,70.6,0.1248,0
-PRK,North Korea,2020,False,7.252,72.5,0.0566,0
-PRK,North Korea,2021,False,9.354,93.5,0.0772,0
-PRK,North Korea,2022,False,8.384,83.8,0.1397,0
-PRK,North Korea,2023,False,7.071,70.7,0.1,0
-PRK,North Korea,2024,False,6.684,66.8,0.1004,0
-PRK,North Korea,2025,True,6.967,69.7,0.1562,0
-THA,Thailand,2010,False,7.031,70.3,0.0208,0
-THA,Thailand,2011,False,0.361,3.6,0.0569,0
-THA,Thailand,2012,False,1.072,10.7,0.0217,0
-THA,Thailand,2013,False,2.156,21.6,0.0254,0
-THA,Thailand,2014,False,1.362,13.6,0.0893,0
-THA,Thailand,2015,False,0.338,3.4,0.0137,0
-THA,Thailand,2016,False,0.311,3.1,0.0402,0
-THA,Thailand,2017,False,0.582,5.8,0.0443,0
-THA,Thailand,2018,False,1.928,19.3,0.1063,0
-THA,Thailand,2019,False,6.593,65.9,0.8881,1
-THA,Thailand,2020,False,0.383,3.8,0.0088,0
-THA,Thailand,2021,False,0.441,4.4,0.0228,0
-THA,Thailand,2022,False,0.624,6.2,0.0352,0
-THA,Thailand,2023,False,1.253,12.5,0.1314,0
-THA,Thailand,2024,False,0.235,2.4,0.0292,0
-THA,Thailand,2025,True,1.398,14.0,0.313,0
-TLS,East Timor,2021,False,39.567,100.0,0.9215,1
-TLS,East Timor,2022,False,23.081,100.0,0.9138,1
-TLS,East Timor,2023,False,0.437,4.4,0.0496,0
-TLS,East Timor,2024,False,-0.359,0.0,0.04,0
-TLS,East Timor,2025,True,-0.767,0.0,0.0218,0
-VNM,Vietnam,2010,False,6.938,69.4,0.9466,1
-VNM,Vietnam,2011,False,0.782,7.8,0.1062,0
-VNM,Vietnam,2012,False,0.881,8.8,0.0669,0
-VNM,Vietnam,2013,False,-0.299,0.0,0.0373,0
-VNM,Vietnam,2014,False,0.055,0.5,0.0196,0
-VNM,Vietnam,2015,False,1.284,12.8,0.0827,0
-VNM,Vietnam,2016,False,-0.089,0.0,0.0304,0
-VNM,Vietnam,2017,False,0.086,0.9,0.0414,0
-VNM,Vietnam,2018,False,0.439,4.4,0.1185,0
-VNM,Vietnam,2019,False,2.848,28.5,0.8539,1
-VNM,Vietnam,2020,False,1.941,19.4,0.9138,1
-VNM,Vietnam,2021,False,-0.028,0.0,0.0835,0
-VNM,Vietnam,2022,False,0.637,6.4,0.0185,0
-VNM,Vietnam,2023,False,1.557,15.6,0.2216,0
-VNM,Vietnam,2024,False,0.227,2.3,0.05,0
-VNM,Vietnam,2025,True,0.889,8.9,0.1539,0
+iso3,country,year,is_forecast_row,alert_prob,fragility_score,alert
+AFG,Afghanistan,2010,False,,,
+AFG,Afghanistan,2011,False,,,
+AFG,Afghanistan,2012,False,,,
+AFG,Afghanistan,2013,False,,,
+AFG,Afghanistan,2014,False,0.1822,18.2,0.0
+AFG,Afghanistan,2015,False,0.318,31.8,0.0
+AFG,Afghanistan,2016,False,0.3741,37.4,1.0
+AFG,Afghanistan,2017,False,0.2021,20.2,0.0
+AFG,Afghanistan,2018,False,0.1684,16.8,0.0
+AFG,Afghanistan,2019,False,0.3657,36.6,1.0
+AFG,Afghanistan,2020,False,0.4485,44.8,1.0
+AFG,Afghanistan,2021,False,0.3321,33.2,0.0
+AFG,Afghanistan,2022,False,0.6307,63.1,1.0
+AFG,Afghanistan,2023,False,0.3481,34.8,0.0
+AFG,Afghanistan,2024,False,0.3133,31.3,0.0
+AFG,Afghanistan,2025,True,0.4535,45.4,1.0
+AGO,Angola,2010,False,,,
+AGO,Angola,2011,False,,,
+AGO,Angola,2012,False,,,
+AGO,Angola,2013,False,,,
+AGO,Angola,2014,False,0.0366,3.7,0.0
+AGO,Angola,2015,False,0.0983,9.8,0.0
+AGO,Angola,2016,False,0.5886,58.9,1.0
+AGO,Angola,2017,False,0.7736,77.4,1.0
+AGO,Angola,2018,False,0.627,62.7,1.0
+AGO,Angola,2019,False,0.8185,81.8,1.0
+AGO,Angola,2020,False,0.8734,87.3,1.0
+AGO,Angola,2021,False,0.8696,87.0,1.0
+AGO,Angola,2022,False,0.9034,90.3,1.0
+AGO,Angola,2023,False,0.5244,52.4,1.0
+AGO,Angola,2024,False,0.9362,93.6,1.0
+AGO,Angola,2025,True,0.9168,91.7,1.0
+ALB,Albania,2010,False,,,
+ALB,Albania,2011,False,,,
+ALB,Albania,2012,False,,,
+ALB,Albania,2013,False,,,
+ALB,Albania,2014,False,0.0087,0.9,0.0
+ALB,Albania,2015,False,0.0244,2.4,0.0
+ALB,Albania,2016,False,0.0156,1.6,0.0
+ALB,Albania,2017,False,0.1108,11.1,0.0
+ALB,Albania,2018,False,0.1064,10.6,0.0
+ALB,Albania,2019,False,0.0303,3.0,0.0
+ALB,Albania,2020,False,0.1427,14.3,0.0
+ALB,Albania,2021,False,0.1027,10.3,0.0
+ALB,Albania,2022,False,0.6553,65.5,1.0
+ALB,Albania,2023,False,0.1747,17.5,0.0
+ALB,Albania,2024,False,0.0448,4.5,0.0
+ALB,Albania,2025,True,0.0211,2.1,0.0
+ARE,United Arab Emirates,2010,False,,,
+ARE,United Arab Emirates,2011,False,,,
+ARE,United Arab Emirates,2012,False,,,
+ARE,United Arab Emirates,2013,False,,,
+ARE,United Arab Emirates,2014,False,0.1797,18.0,0.0
+ARE,United Arab Emirates,2015,False,0.0416,4.2,0.0
+ARE,United Arab Emirates,2016,False,0.0515,5.1,0.0
+ARE,United Arab Emirates,2017,False,0.3282,32.8,0.0
+ARE,United Arab Emirates,2018,False,0.056,5.6,0.0
+ARE,United Arab Emirates,2019,False,0.02,2.0,0.0
+ARE,United Arab Emirates,2020,False,0.0567,5.7,0.0
+ARE,United Arab Emirates,2021,False,0.0243,2.4,0.0
+ARE,United Arab Emirates,2022,False,0.4559,45.6,1.0
+ARE,United Arab Emirates,2023,False,0.1814,18.1,0.0
+ARE,United Arab Emirates,2024,False,0.0887,8.9,0.0
+ARE,United Arab Emirates,2025,True,0.0593,5.9,0.0
+ARG,Argentina,2010,False,,,
+ARG,Argentina,2011,False,,,
+ARG,Argentina,2012,False,,,
+ARG,Argentina,2013,False,,,
+ARG,Argentina,2017,False,0.6287,62.9,1.0
+ARG,Argentina,2018,False,0.9278,92.8,1.0
+ARG,Argentina,2019,False,0.8623,86.2,1.0
+ARG,Argentina,2020,False,0.9211,92.1,1.0
+ARG,Argentina,2021,False,0.9197,92.0,1.0
+ARG,Argentina,2022,False,0.9352,93.5,1.0
+ARG,Argentina,2023,False,0.9716,97.2,1.0
+ARG,Argentina,2024,False,0.9661,96.6,1.0
+ARG,Argentina,2025,True,0.94,94.0,1.0
+ARM,Armenia,2010,False,,,
+ARM,Armenia,2011,False,,,
+ARM,Armenia,2012,False,,,
+ARM,Armenia,2013,False,,,
+ARM,Armenia,2014,False,0.0478,4.8,0.0
+ARM,Armenia,2015,False,0.036,3.6,0.0
+ARM,Armenia,2016,False,0.0151,1.5,0.0
+ARM,Armenia,2017,False,0.0386,3.9,0.0
+ARM,Armenia,2018,False,0.3245,32.4,0.0
+ARM,Armenia,2019,False,0.0599,6.0,0.0
+ARM,Armenia,2020,False,0.2998,30.0,0.0
+ARM,Armenia,2021,False,0.1348,13.5,0.0
+ARM,Armenia,2022,False,0.6941,69.4,1.0
+ARM,Armenia,2023,False,0.3042,30.4,0.0
+ARM,Armenia,2024,False,0.0772,7.7,0.0
+ARM,Armenia,2025,True,0.2902,29.0,0.0
+AUS,Australia,2010,False,,,
+AUS,Australia,2011,False,,,
+AUS,Australia,2012,False,,,
+AUS,Australia,2013,False,,,
+AUS,Australia,2014,False,0.0304,3.0,0.0
+AUS,Australia,2015,False,0.0487,4.9,0.0
+AUS,Australia,2016,False,0.0621,6.2,0.0
+AUS,Australia,2017,False,0.1265,12.6,0.0
+AUS,Australia,2018,False,0.0663,6.6,0.0
+AUS,Australia,2019,False,0.0253,2.5,0.0
+AUS,Australia,2020,False,0.0233,2.3,0.0
+AUS,Australia,2021,False,0.0441,4.4,0.0
+AUS,Australia,2022,False,0.142,14.2,0.0
+AUS,Australia,2023,False,0.0868,8.7,0.0
+AUS,Australia,2024,False,0.1038,10.4,0.0
+AUS,Australia,2025,True,0.0473,4.7,0.0
+AUT,Austria,2010,False,,,
+AUT,Austria,2011,False,,,
+AUT,Austria,2012,False,,,
+AUT,Austria,2013,False,,,
+AUT,Austria,2014,False,0.012,1.2,0.0
+AUT,Austria,2015,False,0.0151,1.5,0.0
+AUT,Austria,2016,False,0.0173,1.7,0.0
+AUT,Austria,2017,False,0.0361,3.6,0.0
+AUT,Austria,2018,False,0.0206,2.1,0.0
+AUT,Austria,2019,False,0.0124,1.2,0.0
+AUT,Austria,2020,False,0.1236,12.4,0.0
+AUT,Austria,2021,False,0.1085,10.8,0.0
+AUT,Austria,2022,False,0.7324,73.2,1.0
+AUT,Austria,2023,False,0.1295,13.0,0.0
+AUT,Austria,2024,False,0.1243,12.4,0.0
+AUT,Austria,2025,True,0.0461,4.6,0.0
+AZE,Azerbaijan,2010,False,,,
+AZE,Azerbaijan,2011,False,,,
+AZE,Azerbaijan,2012,False,,,
+AZE,Azerbaijan,2013,False,,,
+AZE,Azerbaijan,2014,False,0.1185,11.8,0.0
+AZE,Azerbaijan,2015,False,0.0779,7.8,0.0
+AZE,Azerbaijan,2016,False,0.5847,58.5,1.0
+AZE,Azerbaijan,2017,False,0.3327,33.3,0.0
+AZE,Azerbaijan,2018,False,0.042,4.2,0.0
+AZE,Azerbaijan,2019,False,0.0532,5.3,0.0
+AZE,Azerbaijan,2020,False,0.156,15.6,0.0
+AZE,Azerbaijan,2021,False,0.1506,15.1,0.0
+AZE,Azerbaijan,2022,False,0.5249,52.5,1.0
+AZE,Azerbaijan,2023,False,0.1759,17.6,0.0
+AZE,Azerbaijan,2024,False,0.0773,7.7,0.0
+AZE,Azerbaijan,2025,True,0.1268,12.7,0.0
+BDI,Burundi,2010,False,,,
+BDI,Burundi,2011,False,,,
+BDI,Burundi,2012,False,,,
+BDI,Burundi,2013,False,,,
+BDI,Burundi,2014,False,0.1526,15.3,0.0
+BDI,Burundi,2015,False,0.093,9.3,0.0
+BDI,Burundi,2016,False,0.201,20.1,0.0
+BDI,Burundi,2017,False,0.554,55.4,1.0
+BDI,Burundi,2018,False,0.1001,10.0,0.0
+BDI,Burundi,2019,False,0.0664,6.6,0.0
+BDI,Burundi,2020,False,0.2725,27.3,0.0
+BDI,Burundi,2021,False,0.3207,32.1,0.0
+BDI,Burundi,2022,False,0.621,62.1,1.0
+BDI,Burundi,2023,False,0.9018,90.2,1.0
+BDI,Burundi,2024,False,0.8854,88.5,1.0
+BDI,Burundi,2025,True,0.8472,84.7,1.0
+BEL,Belgium,2010,False,,,
+BEL,Belgium,2011,False,,,
+BEL,Belgium,2012,False,,,
+BEL,Belgium,2013,False,,,
+BEL,Belgium,2014,False,0.0182,1.8,0.0
+BEL,Belgium,2015,False,0.0093,0.9,0.0
+BEL,Belgium,2016,False,0.0157,1.6,0.0
+BEL,Belgium,2017,False,0.043,4.3,0.0
+BEL,Belgium,2018,False,0.0459,4.6,0.0
+BEL,Belgium,2019,False,0.0144,1.4,0.0
+BEL,Belgium,2020,False,0.0437,4.4,0.0
+BEL,Belgium,2021,False,0.044,4.4,0.0
+BEL,Belgium,2022,False,0.7951,79.5,1.0
+BEL,Belgium,2023,False,0.0601,6.0,0.0
+BEL,Belgium,2024,False,0.0929,9.3,0.0
+BEL,Belgium,2025,True,0.0224,2.2,0.0
+BEN,Benin,2010,False,,,
+BEN,Benin,2011,False,,,
+BEN,Benin,2012,False,,,
+BEN,Benin,2013,False,,,
+BEN,Benin,2014,False,0.0714,7.1,0.0
+BEN,Benin,2015,False,0.2664,26.6,0.0
+BEN,Benin,2016,False,0.0264,2.6,0.0
+BEN,Benin,2017,False,0.0263,2.6,0.0
+BEN,Benin,2018,False,0.0306,3.1,0.0
+BEN,Benin,2019,False,0.0377,3.8,0.0
+BEN,Benin,2020,False,0.1646,16.5,0.0
+BEN,Benin,2021,False,0.0313,3.1,0.0
+BEN,Benin,2022,False,0.0443,4.4,0.0
+BEN,Benin,2023,False,0.0433,4.3,0.0
+BEN,Benin,2024,False,0.0324,3.2,0.0
+BEN,Benin,2025,True,0.0446,4.5,0.0
+BFA,Burkina Faso,2010,False,,,
+BFA,Burkina Faso,2011,False,,,
+BFA,Burkina Faso,2012,False,,,
+BFA,Burkina Faso,2013,False,,,
+BFA,Burkina Faso,2014,False,0.0239,2.4,0.0
+BFA,Burkina Faso,2015,False,0.0325,3.2,0.0
+BFA,Burkina Faso,2016,False,0.0215,2.2,0.0
+BFA,Burkina Faso,2017,False,0.0334,3.3,0.0
+BFA,Burkina Faso,2018,False,0.0579,5.8,0.0
+BFA,Burkina Faso,2019,False,0.0262,2.6,0.0
+BFA,Burkina Faso,2020,False,0.0297,3.0,0.0
+BFA,Burkina Faso,2021,False,0.1035,10.4,0.0
+BFA,Burkina Faso,2022,False,0.5266,52.7,1.0
+BFA,Burkina Faso,2023,False,0.0485,4.9,0.0
+BFA,Burkina Faso,2024,False,0.1225,12.2,0.0
+BFA,Burkina Faso,2025,True,0.0352,3.5,0.0
+BGD,Bangladesh,2010,False,,,
+BGD,Bangladesh,2011,False,,,
+BGD,Bangladesh,2012,False,,,
+BGD,Bangladesh,2013,False,,,
+BGD,Bangladesh,2014,False,0.0294,2.9,0.0
+BGD,Bangladesh,2015,False,0.0619,6.2,0.0
+BGD,Bangladesh,2016,False,0.0178,1.8,0.0
+BGD,Bangladesh,2017,False,0.0318,3.2,0.0
+BGD,Bangladesh,2018,False,0.0314,3.1,0.0
+BGD,Bangladesh,2019,False,0.0538,5.4,0.0
+BGD,Bangladesh,2020,False,0.0896,9.0,0.0
+BGD,Bangladesh,2021,False,0.0931,9.3,0.0
+BGD,Bangladesh,2022,False,0.2058,20.6,0.0
+BGD,Bangladesh,2023,False,0.1805,18.0,0.0
+BGD,Bangladesh,2024,False,0.4352,43.5,1.0
+BGD,Bangladesh,2025,True,0.2045,20.4,0.0
+BGR,Bulgaria,2010,False,,,
+BGR,Bulgaria,2011,False,,,
+BGR,Bulgaria,2012,False,,,
+BGR,Bulgaria,2013,False,,,
+BGR,Bulgaria,2014,False,0.0308,3.1,0.0
+BGR,Bulgaria,2015,False,0.0217,2.2,0.0
+BGR,Bulgaria,2016,False,0.0399,4.0,0.0
+BGR,Bulgaria,2017,False,0.0305,3.0,0.0
+BGR,Bulgaria,2018,False,0.0338,3.4,0.0
+BGR,Bulgaria,2019,False,0.0737,7.4,0.0
+BGR,Bulgaria,2020,False,0.1132,11.3,0.0
+BGR,Bulgaria,2021,False,0.1695,17.0,0.0
+BGR,Bulgaria,2022,False,0.8562,85.6,1.0
+BGR,Bulgaria,2023,False,0.2507,25.1,0.0
+BGR,Bulgaria,2024,False,0.0808,8.1,0.0
+BGR,Bulgaria,2025,True,0.1333,13.3,0.0
+BHR,Bahrain,2010,False,,,
+BHR,Bahrain,2011,False,,,
+BHR,Bahrain,2012,False,,,
+BHR,Bahrain,2013,False,,,
+BHR,Bahrain,2014,False,0.1408,14.1,0.0
+BHR,Bahrain,2015,False,0.035,3.5,0.0
+BHR,Bahrain,2016,False,0.0146,1.5,0.0
+BHR,Bahrain,2017,False,0.0152,1.5,0.0
+BHR,Bahrain,2018,False,0.0525,5.2,0.0
+BHR,Bahrain,2019,False,0.036,3.6,0.0
+BHR,Bahrain,2020,False,0.1331,13.3,0.0
+BHR,Bahrain,2021,False,0.0103,1.0,0.0
+BHR,Bahrain,2022,False,0.2597,26.0,0.0
+BHR,Bahrain,2023,False,0.0203,2.0,0.0
+BHR,Bahrain,2024,False,0.0187,1.9,0.0
+BHR,Bahrain,2025,True,0.012,1.2,0.0
+BIH,Bosnia and Herzegovina,2010,False,,,
+BIH,Bosnia and Herzegovina,2011,False,,,
+BIH,Bosnia and Herzegovina,2012,False,,,
+BIH,Bosnia and Herzegovina,2013,False,,,
+BIH,Bosnia and Herzegovina,2014,False,0.0315,3.2,0.0
+BIH,Bosnia and Herzegovina,2015,False,0.0158,1.6,0.0
+BIH,Bosnia and Herzegovina,2016,False,0.0169,1.7,0.0
+BIH,Bosnia and Herzegovina,2017,False,0.0247,2.5,0.0
+BIH,Bosnia and Herzegovina,2018,False,0.0629,6.3,0.0
+BIH,Bosnia and Herzegovina,2019,False,0.0373,3.7,0.0
+BIH,Bosnia and Herzegovina,2020,False,0.0995,10.0,0.0
+BIH,Bosnia and Herzegovina,2021,False,0.0529,5.3,0.0
+BIH,Bosnia and Herzegovina,2022,False,0.8761,87.6,1.0
+BIH,Bosnia and Herzegovina,2023,False,0.2691,26.9,0.0
+BIH,Bosnia and Herzegovina,2024,False,0.0809,8.1,0.0
+BIH,Bosnia and Herzegovina,2025,True,0.0907,9.1,0.0
+BLR,Belarus,2010,False,,,
+BLR,Belarus,2011,False,,,
+BLR,Belarus,2012,False,,,
+BLR,Belarus,2013,False,,,
+BLR,Belarus,2014,False,0.7468,74.7,1.0
+BLR,Belarus,2015,False,0.5473,54.7,1.0
+BLR,Belarus,2016,False,0.6476,64.8,1.0
+BLR,Belarus,2017,False,0.091,9.1,0.0
+BLR,Belarus,2018,False,0.0502,5.0,0.0
+BLR,Belarus,2019,False,0.0433,4.3,0.0
+BLR,Belarus,2020,False,0.0507,5.1,0.0
+BLR,Belarus,2021,False,0.071,7.1,0.0
+BLR,Belarus,2022,False,0.4435,44.4,1.0
+BLR,Belarus,2023,False,0.1892,18.9,0.0
+BLR,Belarus,2024,False,0.1749,17.5,0.0
+BLR,Belarus,2025,True,0.134,13.4,0.0
+BOL,Bolivia,2010,False,,,
+BOL,Bolivia,2011,False,,,
+BOL,Bolivia,2012,False,,,
+BOL,Bolivia,2013,False,,,
+BOL,Bolivia,2014,False,0.0243,2.4,0.0
+BOL,Bolivia,2015,False,0.1254,12.5,0.0
+BOL,Bolivia,2016,False,0.1138,11.4,0.0
+BOL,Bolivia,2017,False,0.1129,11.3,0.0
+BOL,Bolivia,2018,False,0.0791,7.9,0.0
+BOL,Bolivia,2019,False,0.081,8.1,0.0
+BOL,Bolivia,2020,False,0.1716,17.2,0.0
+BOL,Bolivia,2021,False,0.1482,14.8,0.0
+BOL,Bolivia,2022,False,0.3251,32.5,0.0
+BOL,Bolivia,2023,False,0.0365,3.6,0.0
+BOL,Bolivia,2024,False,0.0951,9.5,0.0
+BOL,Bolivia,2025,True,0.8727,87.3,1.0
+BRA,Brazil,2010,False,,,
+BRA,Brazil,2011,False,,,
+BRA,Brazil,2012,False,,,
+BRA,Brazil,2013,False,,,
+BRA,Brazil,2014,False,0.0595,5.9,0.0
+BRA,Brazil,2015,False,0.4406,44.1,1.0
+BRA,Brazil,2016,False,0.4412,44.1,1.0
+BRA,Brazil,2017,False,0.0999,10.0,0.0
+BRA,Brazil,2018,False,0.1495,15.0,0.0
+BRA,Brazil,2019,False,0.0991,9.9,0.0
+BRA,Brazil,2020,False,0.1306,13.1,0.0
+BRA,Brazil,2021,False,0.2477,24.8,0.0
+BRA,Brazil,2022,False,0.4628,46.3,1.0
+BRA,Brazil,2023,False,0.1763,17.6,0.0
+BRA,Brazil,2024,False,0.0787,7.9,0.0
+BRA,Brazil,2025,True,0.0744,7.4,0.0
+BTN,Bhutan,2010,False,,,
+BTN,Bhutan,2011,False,,,
+BTN,Bhutan,2012,False,,,
+BTN,Bhutan,2013,False,,,
+BTN,Bhutan,2014,False,0.3434,34.3,0.0
+BTN,Bhutan,2015,False,0.2205,22.0,0.0
+BTN,Bhutan,2016,False,0.078,7.8,0.0
+BTN,Bhutan,2017,False,0.2585,25.8,0.0
+BTN,Bhutan,2018,False,0.1002,10.0,0.0
+BTN,Bhutan,2019,False,0.0693,6.9,0.0
+BTN,Bhutan,2020,False,0.444,44.4,1.0
+BTN,Bhutan,2021,False,0.1068,10.7,0.0
+BTN,Bhutan,2022,False,0.3318,33.2,0.0
+BTN,Bhutan,2023,False,0.1281,12.8,0.0
+BTN,Bhutan,2024,False,0.1339,13.4,0.0
+BTN,Bhutan,2025,True,0.4002,40.0,1.0
+BWA,Botswana,2010,False,,,
+BWA,Botswana,2011,False,,,
+BWA,Botswana,2012,False,,,
+BWA,Botswana,2013,False,,,
+BWA,Botswana,2014,False,0.1675,16.8,0.0
+BWA,Botswana,2015,False,0.2139,21.4,0.0
+BWA,Botswana,2016,False,0.1208,12.1,0.0
+BWA,Botswana,2017,False,0.3649,36.5,1.0
+BWA,Botswana,2018,False,0.0348,3.5,0.0
+BWA,Botswana,2019,False,0.1534,15.3,0.0
+BWA,Botswana,2020,False,0.1337,13.4,0.0
+BWA,Botswana,2021,False,0.2648,26.5,0.0
+BWA,Botswana,2022,False,0.7148,71.5,1.0
+BWA,Botswana,2023,False,0.1127,11.3,0.0
+BWA,Botswana,2024,False,0.1192,11.9,0.0
+BWA,Botswana,2025,True,0.0666,6.7,0.0
+CAF,Central African Republic,2010,False,,,
+CAF,Central African Republic,2011,False,,,
+CAF,Central African Republic,2012,False,,,
+CAF,Central African Republic,2013,False,,,
+CAF,Central African Republic,2014,False,0.319,31.9,0.0
+CAF,Central African Republic,2015,False,0.2171,21.7,0.0
+CAF,Central African Republic,2016,False,0.5635,56.4,1.0
+CAF,Central African Republic,2017,False,0.0831,8.3,0.0
+CAF,Central African Republic,2018,False,0.2162,21.6,0.0
+CAF,Central African Republic,2019,False,0.1334,13.3,0.0
+CAF,Central African Republic,2020,False,0.1856,18.6,0.0
+CAF,Central African Republic,2021,False,0.2815,28.2,0.0
+CAF,Central African Republic,2022,False,0.1659,16.6,0.0
+CAF,Central African Republic,2023,False,0.1642,16.4,0.0
+CAF,Central African Republic,2024,False,0.0693,6.9,0.0
+CAF,Central African Republic,2025,True,0.1154,11.5,0.0
+CAN,Canada,2010,False,,,
+CAN,Canada,2011,False,,,
+CAN,Canada,2012,False,,,
+CAN,Canada,2013,False,,,
+CAN,Canada,2014,False,0.0919,9.2,0.0
+CAN,Canada,2015,False,0.0776,7.8,0.0
+CAN,Canada,2016,False,0.0231,2.3,0.0
+CAN,Canada,2017,False,0.059,5.9,0.0
+CAN,Canada,2018,False,0.0834,8.3,0.0
+CAN,Canada,2019,False,0.0489,4.9,0.0
+CAN,Canada,2020,False,0.0543,5.4,0.0
+CAN,Canada,2021,False,0.0791,7.9,0.0
+CAN,Canada,2022,False,0.34,34.0,0.0
+CAN,Canada,2023,False,0.0852,8.5,0.0
+CAN,Canada,2024,False,0.058,5.8,0.0
+CAN,Canada,2025,True,0.017,1.7,0.0
+CHE,Switzerland,2010,False,,,
+CHE,Switzerland,2011,False,,,
+CHE,Switzerland,2012,False,,,
+CHE,Switzerland,2013,False,,,
+CHE,Switzerland,2014,False,0.2386,23.9,0.0
+CHE,Switzerland,2015,False,0.0138,1.4,0.0
+CHE,Switzerland,2016,False,0.0106,1.1,0.0
+CHE,Switzerland,2017,False,0.0114,1.1,0.0
+CHE,Switzerland,2018,False,0.0163,1.6,0.0
+CHE,Switzerland,2019,False,0.0227,2.3,0.0
+CHE,Switzerland,2020,False,0.0501,5.0,0.0
+CHE,Switzerland,2021,False,0.0117,1.2,0.0
+CHE,Switzerland,2022,False,0.2736,27.4,0.0
+CHE,Switzerland,2023,False,0.0654,6.5,0.0
+CHE,Switzerland,2024,False,0.0194,1.9,0.0
+CHE,Switzerland,2025,True,0.0088,0.9,0.0
+CHL,Chile,2010,False,,,
+CHL,Chile,2011,False,,,
+CHL,Chile,2012,False,,,
+CHL,Chile,2013,False,,,
+CHL,Chile,2014,False,0.0724,7.2,0.0
+CHL,Chile,2015,False,0.1667,16.7,0.0
+CHL,Chile,2016,False,0.0628,6.3,0.0
+CHL,Chile,2017,False,0.0651,6.5,0.0
+CHL,Chile,2018,False,0.0621,6.2,0.0
+CHL,Chile,2019,False,0.1173,11.7,0.0
+CHL,Chile,2020,False,0.3086,30.9,0.0
+CHL,Chile,2021,False,0.1512,15.1,0.0
+CHL,Chile,2022,False,0.7911,79.1,1.0
+CHL,Chile,2023,False,0.2313,23.1,0.0
+CHL,Chile,2024,False,0.0844,8.4,0.0
+CHL,Chile,2025,True,0.0714,7.1,0.0
+CHN,China,2010,False,,,
+CHN,China,2011,False,,,
+CHN,China,2012,False,,,
+CHN,China,2013,False,,,
+CHN,China,2014,False,0.0924,9.2,0.0
+CHN,China,2015,False,0.0476,4.8,0.0
+CHN,China,2016,False,0.0546,5.5,0.0
+CHN,China,2017,False,0.0573,5.7,0.0
+CHN,China,2018,False,0.0596,6.0,0.0
+CHN,China,2019,False,0.0367,3.7,0.0
+CHN,China,2020,False,0.0375,3.8,0.0
+CHN,China,2021,False,0.0271,2.7,0.0
+CHN,China,2022,False,0.0871,8.7,0.0
+CHN,China,2023,False,0.0244,2.4,0.0
+CHN,China,2024,False,0.023,2.3,0.0
+CHN,China,2025,True,0.0139,1.4,0.0
+CIV,Côte d'Ivoire,2010,False,,,
+CIV,Côte d'Ivoire,2011,False,,,
+CIV,Côte d'Ivoire,2012,False,,,
+CIV,Côte d'Ivoire,2013,False,,,
+CIV,Côte d'Ivoire,2014,False,0.0631,6.3,0.0
+CIV,Côte d'Ivoire,2015,False,0.0843,8.4,0.0
+CIV,Côte d'Ivoire,2016,False,0.0231,2.3,0.0
+CIV,Côte d'Ivoire,2017,False,0.0351,3.5,0.0
+CIV,Côte d'Ivoire,2018,False,0.0669,6.7,0.0
+CIV,Côte d'Ivoire,2019,False,0.0345,3.4,0.0
+CIV,Côte d'Ivoire,2020,False,0.2003,20.0,0.0
+CIV,Côte d'Ivoire,2021,False,0.0845,8.5,0.0
+CIV,Côte d'Ivoire,2022,False,0.0967,9.7,0.0
+CIV,Côte d'Ivoire,2023,False,0.0478,4.8,0.0
+CIV,Côte d'Ivoire,2024,False,0.0454,4.5,0.0
+CIV,Côte d'Ivoire,2025,True,0.0288,2.9,0.0
+CMR,Cameroon,2010,False,,,
+CMR,Cameroon,2011,False,,,
+CMR,Cameroon,2012,False,,,
+CMR,Cameroon,2013,False,,,
+CMR,Cameroon,2014,False,0.0924,9.2,0.0
+CMR,Cameroon,2015,False,0.0529,5.3,0.0
+CMR,Cameroon,2016,False,0.0274,2.7,0.0
+CMR,Cameroon,2017,False,0.0467,4.7,0.0
+CMR,Cameroon,2018,False,0.0151,1.5,0.0
+CMR,Cameroon,2019,False,0.0335,3.4,0.0
+CMR,Cameroon,2020,False,0.106,10.6,0.0
+CMR,Cameroon,2021,False,0.0751,7.5,0.0
+CMR,Cameroon,2022,False,0.1277,12.8,0.0
+CMR,Cameroon,2023,False,0.0805,8.0,0.0
+CMR,Cameroon,2024,False,0.075,7.5,0.0
+CMR,Cameroon,2025,True,0.0655,6.6,0.0
+COD,DR Congo,2010,False,,,
+COD,DR Congo,2011,False,,,
+COD,DR Congo,2012,False,,,
+COD,DR Congo,2013,False,,,
+COD,DR Congo,2014,False,0.1681,16.8,0.0
+COD,DR Congo,2015,False,0.3555,35.6,1.0
+COD,DR Congo,2016,False,0.3112,31.1,0.0
+COD,DR Congo,2017,False,0.796,79.6,1.0
+COD,DR Congo,2018,False,0.7344,73.4,1.0
+COD,DR Congo,2019,False,0.5513,55.1,1.0
+COD,DR Congo,2020,False,0.663,66.3,1.0
+COD,DR Congo,2021,False,0.3924,39.2,1.0
+COD,DR Congo,2022,False,0.5381,53.8,1.0
+COD,DR Congo,2023,False,0.7749,77.5,1.0
+COD,DR Congo,2024,False,0.7267,72.7,1.0
+COD,DR Congo,2025,True,0.1994,19.9,0.0
+COG,Congo Republic,2010,False,,,
+COG,Congo Republic,2011,False,,,
+COG,Congo Republic,2012,False,,,
+COG,Congo Republic,2013,False,,,
+COG,Congo Republic,2014,False,0.0244,2.4,0.0
+COG,Congo Republic,2015,False,0.2421,24.2,0.0
+COG,Congo Republic,2016,False,0.1408,14.1,0.0
+COG,Congo Republic,2017,False,0.1499,15.0,0.0
+COG,Congo Republic,2018,False,0.1105,11.0,0.0
+COG,Congo Republic,2019,False,0.157,15.7,0.0
+COG,Congo Republic,2020,False,0.1191,11.9,0.0
+COG,Congo Republic,2021,False,0.0562,5.6,0.0
+COG,Congo Republic,2022,False,0.124,12.4,0.0
+COG,Congo Republic,2023,False,0.104,10.4,0.0
+COG,Congo Republic,2024,False,0.0986,9.9,0.0
+COG,Congo Republic,2025,True,0.1075,10.8,0.0
+COL,Colombia,2010,False,,,
+COL,Colombia,2011,False,,,
+COL,Colombia,2012,False,,,
+COL,Colombia,2013,False,,,
+COL,Colombia,2014,False,0.1046,10.5,0.0
+COL,Colombia,2015,False,0.0835,8.4,0.0
+COL,Colombia,2016,False,0.168,16.8,0.0
+COL,Colombia,2017,False,0.0531,5.3,0.0
+COL,Colombia,2018,False,0.0527,5.3,0.0
+COL,Colombia,2019,False,0.0846,8.5,0.0
+COL,Colombia,2020,False,0.1925,19.2,0.0
+COL,Colombia,2021,False,0.167,16.7,0.0
+COL,Colombia,2022,False,0.8457,84.6,1.0
+COL,Colombia,2023,False,0.3995,40.0,1.0
+COL,Colombia,2024,False,0.2399,24.0,0.0
+COL,Colombia,2025,True,0.0676,6.8,0.0
+COM,Comoros,2010,False,,,
+COM,Comoros,2011,False,,,
+COM,Comoros,2012,False,,,
+COM,Comoros,2013,False,,,
+COM,Comoros,2014,False,0.1344,13.4,0.0
+COM,Comoros,2015,False,0.0512,5.1,0.0
+COM,Comoros,2016,False,0.0317,3.2,0.0
+COM,Comoros,2017,False,0.0684,6.8,0.0
+COM,Comoros,2018,False,0.1634,16.3,0.0
+COM,Comoros,2019,False,0.1682,16.8,0.0
+COM,Comoros,2020,False,0.0684,6.8,0.0
+COM,Comoros,2021,False,0.0764,7.6,0.0
+COM,Comoros,2022,False,0.5627,56.3,1.0
+COM,Comoros,2023,False,0.1499,15.0,0.0
+COM,Comoros,2024,False,0.1644,16.4,0.0
+COM,Comoros,2025,True,0.0648,6.5,0.0
+CPV,Cabo Verde,2010,False,,,
+CPV,Cabo Verde,2011,False,,,
+CPV,Cabo Verde,2012,False,,,
+CPV,Cabo Verde,2013,False,,,
+CPV,Cabo Verde,2014,False,0.0482,4.8,0.0
+CPV,Cabo Verde,2015,False,0.0148,1.5,0.0
+CPV,Cabo Verde,2016,False,0.03,3.0,0.0
+CPV,Cabo Verde,2017,False,0.0213,2.1,0.0
+CPV,Cabo Verde,2018,False,0.0397,4.0,0.0
+CPV,Cabo Verde,2019,False,0.0302,3.0,0.0
+CPV,Cabo Verde,2020,False,0.244,24.4,0.0
+CPV,Cabo Verde,2021,False,0.049,4.9,0.0
+CPV,Cabo Verde,2022,False,0.6377,63.8,1.0
+CPV,Cabo Verde,2023,False,0.1919,19.2,0.0
+CPV,Cabo Verde,2024,False,0.0621,6.2,0.0
+CPV,Cabo Verde,2025,True,0.064,6.4,0.0
+CRI,Costa Rica,2010,False,,,
+CRI,Costa Rica,2011,False,,,
+CRI,Costa Rica,2012,False,,,
+CRI,Costa Rica,2013,False,,,
+CRI,Costa Rica,2014,False,0.0333,3.3,0.0
+CRI,Costa Rica,2015,False,0.0444,4.4,0.0
+CRI,Costa Rica,2016,False,0.0426,4.3,0.0
+CRI,Costa Rica,2017,False,0.1967,19.7,0.0
+CRI,Costa Rica,2018,False,0.116,11.6,0.0
+CRI,Costa Rica,2019,False,0.0564,5.6,0.0
+CRI,Costa Rica,2020,False,0.0853,8.5,0.0
+CRI,Costa Rica,2021,False,0.0699,7.0,0.0
+CRI,Costa Rica,2022,False,0.7494,74.9,1.0
+CRI,Costa Rica,2023,False,0.0758,7.6,0.0
+CRI,Costa Rica,2024,False,0.0265,2.6,0.0
+CRI,Costa Rica,2025,True,0.0172,1.7,0.0
+CYP,Cyprus,2010,False,,,
+CYP,Cyprus,2011,False,,,
+CYP,Cyprus,2012,False,,,
+CYP,Cyprus,2013,False,,,
+CYP,Cyprus,2014,False,0.0856,8.6,0.0
+CYP,Cyprus,2015,False,0.0401,4.0,0.0
+CYP,Cyprus,2016,False,0.1031,10.3,0.0
+CYP,Cyprus,2017,False,0.0488,4.9,0.0
+CYP,Cyprus,2018,False,0.1315,13.2,0.0
+CYP,Cyprus,2019,False,0.0723,7.2,0.0
+CYP,Cyprus,2020,False,0.189,18.9,0.0
+CYP,Cyprus,2021,False,0.0714,7.1,0.0
+CYP,Cyprus,2022,False,0.8717,87.2,1.0
+CYP,Cyprus,2023,False,0.2245,22.4,0.0
+CYP,Cyprus,2024,False,0.1095,11.0,0.0
+CYP,Cyprus,2025,True,0.0137,1.4,0.0
+CZE,Czechia,2010,False,,,
+CZE,Czechia,2011,False,,,
+CZE,Czechia,2012,False,,,
+CZE,Czechia,2013,False,,,
+CZE,Czechia,2014,False,0.0246,2.5,0.0
+CZE,Czechia,2015,False,0.0296,3.0,0.0
+CZE,Czechia,2016,False,0.033,3.3,0.0
+CZE,Czechia,2017,False,0.0347,3.5,0.0
+CZE,Czechia,2018,False,0.0327,3.3,0.0
+CZE,Czechia,2019,False,0.0407,4.1,0.0
+CZE,Czechia,2020,False,0.1524,15.2,0.0
+CZE,Czechia,2021,False,0.1041,10.4,0.0
+CZE,Czechia,2022,False,0.7319,73.2,1.0
+CZE,Czechia,2023,False,0.2873,28.7,0.0
+CZE,Czechia,2024,False,0.0272,2.7,0.0
+CZE,Czechia,2025,True,0.0282,2.8,0.0
+DEU,Germany,2010,False,,,
+DEU,Germany,2011,False,,,
+DEU,Germany,2012,False,,,
+DEU,Germany,2013,False,,,
+DEU,Germany,2014,False,0.0196,2.0,0.0
+DEU,Germany,2015,False,0.0113,1.1,0.0
+DEU,Germany,2016,False,0.0079,0.8,0.0
+DEU,Germany,2017,False,0.0121,1.2,0.0
+DEU,Germany,2018,False,0.0202,2.0,0.0
+DEU,Germany,2019,False,0.0118,1.2,0.0
+DEU,Germany,2020,False,0.0258,2.6,0.0
+DEU,Germany,2021,False,0.0516,5.2,0.0
+DEU,Germany,2022,False,0.1292,12.9,0.0
+DEU,Germany,2023,False,0.0369,3.7,0.0
+DEU,Germany,2024,False,0.0408,4.1,0.0
+DEU,Germany,2025,True,0.0154,1.5,0.0
+DJI,Djibouti,2010,False,,,
+DJI,Djibouti,2011,False,,,
+DJI,Djibouti,2012,False,,,
+DJI,Djibouti,2013,False,,,
+DJI,Djibouti,2014,False,0.1056,10.6,0.0
+DJI,Djibouti,2015,False,0.0458,4.6,0.0
+DJI,Djibouti,2016,False,0.1585,15.8,0.0
+DJI,Djibouti,2017,False,0.1137,11.4,0.0
+DJI,Djibouti,2018,False,0.0832,8.3,0.0
+DJI,Djibouti,2019,False,0.1251,12.5,0.0
+DJI,Djibouti,2020,False,0.1418,14.2,0.0
+DJI,Djibouti,2021,False,0.0578,5.8,0.0
+DJI,Djibouti,2022,False,0.3199,32.0,0.0
+DJI,Djibouti,2023,False,0.0327,3.3,0.0
+DJI,Djibouti,2024,False,0.0591,5.9,0.0
+DJI,Djibouti,2025,True,0.0593,5.9,0.0
+DNK,Denmark,2010,False,,,
+DNK,Denmark,2011,False,,,
+DNK,Denmark,2012,False,,,
+DNK,Denmark,2013,False,,,
+DNK,Denmark,2014,False,0.035,3.5,0.0
+DNK,Denmark,2015,False,0.0132,1.3,0.0
+DNK,Denmark,2016,False,0.0121,1.2,0.0
+DNK,Denmark,2017,False,0.0225,2.2,0.0
+DNK,Denmark,2018,False,0.0194,1.9,0.0
+DNK,Denmark,2019,False,0.0115,1.2,0.0
+DNK,Denmark,2020,False,0.0319,3.2,0.0
+DNK,Denmark,2021,False,0.0561,5.6,0.0
+DNK,Denmark,2022,False,0.645,64.5,1.0
+DNK,Denmark,2023,False,0.0973,9.7,0.0
+DNK,Denmark,2024,False,0.0353,3.5,0.0
+DNK,Denmark,2025,True,0.034,3.4,0.0
+DOM,Dominican Republic,2010,False,,,
+DOM,Dominican Republic,2011,False,,,
+DOM,Dominican Republic,2012,False,,,
+DOM,Dominican Republic,2013,False,,,
+DOM,Dominican Republic,2014,False,0.0788,7.9,0.0
+DOM,Dominican Republic,2015,False,0.1175,11.8,0.0
+DOM,Dominican Republic,2016,False,0.1956,19.6,0.0
+DOM,Dominican Republic,2017,False,0.1652,16.5,0.0
+DOM,Dominican Republic,2018,False,0.1404,14.0,0.0
+DOM,Dominican Republic,2019,False,0.1248,12.5,0.0
+DOM,Dominican Republic,2020,False,0.3227,32.3,0.0
+DOM,Dominican Republic,2021,False,0.2635,26.4,0.0
+DOM,Dominican Republic,2022,False,0.467,46.7,1.0
+DOM,Dominican Republic,2023,False,0.144,14.4,0.0
+DOM,Dominican Republic,2024,False,0.0849,8.5,0.0
+DOM,Dominican Republic,2025,True,0.1021,10.2,0.0
+DZA,Algeria,2010,False,,,
+DZA,Algeria,2011,False,,,
+DZA,Algeria,2012,False,,,
+DZA,Algeria,2013,False,,,
+DZA,Algeria,2014,False,0.019,1.9,0.0
+DZA,Algeria,2015,False,0.0394,3.9,0.0
+DZA,Algeria,2016,False,0.1039,10.4,0.0
+DZA,Algeria,2017,False,0.0899,9.0,0.0
+DZA,Algeria,2018,False,0.0914,9.1,0.0
+DZA,Algeria,2019,False,0.1055,10.5,0.0
+DZA,Algeria,2020,False,0.1869,18.7,0.0
+DZA,Algeria,2021,False,0.1782,17.8,0.0
+DZA,Algeria,2022,False,0.4587,45.9,1.0
+DZA,Algeria,2023,False,0.2306,23.1,0.0
+DZA,Algeria,2024,False,0.1077,10.8,0.0
+DZA,Algeria,2025,True,0.0205,2.1,0.0
+ECU,Ecuador,2010,False,,,
+ECU,Ecuador,2011,False,,,
+ECU,Ecuador,2012,False,,,
+ECU,Ecuador,2013,False,,,
+ECU,Ecuador,2014,False,0.0376,3.8,0.0
+ECU,Ecuador,2015,False,0.1605,16.0,0.0
+ECU,Ecuador,2016,False,0.0983,9.8,0.0
+ECU,Ecuador,2017,False,0.0229,2.3,0.0
+ECU,Ecuador,2018,False,0.0667,6.7,0.0
+ECU,Ecuador,2019,False,0.034,3.4,0.0
+ECU,Ecuador,2020,False,0.1095,11.0,0.0
+ECU,Ecuador,2021,False,0.034,3.4,0.0
+ECU,Ecuador,2022,False,0.5731,57.3,1.0
+ECU,Ecuador,2023,False,0.0401,4.0,0.0
+ECU,Ecuador,2024,False,0.0338,3.4,0.0
+ECU,Ecuador,2025,True,0.0196,2.0,0.0
+EGY,Egypt,2010,False,,,
+EGY,Egypt,2011,False,,,
+EGY,Egypt,2012,False,,,
+EGY,Egypt,2013,False,,,
+EGY,Egypt,2014,False,0.3518,35.2,1.0
+EGY,Egypt,2015,False,0.2219,22.2,0.0
+EGY,Egypt,2016,False,0.636,63.6,1.0
+EGY,Egypt,2017,False,0.8454,84.5,1.0
+EGY,Egypt,2018,False,0.7338,73.4,1.0
+EGY,Egypt,2019,False,0.3549,35.5,1.0
+EGY,Egypt,2020,False,0.1583,15.8,0.0
+EGY,Egypt,2021,False,0.0768,7.7,0.0
+EGY,Egypt,2022,False,0.648,64.8,1.0
+EGY,Egypt,2023,False,0.8579,85.8,1.0
+EGY,Egypt,2024,False,0.9302,93.0,1.0
+EGY,Egypt,2025,True,0.5875,58.8,1.0
+ESP,Spain,2010,False,,,
+ESP,Spain,2011,False,,,
+ESP,Spain,2012,False,,,
+ESP,Spain,2013,False,,,
+ESP,Spain,2014,False,0.0141,1.4,0.0
+ESP,Spain,2015,False,0.0131,1.3,0.0
+ESP,Spain,2016,False,0.0056,0.6,0.0
+ESP,Spain,2017,False,0.0453,4.5,0.0
+ESP,Spain,2018,False,0.0191,1.9,0.0
+ESP,Spain,2019,False,0.0086,0.9,0.0
+ESP,Spain,2020,False,0.0565,5.6,0.0
+ESP,Spain,2021,False,0.0587,5.9,0.0
+ESP,Spain,2022,False,0.5173,51.7,1.0
+ESP,Spain,2023,False,0.0708,7.1,0.0
+ESP,Spain,2024,False,0.0609,6.1,0.0
+ESP,Spain,2025,True,0.0183,1.8,0.0
+EST,Estonia,2010,False,,,
+EST,Estonia,2011,False,,,
+EST,Estonia,2012,False,,,
+EST,Estonia,2013,False,,,
+EST,Estonia,2014,False,0.0067,0.7,0.0
+EST,Estonia,2015,False,0.0321,3.2,0.0
+EST,Estonia,2016,False,0.0052,0.5,0.0
+EST,Estonia,2017,False,0.061,6.1,0.0
+EST,Estonia,2018,False,0.0947,9.5,0.0
+EST,Estonia,2019,False,0.0501,5.0,0.0
+EST,Estonia,2020,False,0.1034,10.3,0.0
+EST,Estonia,2021,False,0.0898,9.0,0.0
+EST,Estonia,2022,False,0.8698,87.0,1.0
+EST,Estonia,2023,False,0.3159,31.6,0.0
+EST,Estonia,2024,False,0.17,17.0,0.0
+EST,Estonia,2025,True,0.074,7.4,0.0
+ETH,Ethiopia,2010,False,,,
+ETH,Ethiopia,2011,False,,,
+ETH,Ethiopia,2012,False,,,
+ETH,Ethiopia,2013,False,,,
+ETH,Ethiopia,2014,False,0.2442,24.4,0.0
+ETH,Ethiopia,2015,False,0.2576,25.8,0.0
+ETH,Ethiopia,2016,False,0.087,8.7,0.0
+ETH,Ethiopia,2017,False,0.2544,25.4,0.0
+ETH,Ethiopia,2018,False,0.5483,54.8,1.0
+ETH,Ethiopia,2019,False,0.5158,51.6,1.0
+ETH,Ethiopia,2020,False,0.6165,61.6,1.0
+ETH,Ethiopia,2021,False,0.8099,81.0,1.0
+ETH,Ethiopia,2022,False,0.8073,80.7,1.0
+ETH,Ethiopia,2023,False,0.9209,92.1,1.0
+ETH,Ethiopia,2024,False,0.8442,84.4,1.0
+ETH,Ethiopia,2025,True,0.5681,56.8,1.0
+FIN,Finland,2010,False,,,
+FIN,Finland,2011,False,,,
+FIN,Finland,2012,False,,,
+FIN,Finland,2013,False,,,
+FIN,Finland,2014,False,0.0527,5.3,0.0
+FIN,Finland,2015,False,0.0232,2.3,0.0
+FIN,Finland,2016,False,0.0167,1.7,0.0
+FIN,Finland,2017,False,0.0236,2.4,0.0
+FIN,Finland,2018,False,0.0617,6.2,0.0
+FIN,Finland,2019,False,0.0304,3.0,0.0
+FIN,Finland,2020,False,0.0544,5.4,0.0
+FIN,Finland,2021,False,0.0326,3.3,0.0
+FIN,Finland,2022,False,0.3884,38.8,1.0
+FIN,Finland,2023,False,0.0998,10.0,0.0
+FIN,Finland,2024,False,0.0453,4.5,0.0
+FIN,Finland,2025,True,0.0074,0.7,0.0
+FJI,Fiji,2010,False,,,
+FJI,Fiji,2011,False,,,
+FJI,Fiji,2012,False,,,
+FJI,Fiji,2013,False,,,
+FJI,Fiji,2014,False,0.0435,4.4,0.0
+FJI,Fiji,2015,False,0.0771,7.7,0.0
+FJI,Fiji,2016,False,0.2758,27.6,0.0
+FJI,Fiji,2017,False,0.0712,7.1,0.0
+FJI,Fiji,2018,False,0.1617,16.2,0.0
+FJI,Fiji,2019,False,0.0606,6.1,0.0
+FJI,Fiji,2020,False,0.1121,11.2,0.0
+FJI,Fiji,2021,False,0.0141,1.4,0.0
+FJI,Fiji,2022,False,0.5334,53.3,1.0
+FJI,Fiji,2023,False,0.1679,16.8,0.0
+FJI,Fiji,2024,False,0.3554,35.5,1.0
+FJI,Fiji,2025,True,0.0399,4.0,0.0
+FRA,France,2010,False,,,
+FRA,France,2011,False,,,
+FRA,France,2012,False,,,
+FRA,France,2013,False,,,
+FRA,France,2014,False,0.0212,2.1,0.0
+FRA,France,2015,False,0.0086,0.9,0.0
+FRA,France,2016,False,0.0086,0.9,0.0
+FRA,France,2017,False,0.014,1.4,0.0
+FRA,France,2018,False,0.0243,2.4,0.0
+FRA,France,2019,False,0.0124,1.2,0.0
+FRA,France,2020,False,0.1221,12.2,0.0
+FRA,France,2021,False,0.108,10.8,0.0
+FRA,France,2022,False,0.4646,46.5,1.0
+FRA,France,2023,False,0.0558,5.6,0.0
+FRA,France,2024,False,0.0245,2.4,0.0
+FRA,France,2025,True,0.0094,0.9,0.0
+GAB,Gabon,2010,False,,,
+GAB,Gabon,2011,False,,,
+GAB,Gabon,2012,False,,,
+GAB,Gabon,2013,False,,,
+GAB,Gabon,2014,False,0.0248,2.5,0.0
+GAB,Gabon,2015,False,0.0292,2.9,0.0
+GAB,Gabon,2016,False,0.1616,16.2,0.0
+GAB,Gabon,2017,False,0.0655,6.6,0.0
+GAB,Gabon,2018,False,0.0606,6.1,0.0
+GAB,Gabon,2019,False,0.0218,2.2,0.0
+GAB,Gabon,2020,False,0.0494,4.9,0.0
+GAB,Gabon,2021,False,0.0175,1.8,0.0
+GAB,Gabon,2022,False,0.1163,11.6,0.0
+GAB,Gabon,2023,False,0.0356,3.6,0.0
+GAB,Gabon,2024,False,0.0225,2.2,0.0
+GAB,Gabon,2025,True,0.0598,6.0,0.0
+GBR,United Kingdom,2010,False,,,
+GBR,United Kingdom,2011,False,,,
+GBR,United Kingdom,2012,False,,,
+GBR,United Kingdom,2013,False,,,
+GBR,United Kingdom,2014,False,0.0187,1.9,0.0
+GBR,United Kingdom,2015,False,0.0206,2.1,0.0
+GBR,United Kingdom,2016,False,0.0201,2.0,0.0
+GBR,United Kingdom,2017,False,0.0807,8.1,0.0
+GBR,United Kingdom,2018,False,0.0642,6.4,0.0
+GBR,United Kingdom,2019,False,0.0383,3.8,0.0
+GBR,United Kingdom,2020,False,0.1406,14.1,0.0
+GBR,United Kingdom,2021,False,0.1375,13.8,0.0
+GBR,United Kingdom,2022,False,0.5107,51.1,1.0
+GBR,United Kingdom,2023,False,0.0734,7.3,0.0
+GBR,United Kingdom,2024,False,0.1534,15.3,0.0
+GBR,United Kingdom,2025,True,0.0399,4.0,0.0
+GEO,Georgia,2010,False,,,
+GEO,Georgia,2011,False,,,
+GEO,Georgia,2012,False,,,
+GEO,Georgia,2013,False,,,
+GEO,Georgia,2014,False,0.1566,15.7,0.0
+GEO,Georgia,2015,False,0.053,5.3,0.0
+GEO,Georgia,2016,False,0.034,3.4,0.0
+GEO,Georgia,2017,False,0.0955,9.6,0.0
+GEO,Georgia,2018,False,0.0854,8.5,0.0
+GEO,Georgia,2019,False,0.2096,21.0,0.0
+GEO,Georgia,2020,False,0.4044,40.4,1.0
+GEO,Georgia,2021,False,0.2912,29.1,0.0
+GEO,Georgia,2022,False,0.8986,89.9,1.0
+GEO,Georgia,2023,False,0.1887,18.9,0.0
+GEO,Georgia,2024,False,0.1673,16.7,0.0
+GEO,Georgia,2025,True,0.2849,28.5,0.0
+GHA,Ghana,2010,False,,,
+GHA,Ghana,2011,False,,,
+GHA,Ghana,2012,False,,,
+GHA,Ghana,2013,False,,,
+GHA,Ghana,2014,False,0.3678,36.8,1.0
+GHA,Ghana,2015,False,0.3195,32.0,0.0
+GHA,Ghana,2016,False,0.6456,64.6,1.0
+GHA,Ghana,2017,False,0.5829,58.3,1.0
+GHA,Ghana,2018,False,0.397,39.7,1.0
+GHA,Ghana,2019,False,0.1612,16.1,0.0
+GHA,Ghana,2020,False,0.582,58.2,1.0
+GHA,Ghana,2021,False,0.4045,40.4,1.0
+GHA,Ghana,2022,False,0.7778,77.8,1.0
+GHA,Ghana,2023,False,0.8389,83.9,1.0
+GHA,Ghana,2024,False,0.7347,73.5,1.0
+GHA,Ghana,2025,True,0.6658,66.6,1.0
+GIN,Guinea,2010,False,,,
+GIN,Guinea,2011,False,,,
+GIN,Guinea,2012,False,,,
+GIN,Guinea,2013,False,,,
+GIN,Guinea,2014,False,0.0406,4.1,0.0
+GIN,Guinea,2015,False,0.5125,51.2,1.0
+GIN,Guinea,2016,False,0.8603,86.0,1.0
+GIN,Guinea,2017,False,0.63,63.0,1.0
+GIN,Guinea,2018,False,0.5474,54.7,1.0
+GIN,Guinea,2019,False,0.3839,38.4,1.0
+GIN,Guinea,2020,False,0.51,51.0,1.0
+GIN,Guinea,2021,False,0.57,57.0,1.0
+GIN,Guinea,2022,False,0.7848,78.5,1.0
+GIN,Guinea,2023,False,0.3838,38.4,1.0
+GIN,Guinea,2024,False,0.2628,26.3,0.0
+GIN,Guinea,2025,True,0.2369,23.7,0.0
+GMB,Gambia,2010,False,,,
+GMB,Gambia,2011,False,,,
+GMB,Gambia,2012,False,,,
+GMB,Gambia,2013,False,,,
+GMB,Gambia,2014,False,0.0352,3.5,0.0
+GMB,Gambia,2015,False,0.1499,15.0,0.0
+GMB,Gambia,2016,False,0.495,49.5,1.0
+GMB,Gambia,2017,False,0.2837,28.4,0.0
+GMB,Gambia,2018,False,0.1564,15.6,0.0
+GMB,Gambia,2019,False,0.2297,23.0,0.0
+GMB,Gambia,2020,False,0.2067,20.7,0.0
+GMB,Gambia,2021,False,0.1,10.0,0.0
+GMB,Gambia,2022,False,0.5632,56.3,1.0
+GMB,Gambia,2023,False,0.6892,68.9,1.0
+GMB,Gambia,2024,False,0.5718,57.2,1.0
+GMB,Gambia,2025,True,0.1109,11.1,0.0
+GNB,Guinea-Bissau,2010,False,,,
+GNB,Guinea-Bissau,2011,False,,,
+GNB,Guinea-Bissau,2012,False,,,
+GNB,Guinea-Bissau,2013,False,,,
+GNB,Guinea-Bissau,2014,False,0.0459,4.6,0.0
+GNB,Guinea-Bissau,2015,False,0.1088,10.9,0.0
+GNB,Guinea-Bissau,2016,False,0.1052,10.5,0.0
+GNB,Guinea-Bissau,2017,False,0.0468,4.7,0.0
+GNB,Guinea-Bissau,2018,False,0.0675,6.8,0.0
+GNB,Guinea-Bissau,2019,False,0.0494,4.9,0.0
+GNB,Guinea-Bissau,2020,False,0.0531,5.3,0.0
+GNB,Guinea-Bissau,2021,False,0.0816,8.2,0.0
+GNB,Guinea-Bissau,2022,False,0.4179,41.8,1.0
+GNB,Guinea-Bissau,2023,False,0.1683,16.8,0.0
+GNB,Guinea-Bissau,2024,False,0.1127,11.3,0.0
+GNB,Guinea-Bissau,2025,True,0.0829,8.3,0.0
+GNQ,Equatorial Guinea,2010,False,,,
+GNQ,Equatorial Guinea,2011,False,,,
+GNQ,Equatorial Guinea,2012,False,,,
+GNQ,Equatorial Guinea,2013,False,,,
+GNQ,Equatorial Guinea,2014,False,0.0923,9.2,0.0
+GNQ,Equatorial Guinea,2015,False,0.514,51.4,1.0
+GNQ,Equatorial Guinea,2016,False,0.7111,71.1,1.0
+GNQ,Equatorial Guinea,2017,False,0.2183,21.8,0.0
+GNQ,Equatorial Guinea,2018,False,0.1526,15.3,0.0
+GNQ,Equatorial Guinea,2019,False,0.1259,12.6,0.0
+GNQ,Equatorial Guinea,2020,False,0.2943,29.4,0.0
+GNQ,Equatorial Guinea,2021,False,0.0992,9.9,0.0
+GNQ,Equatorial Guinea,2022,False,0.3045,30.4,0.0
+GNQ,Equatorial Guinea,2023,False,0.2702,27.0,0.0
+GNQ,Equatorial Guinea,2024,False,0.3615,36.2,1.0
+GNQ,Equatorial Guinea,2025,True,0.2567,25.7,0.0
+GRC,Greece,2010,False,,,
+GRC,Greece,2011,False,,,
+GRC,Greece,2012,False,,,
+GRC,Greece,2013,False,,,
+GRC,Greece,2014,False,0.0823,8.2,0.0
+GRC,Greece,2015,False,0.0174,1.7,0.0
+GRC,Greece,2016,False,0.0134,1.3,0.0
+GRC,Greece,2017,False,0.0151,1.5,0.0
+GRC,Greece,2018,False,0.0323,3.2,0.0
+GRC,Greece,2019,False,0.0289,2.9,0.0
+GRC,Greece,2020,False,0.1431,14.3,0.0
+GRC,Greece,2021,False,0.1015,10.2,0.0
+GRC,Greece,2022,False,0.8291,82.9,1.0
+GRC,Greece,2023,False,0.1474,14.7,0.0
+GRC,Greece,2024,False,0.0858,8.6,0.0
+GRC,Greece,2025,True,0.0353,3.5,0.0
+GTM,Guatemala,2010,False,,,
+GTM,Guatemala,2011,False,,,
+GTM,Guatemala,2012,False,,,
+GTM,Guatemala,2013,False,,,
+GTM,Guatemala,2014,False,0.0259,2.6,0.0
+GTM,Guatemala,2015,False,0.0208,2.1,0.0
+GTM,Guatemala,2016,False,0.0319,3.2,0.0
+GTM,Guatemala,2017,False,0.0348,3.5,0.0
+GTM,Guatemala,2018,False,0.0458,4.6,0.0
+GTM,Guatemala,2019,False,0.0522,5.2,0.0
+GTM,Guatemala,2020,False,0.0888,8.9,0.0
+GTM,Guatemala,2021,False,0.0684,6.8,0.0
+GTM,Guatemala,2022,False,0.3595,35.9,1.0
+GTM,Guatemala,2023,False,0.1158,11.6,0.0
+GTM,Guatemala,2024,False,0.0373,3.7,0.0
+GTM,Guatemala,2025,True,0.0217,2.2,0.0
+GUY,Guyana,2010,False,,,
+GUY,Guyana,2011,False,,,
+GUY,Guyana,2012,False,,,
+GUY,Guyana,2013,False,,,
+GUY,Guyana,2014,False,0.0243,2.4,0.0
+GUY,Guyana,2015,False,0.0736,7.4,0.0
+GUY,Guyana,2016,False,0.0141,1.4,0.0
+GUY,Guyana,2017,False,0.1914,19.1,0.0
+GUY,Guyana,2018,False,0.0643,6.4,0.0
+GUY,Guyana,2019,False,0.2702,27.0,0.0
+GUY,Guyana,2020,False,0.3158,31.6,0.0
+GUY,Guyana,2021,False,0.6018,60.2,1.0
+GUY,Guyana,2022,False,0.7897,79.0,1.0
+GUY,Guyana,2023,False,0.6313,63.1,1.0
+GUY,Guyana,2024,False,0.5304,53.0,1.0
+GUY,Guyana,2025,True,0.6081,60.8,1.0
+HKG,Hong Kong,2010,False,,,
+HKG,Hong Kong,2011,False,,,
+HKG,Hong Kong,2012,False,,,
+HKG,Hong Kong,2013,False,,,
+HKG,Hong Kong,2014,False,0.1095,11.0,0.0
+HKG,Hong Kong,2015,False,0.0564,5.6,0.0
+HKG,Hong Kong,2016,False,0.0175,1.8,0.0
+HKG,Hong Kong,2017,False,0.0219,2.2,0.0
+HKG,Hong Kong,2018,False,0.0421,4.2,0.0
+HKG,Hong Kong,2019,False,0.1987,19.9,0.0
+HKG,Hong Kong,2020,False,0.1439,14.4,0.0
+HKG,Hong Kong,2021,False,0.1192,11.9,0.0
+HKG,Hong Kong,2022,False,0.5571,55.7,1.0
+HKG,Hong Kong,2023,False,0.3248,32.5,0.0
+HKG,Hong Kong,2024,False,0.1696,17.0,0.0
+HKG,Hong Kong,2025,True,0.0351,3.5,0.0
+HND,Honduras,2010,False,,,
+HND,Honduras,2011,False,,,
+HND,Honduras,2012,False,,,
+HND,Honduras,2013,False,,,
+HND,Honduras,2014,False,0.0465,4.6,0.0
+HND,Honduras,2015,False,0.0533,5.3,0.0
+HND,Honduras,2016,False,0.0371,3.7,0.0
+HND,Honduras,2017,False,0.0587,5.9,0.0
+HND,Honduras,2018,False,0.0376,3.8,0.0
+HND,Honduras,2019,False,0.0983,9.8,0.0
+HND,Honduras,2020,False,0.2113,21.1,0.0
+HND,Honduras,2021,False,0.2134,21.3,0.0
+HND,Honduras,2022,False,0.7903,79.0,1.0
+HND,Honduras,2023,False,0.3537,35.4,1.0
+HND,Honduras,2024,False,0.0987,9.9,0.0
+HND,Honduras,2025,True,0.0433,4.3,0.0
+HRV,Croatia,2010,False,,,
+HRV,Croatia,2011,False,,,
+HRV,Croatia,2012,False,,,
+HRV,Croatia,2013,False,,,
+HRV,Croatia,2014,False,0.0075,0.8,0.0
+HRV,Croatia,2015,False,0.0256,2.6,0.0
+HRV,Croatia,2016,False,0.0258,2.6,0.0
+HRV,Croatia,2017,False,0.0185,1.8,0.0
+HRV,Croatia,2018,False,0.0195,2.0,0.0
+HRV,Croatia,2019,False,0.0174,1.7,0.0
+HRV,Croatia,2020,False,0.1448,14.5,0.0
+HRV,Croatia,2021,False,0.1219,12.2,0.0
+HRV,Croatia,2022,False,0.9402,94.0,1.0
+HRV,Croatia,2023,False,0.1999,20.0,0.0
+HRV,Croatia,2024,False,0.1476,14.8,0.0
+HRV,Croatia,2025,True,0.0728,7.3,0.0
+HTI,Haiti,2010,False,,,
+HTI,Haiti,2011,False,,,
+HTI,Haiti,2012,False,,,
+HTI,Haiti,2013,False,,,
+HTI,Haiti,2014,False,0.0489,4.9,0.0
+HTI,Haiti,2015,False,0.0666,6.7,0.0
+HTI,Haiti,2016,False,0.2524,25.2,0.0
+HTI,Haiti,2017,False,0.4382,43.8,1.0
+HTI,Haiti,2018,False,0.4717,47.2,1.0
+HTI,Haiti,2019,False,0.8822,88.2,1.0
+HTI,Haiti,2020,False,0.8492,84.9,1.0
+HTI,Haiti,2021,False,0.8463,84.6,1.0
+HTI,Haiti,2022,False,0.9475,94.8,1.0
+HTI,Haiti,2023,False,0.9353,93.5,1.0
+HTI,Haiti,2024,False,0.9707,97.1,1.0
+HTI,Haiti,2025,True,0.9566,95.7,1.0
+HUN,Hungary,2010,False,,,
+HUN,Hungary,2011,False,,,
+HUN,Hungary,2012,False,,,
+HUN,Hungary,2013,False,,,
+HUN,Hungary,2014,False,0.0316,3.2,0.0
+HUN,Hungary,2015,False,0.0311,3.1,0.0
+HUN,Hungary,2016,False,0.0288,2.9,0.0
+HUN,Hungary,2017,False,0.0287,2.9,0.0
+HUN,Hungary,2018,False,0.0321,3.2,0.0
+HUN,Hungary,2019,False,0.0958,9.6,0.0
+HUN,Hungary,2020,False,0.3588,35.9,1.0
+HUN,Hungary,2021,False,0.1047,10.5,0.0
+HUN,Hungary,2022,False,0.8369,83.7,1.0
+HUN,Hungary,2023,False,0.3993,39.9,1.0
+HUN,Hungary,2024,False,0.1327,13.3,0.0
+HUN,Hungary,2025,True,0.0632,6.3,0.0
+IDN,Indonesia,2010,False,,,
+IDN,Indonesia,2011,False,,,
+IDN,Indonesia,2012,False,,,
+IDN,Indonesia,2013,False,,,
+IDN,Indonesia,2014,False,0.0468,4.7,0.0
+IDN,Indonesia,2015,False,0.0708,7.1,0.0
+IDN,Indonesia,2016,False,0.0283,2.8,0.0
+IDN,Indonesia,2017,False,0.0572,5.7,0.0
+IDN,Indonesia,2018,False,0.0371,3.7,0.0
+IDN,Indonesia,2019,False,0.077,7.7,0.0
+IDN,Indonesia,2020,False,0.1136,11.4,0.0
+IDN,Indonesia,2021,False,0.0293,2.9,0.0
+IDN,Indonesia,2022,False,0.1622,16.2,0.0
+IDN,Indonesia,2023,False,0.059,5.9,0.0
+IDN,Indonesia,2024,False,0.0225,2.2,0.0
+IDN,Indonesia,2025,True,0.0227,2.3,0.0
+IND,India,2010,False,,,
+IND,India,2011,False,,,
+IND,India,2012,False,,,
+IND,India,2013,False,,,
+IND,India,2014,False,0.1116,11.2,0.0
+IND,India,2015,False,0.1914,19.1,0.0
+IND,India,2016,False,0.0667,6.7,0.0
+IND,India,2017,False,0.0642,6.4,0.0
+IND,India,2018,False,0.1381,13.8,0.0
+IND,India,2019,False,0.2205,22.0,0.0
+IND,India,2020,False,0.2438,24.4,0.0
+IND,India,2021,False,0.1947,19.5,0.0
+IND,India,2022,False,0.5201,52.0,1.0
+IND,India,2023,False,0.0702,7.0,0.0
+IND,India,2024,False,0.0561,5.6,0.0
+IND,India,2025,True,0.0354,3.5,0.0
+IRL,Ireland,2010,False,,,
+IRL,Ireland,2011,False,,,
+IRL,Ireland,2012,False,,,
+IRL,Ireland,2013,False,,,
+IRL,Ireland,2014,False,0.0686,6.9,0.0
+IRL,Ireland,2015,False,0.3897,39.0,1.0
+IRL,Ireland,2016,False,0.5804,58.0,1.0
+IRL,Ireland,2017,False,0.0499,5.0,0.0
+IRL,Ireland,2018,False,0.4862,48.6,1.0
+IRL,Ireland,2019,False,0.1281,12.8,0.0
+IRL,Ireland,2020,False,0.0575,5.8,0.0
+IRL,Ireland,2021,False,0.264,26.4,0.0
+IRL,Ireland,2022,False,0.6647,66.5,1.0
+IRL,Ireland,2023,False,0.1121,11.2,0.0
+IRL,Ireland,2024,False,0.1247,12.5,0.0
+IRL,Ireland,2025,True,0.1383,13.8,0.0
+IRN,Iran,2010,False,,,
+IRN,Iran,2011,False,,,
+IRN,Iran,2012,False,,,
+IRN,Iran,2013,False,,,
+IRN,Iran,2014,False,0.414,41.4,1.0
+IRN,Iran,2015,False,0.5379,53.8,1.0
+IRN,Iran,2016,False,0.2018,20.2,0.0
+IRN,Iran,2017,False,0.4084,40.8,1.0
+IRN,Iran,2018,False,0.3512,35.1,1.0
+IRN,Iran,2019,False,0.8682,86.8,1.0
+IRN,Iran,2020,False,0.6776,67.8,1.0
+IRN,Iran,2021,False,0.911,91.1,1.0
+IRN,Iran,2022,False,0.8587,85.9,1.0
+IRN,Iran,2023,False,0.9109,91.1,1.0
+IRN,Iran,2024,False,0.9334,93.3,1.0
+IRN,Iran,2025,True,0.96,96.0,1.0
+IRQ,Iraq,2010,False,,,
+IRQ,Iraq,2011,False,,,
+IRQ,Iraq,2012,False,,,
+IRQ,Iraq,2013,False,,,
+IRQ,Iraq,2014,False,0.1025,10.2,0.0
+IRQ,Iraq,2015,False,0.3728,37.3,1.0
+IRQ,Iraq,2016,False,0.5145,51.4,1.0
+IRQ,Iraq,2017,False,0.4648,46.5,1.0
+IRQ,Iraq,2018,False,0.1836,18.4,0.0
+IRQ,Iraq,2019,False,0.1429,14.3,0.0
+IRQ,Iraq,2020,False,0.3993,39.9,1.0
+IRQ,Iraq,2021,False,0.3938,39.4,1.0
+IRQ,Iraq,2022,False,0.5784,57.8,1.0
+IRQ,Iraq,2023,False,0.23,23.0,0.0
+IRQ,Iraq,2024,False,0.2264,22.6,0.0
+IRQ,Iraq,2025,True,0.0804,8.0,0.0
+ISR,Israel,2010,False,,,
+ISR,Israel,2011,False,,,
+ISR,Israel,2012,False,,,
+ISR,Israel,2013,False,,,
+ISR,Israel,2014,False,0.0502,5.0,0.0
+ISR,Israel,2015,False,0.0373,3.7,0.0
+ISR,Israel,2016,False,0.02,2.0,0.0
+ISR,Israel,2017,False,0.0115,1.2,0.0
+ISR,Israel,2018,False,0.0114,1.1,0.0
+ISR,Israel,2019,False,0.0203,2.0,0.0
+ISR,Israel,2020,False,0.037,3.7,0.0
+ISR,Israel,2021,False,0.0363,3.6,0.0
+ISR,Israel,2022,False,0.6223,62.2,1.0
+ISR,Israel,2023,False,0.052,5.2,0.0
+ISR,Israel,2024,False,0.0684,6.8,0.0
+ISR,Israel,2025,True,0.0514,5.1,0.0
+ITA,Italy,2010,False,,,
+ITA,Italy,2011,False,,,
+ITA,Italy,2012,False,,,
+ITA,Italy,2013,False,,,
+ITA,Italy,2014,False,0.0189,1.9,0.0
+ITA,Italy,2015,False,0.0106,1.1,0.0
+ITA,Italy,2016,False,0.0061,0.6,0.0
+ITA,Italy,2017,False,0.0117,1.2,0.0
+ITA,Italy,2018,False,0.0119,1.2,0.0
+ITA,Italy,2019,False,0.0096,1.0,0.0
+ITA,Italy,2020,False,0.0709,7.1,0.0
+ITA,Italy,2021,False,0.1296,13.0,0.0
+ITA,Italy,2022,False,0.7149,71.5,1.0
+ITA,Italy,2023,False,0.1171,11.7,0.0
+ITA,Italy,2024,False,0.0442,4.4,0.0
+ITA,Italy,2025,True,0.009,0.9,0.0
+JAM,Jamaica,2010,False,,,
+JAM,Jamaica,2011,False,,,
+JAM,Jamaica,2012,False,,,
+JAM,Jamaica,2013,False,,,
+JAM,Jamaica,2014,False,0.0598,6.0,0.0
+JAM,Jamaica,2015,False,0.045,4.5,0.0
+JAM,Jamaica,2016,False,0.0255,2.6,0.0
+JAM,Jamaica,2017,False,0.1361,13.6,0.0
+JAM,Jamaica,2018,False,0.0494,4.9,0.0
+JAM,Jamaica,2019,False,0.0738,7.4,0.0
+JAM,Jamaica,2020,False,0.179,17.9,0.0
+JAM,Jamaica,2021,False,0.0698,7.0,0.0
+JAM,Jamaica,2022,False,0.6484,64.8,1.0
+JAM,Jamaica,2023,False,0.2122,21.2,0.0
+JAM,Jamaica,2024,False,0.1765,17.6,0.0
+JAM,Jamaica,2025,True,0.1233,12.3,0.0
+JOR,Jordan,2010,False,,,
+JOR,Jordan,2011,False,,,
+JOR,Jordan,2012,False,,,
+JOR,Jordan,2013,False,,,
+JOR,Jordan,2014,False,0.0275,2.8,0.0
+JOR,Jordan,2015,False,0.0531,5.3,0.0
+JOR,Jordan,2016,False,0.0212,2.1,0.0
+JOR,Jordan,2017,False,0.0932,9.3,0.0
+JOR,Jordan,2018,False,0.0973,9.7,0.0
+JOR,Jordan,2019,False,0.0189,1.9,0.0
+JOR,Jordan,2020,False,0.0289,2.9,0.0
+JOR,Jordan,2021,False,0.0169,1.7,0.0
+JOR,Jordan,2022,False,0.1698,17.0,0.0
+JOR,Jordan,2023,False,0.0382,3.8,0.0
+JOR,Jordan,2024,False,0.0309,3.1,0.0
+JOR,Jordan,2025,True,0.029,2.9,0.0
+JPN,Japan,2010,False,,,
+JPN,Japan,2011,False,,,
+JPN,Japan,2012,False,,,
+JPN,Japan,2013,False,,,
+JPN,Japan,2014,False,0.0305,3.0,0.0
+JPN,Japan,2015,False,0.0173,1.7,0.0
+JPN,Japan,2016,False,0.0078,0.8,0.0
+JPN,Japan,2017,False,0.0089,0.9,0.0
+JPN,Japan,2018,False,0.0152,1.5,0.0
+JPN,Japan,2019,False,0.0098,1.0,0.0
+JPN,Japan,2020,False,0.0273,2.7,0.0
+JPN,Japan,2021,False,0.0219,2.2,0.0
+JPN,Japan,2022,False,0.0534,5.3,0.0
+JPN,Japan,2023,False,0.0331,3.3,0.0
+JPN,Japan,2024,False,0.0218,2.2,0.0
+JPN,Japan,2025,True,0.0506,5.1,0.0
+KAZ,Kazakhstan,2010,False,,,
+KAZ,Kazakhstan,2011,False,,,
+KAZ,Kazakhstan,2012,False,,,
+KAZ,Kazakhstan,2013,False,,,
+KAZ,Kazakhstan,2014,False,0.2834,28.3,0.0
+KAZ,Kazakhstan,2015,False,0.3824,38.2,1.0
+KAZ,Kazakhstan,2016,False,0.7655,76.6,1.0
+KAZ,Kazakhstan,2017,False,0.1975,19.8,0.0
+KAZ,Kazakhstan,2018,False,0.133,13.3,0.0
+KAZ,Kazakhstan,2019,False,0.0853,8.5,0.0
+KAZ,Kazakhstan,2020,False,0.6028,60.3,1.0
+KAZ,Kazakhstan,2021,False,0.164,16.4,0.0
+KAZ,Kazakhstan,2022,False,0.6719,67.2,1.0
+KAZ,Kazakhstan,2023,False,0.5304,53.0,1.0
+KAZ,Kazakhstan,2024,False,0.2052,20.5,0.0
+KAZ,Kazakhstan,2025,True,0.6802,68.0,1.0
+KEN,Kenya,2010,False,,,
+KEN,Kenya,2011,False,,,
+KEN,Kenya,2012,False,,,
+KEN,Kenya,2013,False,,,
+KEN,Kenya,2014,False,0.0207,2.1,0.0
+KEN,Kenya,2015,False,0.0492,4.9,0.0
+KEN,Kenya,2016,False,0.032,3.2,0.0
+KEN,Kenya,2017,False,0.1944,19.4,0.0
+KEN,Kenya,2018,False,0.0364,3.6,0.0
+KEN,Kenya,2019,False,0.182,18.2,0.0
+KEN,Kenya,2020,False,0.1956,19.6,0.0
+KEN,Kenya,2021,False,0.0586,5.9,0.0
+KEN,Kenya,2022,False,0.2959,29.6,0.0
+KEN,Kenya,2023,False,0.2101,21.0,0.0
+KEN,Kenya,2024,False,0.1174,11.7,0.0
+KEN,Kenya,2025,True,0.0682,6.8,0.0
+KGZ,Kyrgyzstan,2010,False,,,
+KGZ,Kyrgyzstan,2011,False,,,
+KGZ,Kyrgyzstan,2012,False,,,
+KGZ,Kyrgyzstan,2013,False,,,
+KGZ,Kyrgyzstan,2014,False,0.5764,57.6,1.0
+KGZ,Kyrgyzstan,2015,False,0.1297,13.0,0.0
+KGZ,Kyrgyzstan,2016,False,0.019,1.9,0.0
+KGZ,Kyrgyzstan,2017,False,0.1104,11.0,0.0
+KGZ,Kyrgyzstan,2018,False,0.0803,8.0,0.0
+KGZ,Kyrgyzstan,2019,False,0.0415,4.2,0.0
+KGZ,Kyrgyzstan,2020,False,0.349,34.9,1.0
+KGZ,Kyrgyzstan,2021,False,0.4556,45.6,1.0
+KGZ,Kyrgyzstan,2022,False,0.9495,95.0,1.0
+KGZ,Kyrgyzstan,2023,False,0.7124,71.2,1.0
+KGZ,Kyrgyzstan,2024,False,0.3762,37.6,1.0
+KGZ,Kyrgyzstan,2025,True,0.3107,31.1,0.0
+KHM,Cambodia,2010,False,,,
+KHM,Cambodia,2011,False,,,
+KHM,Cambodia,2012,False,,,
+KHM,Cambodia,2013,False,,,
+KHM,Cambodia,2014,False,0.0271,2.7,0.0
+KHM,Cambodia,2015,False,0.0325,3.2,0.0
+KHM,Cambodia,2016,False,0.1063,10.6,0.0
+KHM,Cambodia,2017,False,0.0507,5.1,0.0
+KHM,Cambodia,2018,False,0.0636,6.4,0.0
+KHM,Cambodia,2019,False,0.0867,8.7,0.0
+KHM,Cambodia,2020,False,0.3168,31.7,0.0
+KHM,Cambodia,2021,False,0.1707,17.1,0.0
+KHM,Cambodia,2022,False,0.2846,28.5,0.0
+KHM,Cambodia,2023,False,0.0325,3.2,0.0
+KHM,Cambodia,2024,False,0.0184,1.8,0.0
+KHM,Cambodia,2025,True,0.0543,5.4,0.0
+KOR,South Korea,2010,False,,,
+KOR,South Korea,2011,False,,,
+KOR,South Korea,2012,False,,,
+KOR,South Korea,2013,False,,,
+KOR,South Korea,2014,False,0.016,1.6,0.0
+KOR,South Korea,2015,False,0.0072,0.7,0.0
+KOR,South Korea,2016,False,0.0158,1.6,0.0
+KOR,South Korea,2017,False,0.0383,3.8,0.0
+KOR,South Korea,2018,False,0.0193,1.9,0.0
+KOR,South Korea,2019,False,0.0081,0.8,0.0
+KOR,South Korea,2020,False,0.017,1.7,0.0
+KOR,South Korea,2021,False,0.0422,4.2,0.0
+KOR,South Korea,2022,False,0.1929,19.3,0.0
+KOR,South Korea,2023,False,0.0272,2.7,0.0
+KOR,South Korea,2024,False,0.0196,2.0,0.0
+KOR,South Korea,2025,True,0.0139,1.4,0.0
+KWT,Kuwait,2010,False,,,
+KWT,Kuwait,2011,False,,,
+KWT,Kuwait,2012,False,,,
+KWT,Kuwait,2013,False,,,
+KWT,Kuwait,2014,False,0.0498,5.0,0.0
+KWT,Kuwait,2015,False,0.0476,4.8,0.0
+KWT,Kuwait,2016,False,0.0536,5.4,0.0
+KWT,Kuwait,2017,False,0.1779,17.8,0.0
+KWT,Kuwait,2018,False,0.0436,4.4,0.0
+KWT,Kuwait,2019,False,0.0776,7.8,0.0
+KWT,Kuwait,2020,False,0.1066,10.7,0.0
+KWT,Kuwait,2021,False,0.1023,10.2,0.0
+KWT,Kuwait,2022,False,0.4155,41.6,1.0
+KWT,Kuwait,2023,False,0.1917,19.2,0.0
+KWT,Kuwait,2024,False,0.2037,20.4,0.0
+KWT,Kuwait,2025,True,0.1034,10.3,0.0
+LAO,Laos,2010,False,,,
+LAO,Laos,2011,False,,,
+LAO,Laos,2012,False,,,
+LAO,Laos,2013,False,,,
+LAO,Laos,2014,False,0.1033,10.3,0.0
+LAO,Laos,2015,False,0.0619,6.2,0.0
+LAO,Laos,2016,False,0.0736,7.4,0.0
+LAO,Laos,2017,False,0.1919,19.2,0.0
+LAO,Laos,2018,False,0.2248,22.5,0.0
+LAO,Laos,2019,False,0.2601,26.0,0.0
+LAO,Laos,2020,False,0.2732,27.3,0.0
+LAO,Laos,2021,False,0.0537,5.4,0.0
+LAO,Laos,2022,False,0.7657,76.6,1.0
+LAO,Laos,2023,False,0.7487,74.9,1.0
+LAO,Laos,2024,False,0.8408,84.1,1.0
+LAO,Laos,2025,True,0.1331,13.3,0.0
+LBN,Lebanon,2010,False,,,
+LBN,Lebanon,2011,False,,,
+LBN,Lebanon,2012,False,,,
+LBN,Lebanon,2013,False,,,
+LBN,Lebanon,2014,False,0.0952,9.5,0.0
+LBN,Lebanon,2015,False,0.0798,8.0,0.0
+LBN,Lebanon,2016,False,0.027,2.7,0.0
+LBN,Lebanon,2017,False,0.051,5.1,0.0
+LBN,Lebanon,2018,False,0.1123,11.2,0.0
+LBN,Lebanon,2019,False,0.1556,15.6,0.0
+LBN,Lebanon,2020,False,0.8917,89.2,1.0
+LBN,Lebanon,2021,False,0.9185,91.8,1.0
+LBN,Lebanon,2022,False,0.9816,98.2,1.0
+LBN,Lebanon,2023,False,0.9663,96.6,1.0
+LBN,Lebanon,2024,False,0.9761,97.6,1.0
+LBN,Lebanon,2025,True,0.8292,82.9,1.0
+LBR,Liberia,2010,False,,,
+LBR,Liberia,2011,False,,,
+LBR,Liberia,2012,False,,,
+LBR,Liberia,2013,False,,,
+LBR,Liberia,2014,False,0.23,23.0,0.0
+LBR,Liberia,2015,False,0.3736,37.4,1.0
+LBR,Liberia,2016,False,0.3736,37.4,1.0
+LBR,Liberia,2017,False,0.6167,61.7,1.0
+LBR,Liberia,2018,False,0.7663,76.6,1.0
+LBR,Liberia,2019,False,0.924,92.4,1.0
+LBR,Liberia,2020,False,0.8309,83.1,1.0
+LBR,Liberia,2021,False,0.285,28.5,0.0
+LBR,Liberia,2022,False,0.5404,54.0,1.0
+LBR,Liberia,2023,False,0.4545,45.4,1.0
+LBR,Liberia,2024,False,0.2139,21.4,0.0
+LBR,Liberia,2025,True,0.2627,26.3,0.0
+LBY,Libya,2010,False,,,
+LBY,Libya,2011,False,,,
+LBY,Libya,2012,False,,,
+LBY,Libya,2013,False,,,
+LBY,Libya,2014,False,0.2092,20.9,0.0
+LBY,Libya,2015,False,0.7496,75.0,1.0
+LBY,Libya,2016,False,0.7984,79.8,1.0
+LBY,Libya,2017,False,0.8299,83.0,1.0
+LBY,Libya,2018,False,0.821,82.1,1.0
+LBY,Libya,2019,False,0.3885,38.8,1.0
+LBY,Libya,2020,False,0.3295,33.0,0.0
+LBY,Libya,2021,False,0.6734,67.3,1.0
+LBY,Libya,2022,False,0.8019,80.2,1.0
+LBY,Libya,2023,False,0.4501,45.0,1.0
+LBY,Libya,2024,False,0.6251,62.5,1.0
+LBY,Libya,2025,True,0.467,46.7,1.0
+LKA,Sri Lanka,2010,False,,,
+LKA,Sri Lanka,2011,False,,,
+LKA,Sri Lanka,2012,False,,,
+LKA,Sri Lanka,2013,False,,,
+LKA,Sri Lanka,2014,False,0.035,3.5,0.0
+LKA,Sri Lanka,2015,False,0.1409,14.1,0.0
+LKA,Sri Lanka,2016,False,0.0426,4.3,0.0
+LKA,Sri Lanka,2017,False,0.1734,17.3,0.0
+LKA,Sri Lanka,2018,False,0.0627,6.3,0.0
+LKA,Sri Lanka,2019,False,0.1238,12.4,0.0
+LKA,Sri Lanka,2020,False,0.2935,29.4,0.0
+LKA,Sri Lanka,2021,False,0.0837,8.4,0.0
+LKA,Sri Lanka,2022,False,0.8868,88.7,1.0
+LKA,Sri Lanka,2023,False,0.6368,63.7,1.0
+LKA,Sri Lanka,2024,False,0.0674,6.7,0.0
+LKA,Sri Lanka,2025,True,0.118,11.8,0.0
+LSO,Lesotho,2010,False,,,
+LSO,Lesotho,2011,False,,,
+LSO,Lesotho,2012,False,,,
+LSO,Lesotho,2013,False,,,
+LSO,Lesotho,2014,False,0.0904,9.0,0.0
+LSO,Lesotho,2015,False,0.0201,2.0,0.0
+LSO,Lesotho,2016,False,0.1841,18.4,0.0
+LSO,Lesotho,2017,False,0.1702,17.0,0.0
+LSO,Lesotho,2018,False,0.0731,7.3,0.0
+LSO,Lesotho,2019,False,0.0888,8.9,0.0
+LSO,Lesotho,2020,False,0.183,18.3,0.0
+LSO,Lesotho,2021,False,0.0585,5.9,0.0
+LSO,Lesotho,2022,False,0.3626,36.3,1.0
+LSO,Lesotho,2023,False,0.1094,10.9,0.0
+LSO,Lesotho,2024,False,0.1719,17.2,0.0
+LSO,Lesotho,2025,True,0.0819,8.2,0.0
+LTU,Lithuania,2010,False,,,
+LTU,Lithuania,2011,False,,,
+LTU,Lithuania,2012,False,,,
+LTU,Lithuania,2013,False,,,
+LTU,Lithuania,2014,False,0.1772,17.7,0.0
+LTU,Lithuania,2015,False,0.0098,1.0,0.0
+LTU,Lithuania,2016,False,0.0096,1.0,0.0
+LTU,Lithuania,2017,False,0.192,19.2,0.0
+LTU,Lithuania,2018,False,0.126,12.6,0.0
+LTU,Lithuania,2019,False,0.0566,5.7,0.0
+LTU,Lithuania,2020,False,0.0776,7.8,0.0
+LTU,Lithuania,2021,False,0.073,7.3,0.0
+LTU,Lithuania,2022,False,0.9595,96.0,1.0
+LTU,Lithuania,2023,False,0.1394,13.9,0.0
+LTU,Lithuania,2024,False,0.0335,3.4,0.0
+LTU,Lithuania,2025,True,0.0625,6.2,0.0
+LUX,Luxembourg,2010,False,,,
+LUX,Luxembourg,2011,False,,,
+LUX,Luxembourg,2012,False,,,
+LUX,Luxembourg,2013,False,,,
+LUX,Luxembourg,2014,False,0.0635,6.4,0.0
+LUX,Luxembourg,2015,False,0.0219,2.2,0.0
+LUX,Luxembourg,2016,False,0.0122,1.2,0.0
+LUX,Luxembourg,2017,False,0.0916,9.2,0.0
+LUX,Luxembourg,2018,False,0.0093,0.9,0.0
+LUX,Luxembourg,2019,False,0.0281,2.8,0.0
+LUX,Luxembourg,2020,False,0.0365,3.6,0.0
+LUX,Luxembourg,2021,False,0.0496,5.0,0.0
+LUX,Luxembourg,2022,False,0.4964,49.6,1.0
+LUX,Luxembourg,2023,False,0.1496,15.0,0.0
+LUX,Luxembourg,2024,False,0.0394,3.9,0.0
+LUX,Luxembourg,2025,True,0.0329,3.3,0.0
+LVA,Latvia,2010,False,,,
+LVA,Latvia,2011,False,,,
+LVA,Latvia,2012,False,,,
+LVA,Latvia,2013,False,,,
+LVA,Latvia,2014,False,0.0651,6.5,0.0
+LVA,Latvia,2015,False,0.0111,1.1,0.0
+LVA,Latvia,2016,False,0.0085,0.8,0.0
+LVA,Latvia,2017,False,0.0469,4.7,0.0
+LVA,Latvia,2018,False,0.0416,4.2,0.0
+LVA,Latvia,2019,False,0.0942,9.4,0.0
+LVA,Latvia,2020,False,0.031,3.1,0.0
+LVA,Latvia,2021,False,0.0753,7.5,0.0
+LVA,Latvia,2022,False,0.9556,95.6,1.0
+LVA,Latvia,2023,False,0.2273,22.7,0.0
+LVA,Latvia,2024,False,0.0713,7.1,0.0
+LVA,Latvia,2025,True,0.097,9.7,0.0
+MAC,Macau,2010,False,,,
+MAC,Macau,2011,False,,,
+MAC,Macau,2012,False,,,
+MAC,Macau,2013,False,,,
+MAC,Macau,2014,False,0.9393,93.9,1.0
+MAC,Macau,2015,False,0.2597,26.0,0.0
+MAC,Macau,2016,False,0.1811,18.1,0.0
+MAC,Macau,2017,False,0.164,16.4,0.0
+MAC,Macau,2018,False,0.8836,88.4,1.0
+MAC,Macau,2019,False,0.7622,76.2,1.0
+MAC,Macau,2020,False,0.0684,6.8,0.0
+MAC,Macau,2021,False,0.1897,19.0,0.0
+MAC,Macau,2022,False,0.639,63.9,1.0
+MAC,Macau,2023,False,0.7287,72.9,1.0
+MAC,Macau,2024,False,0.8428,84.3,1.0
+MAC,Macau,2025,True,0.3517,35.2,1.0
+MAR,Morocco,2010,False,,,
+MAR,Morocco,2011,False,,,
+MAR,Morocco,2012,False,,,
+MAR,Morocco,2013,False,,,
+MAR,Morocco,2014,False,0.0254,2.5,0.0
+MAR,Morocco,2015,False,0.0276,2.8,0.0
+MAR,Morocco,2016,False,0.0938,9.4,0.0
+MAR,Morocco,2017,False,0.0469,4.7,0.0
+MAR,Morocco,2018,False,0.2158,21.6,0.0
+MAR,Morocco,2019,False,0.0227,2.3,0.0
+MAR,Morocco,2020,False,0.1133,11.3,0.0
+MAR,Morocco,2021,False,0.068,6.8,0.0
+MAR,Morocco,2022,False,0.4355,43.6,1.0
+MAR,Morocco,2023,False,0.1734,17.3,0.0
+MAR,Morocco,2024,False,0.017,1.7,0.0
+MAR,Morocco,2025,True,0.0174,1.7,0.0
+MDA,Moldova,2010,False,,,
+MDA,Moldova,2011,False,,,
+MDA,Moldova,2012,False,,,
+MDA,Moldova,2013,False,,,
+MDA,Moldova,2014,False,0.3442,34.4,0.0
+MDA,Moldova,2015,False,0.3755,37.6,1.0
+MDA,Moldova,2016,False,0.0618,6.2,0.0
+MDA,Moldova,2017,False,0.216,21.6,0.0
+MDA,Moldova,2018,False,0.0761,7.6,0.0
+MDA,Moldova,2019,False,0.0981,9.8,0.0
+MDA,Moldova,2020,False,0.328,32.8,0.0
+MDA,Moldova,2021,False,0.1725,17.2,0.0
+MDA,Moldova,2022,False,0.9129,91.3,1.0
+MDA,Moldova,2023,False,0.4582,45.8,1.0
+MDA,Moldova,2024,False,0.1565,15.6,0.0
+MDA,Moldova,2025,True,0.202,20.2,0.0
+MDG,Madagascar,2010,False,,,
+MDG,Madagascar,2011,False,,,
+MDG,Madagascar,2012,False,,,
+MDG,Madagascar,2013,False,,,
+MDG,Madagascar,2014,False,0.0313,3.1,0.0
+MDG,Madagascar,2015,False,0.0792,7.9,0.0
+MDG,Madagascar,2016,False,0.0609,6.1,0.0
+MDG,Madagascar,2017,False,0.1396,14.0,0.0
+MDG,Madagascar,2018,False,0.1086,10.9,0.0
+MDG,Madagascar,2019,False,0.0709,7.1,0.0
+MDG,Madagascar,2020,False,0.2396,24.0,0.0
+MDG,Madagascar,2021,False,0.0745,7.4,0.0
+MDG,Madagascar,2022,False,0.2572,25.7,0.0
+MDG,Madagascar,2023,False,0.077,7.7,0.0
+MDG,Madagascar,2024,False,0.0671,6.7,0.0
+MDG,Madagascar,2025,True,0.1011,10.1,0.0
+MDV,Maldives,2010,False,,,
+MDV,Maldives,2011,False,,,
+MDV,Maldives,2012,False,,,
+MDV,Maldives,2013,False,,,
+MDV,Maldives,2014,False,0.304,30.4,0.0
+MDV,Maldives,2015,False,0.1171,11.7,0.0
+MDV,Maldives,2016,False,0.0318,3.2,0.0
+MDV,Maldives,2017,False,0.1646,16.5,0.0
+MDV,Maldives,2018,False,0.1224,12.2,0.0
+MDV,Maldives,2019,False,0.1506,15.1,0.0
+MDV,Maldives,2020,False,0.4867,48.7,1.0
+MDV,Maldives,2021,False,0.0491,4.9,0.0
+MDV,Maldives,2022,False,0.6886,68.9,1.0
+MDV,Maldives,2023,False,0.1606,16.1,0.0
+MDV,Maldives,2024,False,0.1136,11.4,0.0
+MDV,Maldives,2025,True,0.1578,15.8,0.0
+MEX,Mexico,2010,False,,,
+MEX,Mexico,2011,False,,,
+MEX,Mexico,2012,False,,,
+MEX,Mexico,2013,False,,,
+MEX,Mexico,2014,False,0.0396,4.0,0.0
+MEX,Mexico,2015,False,0.0269,2.7,0.0
+MEX,Mexico,2016,False,0.0399,4.0,0.0
+MEX,Mexico,2017,False,0.0458,4.6,0.0
+MEX,Mexico,2018,False,0.0181,1.8,0.0
+MEX,Mexico,2019,False,0.0473,4.7,0.0
+MEX,Mexico,2020,False,0.168,16.8,0.0
+MEX,Mexico,2021,False,0.0885,8.8,0.0
+MEX,Mexico,2022,False,0.4325,43.2,1.0
+MEX,Mexico,2023,False,0.0552,5.5,0.0
+MEX,Mexico,2024,False,0.0669,6.7,0.0
+MEX,Mexico,2025,True,0.0428,4.3,0.0
+MKD,North Macedonia,2010,False,,,
+MKD,North Macedonia,2011,False,,,
+MKD,North Macedonia,2012,False,,,
+MKD,North Macedonia,2013,False,,,
+MKD,North Macedonia,2014,False,0.0732,7.3,0.0
+MKD,North Macedonia,2015,False,0.1898,19.0,0.0
+MKD,North Macedonia,2016,False,0.0121,1.2,0.0
+MKD,North Macedonia,2017,False,0.0342,3.4,0.0
+MKD,North Macedonia,2018,False,0.0072,0.7,0.0
+MKD,North Macedonia,2019,False,0.027,2.7,0.0
+MKD,North Macedonia,2020,False,0.1555,15.6,0.0
+MKD,North Macedonia,2021,False,0.0679,6.8,0.0
+MKD,North Macedonia,2022,False,0.8373,83.7,1.0
+MKD,North Macedonia,2023,False,0.1724,17.2,0.0
+MKD,North Macedonia,2024,False,0.0739,7.4,0.0
+MKD,North Macedonia,2025,True,0.0782,7.8,0.0
+MLI,Mali,2010,False,,,
+MLI,Mali,2011,False,,,
+MLI,Mali,2012,False,,,
+MLI,Mali,2013,False,,,
+MLI,Mali,2014,False,0.0477,4.8,0.0
+MLI,Mali,2015,False,0.0767,7.7,0.0
+MLI,Mali,2016,False,0.0297,3.0,0.0
+MLI,Mali,2017,False,0.0363,3.6,0.0
+MLI,Mali,2018,False,0.0444,4.4,0.0
+MLI,Mali,2019,False,0.0405,4.0,0.0
+MLI,Mali,2020,False,0.0797,8.0,0.0
+MLI,Mali,2021,False,0.2433,24.3,0.0
+MLI,Mali,2022,False,0.28,28.0,0.0
+MLI,Mali,2023,False,0.0603,6.0,0.0
+MLI,Mali,2024,False,0.1211,12.1,0.0
+MLI,Mali,2025,True,0.1064,10.6,0.0
+MLT,Malta,2010,False,,,
+MLT,Malta,2011,False,,,
+MLT,Malta,2012,False,,,
+MLT,Malta,2013,False,,,
+MLT,Malta,2014,False,0.096,9.6,0.0
+MLT,Malta,2015,False,0.0835,8.4,0.0
+MLT,Malta,2016,False,0.8024,80.2,1.0
+MLT,Malta,2017,False,0.0964,9.6,0.0
+MLT,Malta,2018,False,0.6551,65.5,1.0
+MLT,Malta,2019,False,0.4397,44.0,1.0
+MLT,Malta,2020,False,0.1022,10.2,0.0
+MLT,Malta,2021,False,0.0478,4.8,0.0
+MLT,Malta,2022,False,0.8184,81.8,1.0
+MLT,Malta,2023,False,0.1713,17.1,0.0
+MLT,Malta,2024,False,0.2876,28.8,0.0
+MLT,Malta,2025,True,0.124,12.4,0.0
+MMR,Myanmar,2010,False,,,
+MMR,Myanmar,2011,False,,,
+MMR,Myanmar,2012,False,,,
+MMR,Myanmar,2013,False,,,
+MMR,Myanmar,2014,False,0.0684,6.8,0.0
+MMR,Myanmar,2015,False,0.1607,16.1,0.0
+MMR,Myanmar,2016,False,0.1114,11.1,0.0
+MMR,Myanmar,2017,False,0.0694,6.9,0.0
+MMR,Myanmar,2018,False,0.0594,5.9,0.0
+MMR,Myanmar,2019,False,0.0716,7.2,0.0
+MMR,Myanmar,2020,False,0.0971,9.7,0.0
+MMR,Myanmar,2021,False,0.324,32.4,0.0
+MMR,Myanmar,2022,False,0.7646,76.5,1.0
+MMR,Myanmar,2023,False,0.9474,94.7,1.0
+MMR,Myanmar,2024,False,0.9699,97.0,1.0
+MMR,Myanmar,2025,True,0.9373,93.7,1.0
+MNE,Montenegro,2010,False,,,
+MNE,Montenegro,2011,False,,,
+MNE,Montenegro,2012,False,,,
+MNE,Montenegro,2013,False,,,
+MNE,Montenegro,2014,False,0.1393,13.9,0.0
+MNE,Montenegro,2015,False,0.0395,4.0,0.0
+MNE,Montenegro,2016,False,0.033,3.3,0.0
+MNE,Montenegro,2017,False,0.0261,2.6,0.0
+MNE,Montenegro,2018,False,0.0441,4.4,0.0
+MNE,Montenegro,2019,False,0.0301,3.0,0.0
+MNE,Montenegro,2020,False,0.1794,17.9,0.0
+MNE,Montenegro,2021,False,0.0648,6.5,0.0
+MNE,Montenegro,2022,False,0.8627,86.3,1.0
+MNE,Montenegro,2023,False,0.1113,11.1,0.0
+MNE,Montenegro,2024,False,0.2696,27.0,0.0
+MNE,Montenegro,2025,True,0.1569,15.7,0.0
+MNG,Mongolia,2010,False,,,
+MNG,Mongolia,2011,False,,,
+MNG,Mongolia,2012,False,,,
+MNG,Mongolia,2013,False,,,
+MNG,Mongolia,2014,False,0.8149,81.5,1.0
+MNG,Mongolia,2015,False,0.1714,17.1,0.0
+MNG,Mongolia,2016,False,0.0387,3.9,0.0
+MNG,Mongolia,2017,False,0.1826,18.3,0.0
+MNG,Mongolia,2018,False,0.2333,23.3,0.0
+MNG,Mongolia,2019,False,0.2537,25.4,0.0
+MNG,Mongolia,2020,False,0.3605,36.0,1.0
+MNG,Mongolia,2021,False,0.1643,16.4,0.0
+MNG,Mongolia,2022,False,0.8829,88.3,1.0
+MNG,Mongolia,2023,False,0.6461,64.6,1.0
+MNG,Mongolia,2024,False,0.2334,23.3,0.0
+MNG,Mongolia,2025,True,0.2384,23.8,0.0
+MOZ,Mozambique,2010,False,,,
+MOZ,Mozambique,2011,False,,,
+MOZ,Mozambique,2012,False,,,
+MOZ,Mozambique,2013,False,,,
+MOZ,Mozambique,2014,False,0.0505,5.1,0.0
+MOZ,Mozambique,2015,False,0.1109,11.1,0.0
+MOZ,Mozambique,2016,False,0.4193,41.9,1.0
+MOZ,Mozambique,2017,False,0.5395,54.0,1.0
+MOZ,Mozambique,2018,False,0.0718,7.2,0.0
+MOZ,Mozambique,2019,False,0.0687,6.9,0.0
+MOZ,Mozambique,2020,False,0.2181,21.8,0.0
+MOZ,Mozambique,2021,False,0.2016,20.2,0.0
+MOZ,Mozambique,2022,False,0.6361,63.6,1.0
+MOZ,Mozambique,2023,False,0.2746,27.5,0.0
+MOZ,Mozambique,2024,False,0.2245,22.4,0.0
+MOZ,Mozambique,2025,True,0.1778,17.8,0.0
+MRT,Mauritania,2010,False,,,
+MRT,Mauritania,2011,False,,,
+MRT,Mauritania,2012,False,,,
+MRT,Mauritania,2013,False,,,
+MRT,Mauritania,2014,False,0.0172,1.7,0.0
+MRT,Mauritania,2015,False,0.0161,1.6,0.0
+MRT,Mauritania,2016,False,0.1653,16.5,0.0
+MRT,Mauritania,2017,False,0.101,10.1,0.0
+MRT,Mauritania,2018,False,0.2335,23.4,0.0
+MRT,Mauritania,2019,False,0.0673,6.7,0.0
+MRT,Mauritania,2020,False,0.1093,10.9,0.0
+MRT,Mauritania,2021,False,0.0661,6.6,0.0
+MRT,Mauritania,2022,False,0.8174,81.7,1.0
+MRT,Mauritania,2023,False,0.1579,15.8,0.0
+MRT,Mauritania,2024,False,0.0609,6.1,0.0
+MRT,Mauritania,2025,True,0.0455,4.6,0.0
+MUS,Mauritius,2010,False,,,
+MUS,Mauritius,2011,False,,,
+MUS,Mauritius,2012,False,,,
+MUS,Mauritius,2013,False,,,
+MUS,Mauritius,2014,False,0.0454,4.5,0.0
+MUS,Mauritius,2015,False,0.0195,2.0,0.0
+MUS,Mauritius,2016,False,0.0285,2.8,0.0
+MUS,Mauritius,2017,False,0.0872,8.7,0.0
+MUS,Mauritius,2018,False,0.0411,4.1,0.0
+MUS,Mauritius,2019,False,0.0129,1.3,0.0
+MUS,Mauritius,2020,False,0.1336,13.4,0.0
+MUS,Mauritius,2021,False,0.0867,8.7,0.0
+MUS,Mauritius,2022,False,0.7386,73.9,1.0
+MUS,Mauritius,2023,False,0.1068,10.7,0.0
+MUS,Mauritius,2024,False,0.1105,11.0,0.0
+MUS,Mauritius,2025,True,0.1194,11.9,0.0
+MWI,Malawi,2010,False,,,
+MWI,Malawi,2011,False,,,
+MWI,Malawi,2012,False,,,
+MWI,Malawi,2013,False,,,
+MWI,Malawi,2014,False,0.835,83.5,1.0
+MWI,Malawi,2015,False,0.9483,94.8,1.0
+MWI,Malawi,2016,False,0.9056,90.6,1.0
+MWI,Malawi,2017,False,0.3099,31.0,0.0
+MWI,Malawi,2018,False,0.6283,62.8,1.0
+MWI,Malawi,2019,False,0.1742,17.4,0.0
+MWI,Malawi,2020,False,0.4984,49.8,1.0
+MWI,Malawi,2021,False,0.1672,16.7,0.0
+MWI,Malawi,2022,False,0.8694,86.9,1.0
+MWI,Malawi,2023,False,0.9499,95.0,1.0
+MWI,Malawi,2024,False,0.9445,94.4,1.0
+MWI,Malawi,2025,True,0.9174,91.7,1.0
+MYS,Malaysia,2010,False,,,
+MYS,Malaysia,2011,False,,,
+MYS,Malaysia,2012,False,,,
+MYS,Malaysia,2013,False,,,
+MYS,Malaysia,2014,False,0.0309,3.1,0.0
+MYS,Malaysia,2015,False,0.0177,1.8,0.0
+MYS,Malaysia,2016,False,0.0143,1.4,0.0
+MYS,Malaysia,2017,False,0.0291,2.9,0.0
+MYS,Malaysia,2018,False,0.018,1.8,0.0
+MYS,Malaysia,2019,False,0.0077,0.8,0.0
+MYS,Malaysia,2020,False,0.0448,4.5,0.0
+MYS,Malaysia,2021,False,0.0123,1.2,0.0
+MYS,Malaysia,2022,False,0.3174,31.7,0.0
+MYS,Malaysia,2023,False,0.1073,10.7,0.0
+MYS,Malaysia,2024,False,0.0226,2.3,0.0
+MYS,Malaysia,2025,True,0.019,1.9,0.0
+NAM,Namibia,2010,False,,,
+NAM,Namibia,2011,False,,,
+NAM,Namibia,2012,False,,,
+NAM,Namibia,2013,False,,,
+NAM,Namibia,2014,False,0.0701,7.0,0.0
+NAM,Namibia,2015,False,0.1411,14.1,0.0
+NAM,Namibia,2016,False,0.4709,47.1,1.0
+NAM,Namibia,2017,False,0.1056,10.6,0.0
+NAM,Namibia,2018,False,0.0459,4.6,0.0
+NAM,Namibia,2019,False,0.0802,8.0,0.0
+NAM,Namibia,2020,False,0.0934,9.3,0.0
+NAM,Namibia,2021,False,0.048,4.8,0.0
+NAM,Namibia,2022,False,0.4127,41.3,1.0
+NAM,Namibia,2023,False,0.19,19.0,0.0
+NAM,Namibia,2024,False,0.0978,9.8,0.0
+NAM,Namibia,2025,True,0.0604,6.0,0.0
+NER,Niger,2010,False,,,
+NER,Niger,2011,False,,,
+NER,Niger,2012,False,,,
+NER,Niger,2013,False,,,
+NER,Niger,2014,False,0.1309,13.1,0.0
+NER,Niger,2015,False,0.0672,6.7,0.0
+NER,Niger,2016,False,0.0391,3.9,0.0
+NER,Niger,2017,False,0.1093,10.9,0.0
+NER,Niger,2018,False,0.1564,15.6,0.0
+NER,Niger,2019,False,0.028,2.8,0.0
+NER,Niger,2020,False,0.0612,6.1,0.0
+NER,Niger,2021,False,0.1265,12.6,0.0
+NER,Niger,2022,False,0.1929,19.3,0.0
+NER,Niger,2023,False,0.2615,26.2,0.0
+NER,Niger,2024,False,0.3453,34.5,0.0
+NER,Niger,2025,True,0.2022,20.2,0.0
+NGA,Nigeria,2010,False,,,
+NGA,Nigeria,2011,False,,,
+NGA,Nigeria,2012,False,,,
+NGA,Nigeria,2013,False,,,
+NGA,Nigeria,2014,False,0.1448,14.5,0.0
+NGA,Nigeria,2015,False,0.4059,40.6,1.0
+NGA,Nigeria,2016,False,0.4584,45.8,1.0
+NGA,Nigeria,2017,False,0.6676,66.8,1.0
+NGA,Nigeria,2018,False,0.4801,48.0,1.0
+NGA,Nigeria,2019,False,0.716,71.6,1.0
+NGA,Nigeria,2020,False,0.8555,85.6,1.0
+NGA,Nigeria,2021,False,0.9025,90.2,1.0
+NGA,Nigeria,2022,False,0.8606,86.1,1.0
+NGA,Nigeria,2023,False,0.9442,94.4,1.0
+NGA,Nigeria,2024,False,0.8949,89.5,1.0
+NGA,Nigeria,2025,True,0.8293,82.9,1.0
+NIC,Nicaragua,2010,False,,,
+NIC,Nicaragua,2011,False,,,
+NIC,Nicaragua,2012,False,,,
+NIC,Nicaragua,2013,False,,,
+NIC,Nicaragua,2014,False,0.0302,3.0,0.0
+NIC,Nicaragua,2015,False,0.0763,7.6,0.0
+NIC,Nicaragua,2016,False,0.0251,2.5,0.0
+NIC,Nicaragua,2017,False,0.0238,2.4,0.0
+NIC,Nicaragua,2018,False,0.2599,26.0,0.0
+NIC,Nicaragua,2019,False,0.174,17.4,0.0
+NIC,Nicaragua,2020,False,0.0621,6.2,0.0
+NIC,Nicaragua,2021,False,0.1237,12.4,0.0
+NIC,Nicaragua,2022,False,0.789,78.9,1.0
+NIC,Nicaragua,2023,False,0.3791,37.9,1.0
+NIC,Nicaragua,2024,False,0.1051,10.5,0.0
+NIC,Nicaragua,2025,True,0.0522,5.2,0.0
+NLD,Netherlands,2010,False,,,
+NLD,Netherlands,2011,False,,,
+NLD,Netherlands,2012,False,,,
+NLD,Netherlands,2013,False,,,
+NLD,Netherlands,2014,False,0.0072,0.7,0.0
+NLD,Netherlands,2015,False,0.0133,1.3,0.0
+NLD,Netherlands,2016,False,0.015,1.5,0.0
+NLD,Netherlands,2017,False,0.0128,1.3,0.0
+NLD,Netherlands,2018,False,0.0295,2.9,0.0
+NLD,Netherlands,2019,False,0.0238,2.4,0.0
+NLD,Netherlands,2020,False,0.0357,3.6,0.0
+NLD,Netherlands,2021,False,0.0459,4.6,0.0
+NLD,Netherlands,2022,False,0.7898,79.0,1.0
+NLD,Netherlands,2023,False,0.0812,8.1,0.0
+NLD,Netherlands,2024,False,0.1264,12.6,0.0
+NLD,Netherlands,2025,True,0.0502,5.0,0.0
+NOR,Norway,2010,False,,,
+NOR,Norway,2011,False,,,
+NOR,Norway,2012,False,,,
+NOR,Norway,2013,False,,,
+NOR,Norway,2014,False,0.0086,0.9,0.0
+NOR,Norway,2015,False,0.0141,1.4,0.0
+NOR,Norway,2016,False,0.0388,3.9,0.0
+NOR,Norway,2017,False,0.05,5.0,0.0
+NOR,Norway,2018,False,0.0393,3.9,0.0
+NOR,Norway,2019,False,0.0384,3.8,0.0
+NOR,Norway,2020,False,0.0364,3.6,0.0
+NOR,Norway,2021,False,0.0748,7.5,0.0
+NOR,Norway,2022,False,0.2096,21.0,0.0
+NOR,Norway,2023,False,0.0597,6.0,0.0
+NOR,Norway,2024,False,0.0638,6.4,0.0
+NOR,Norway,2025,True,0.0356,3.6,0.0
+NPL,Nepal,2010,False,,,
+NPL,Nepal,2011,False,,,
+NPL,Nepal,2012,False,,,
+NPL,Nepal,2013,False,,,
+NPL,Nepal,2014,False,0.0255,2.6,0.0
+NPL,Nepal,2015,False,0.0821,8.2,0.0
+NPL,Nepal,2016,False,0.5154,51.5,1.0
+NPL,Nepal,2017,False,0.0973,9.7,0.0
+NPL,Nepal,2018,False,0.4729,47.3,1.0
+NPL,Nepal,2019,False,0.1187,11.9,0.0
+NPL,Nepal,2020,False,0.2446,24.5,0.0
+NPL,Nepal,2021,False,0.1238,12.4,0.0
+NPL,Nepal,2022,False,0.5161,51.6,1.0
+NPL,Nepal,2023,False,0.163,16.3,0.0
+NPL,Nepal,2024,False,0.1323,13.2,0.0
+NPL,Nepal,2025,True,0.0543,5.4,0.0
+NZL,New Zealand,2010,False,,,
+NZL,New Zealand,2011,False,,,
+NZL,New Zealand,2012,False,,,
+NZL,New Zealand,2013,False,,,
+NZL,New Zealand,2014,False,0.0522,5.2,0.0
+NZL,New Zealand,2015,False,0.0344,3.4,0.0
+NZL,New Zealand,2016,False,0.0515,5.1,0.0
+NZL,New Zealand,2017,False,0.0852,8.5,0.0
+NZL,New Zealand,2018,False,0.0623,6.2,0.0
+NZL,New Zealand,2019,False,0.0349,3.5,0.0
+NZL,New Zealand,2020,False,0.0926,9.3,0.0
+NZL,New Zealand,2021,False,0.1021,10.2,0.0
+NZL,New Zealand,2022,False,0.2179,21.8,0.0
+NZL,New Zealand,2023,False,0.095,9.5,0.0
+NZL,New Zealand,2024,False,0.1251,12.5,0.0
+NZL,New Zealand,2025,True,0.0833,8.3,0.0
+OMN,Oman,2010,False,,,
+OMN,Oman,2011,False,,,
+OMN,Oman,2012,False,,,
+OMN,Oman,2013,False,,,
+OMN,Oman,2014,False,0.2072,20.7,0.0
+OMN,Oman,2015,False,0.0443,4.4,0.0
+OMN,Oman,2016,False,0.0323,3.2,0.0
+OMN,Oman,2017,False,0.4453,44.5,1.0
+OMN,Oman,2018,False,0.051,5.1,0.0
+OMN,Oman,2019,False,0.0508,5.1,0.0
+OMN,Oman,2020,False,0.1265,12.6,0.0
+OMN,Oman,2021,False,0.0316,3.2,0.0
+OMN,Oman,2022,False,0.3693,36.9,1.0
+OMN,Oman,2023,False,0.0841,8.4,0.0
+OMN,Oman,2024,False,0.0551,5.5,0.0
+OMN,Oman,2025,True,0.0253,2.5,0.0
+PAK,Pakistan,2010,False,,,
+PAK,Pakistan,2011,False,,,
+PAK,Pakistan,2012,False,,,
+PAK,Pakistan,2013,False,,,
+PAK,Pakistan,2014,False,0.0718,7.2,0.0
+PAK,Pakistan,2015,False,0.0588,5.9,0.0
+PAK,Pakistan,2016,False,0.0762,7.6,0.0
+PAK,Pakistan,2017,False,0.0744,7.4,0.0
+PAK,Pakistan,2018,False,0.0446,4.5,0.0
+PAK,Pakistan,2019,False,0.691,69.1,1.0
+PAK,Pakistan,2020,False,0.5185,51.8,1.0
+PAK,Pakistan,2021,False,0.3444,34.4,0.0
+PAK,Pakistan,2022,False,0.9298,93.0,1.0
+PAK,Pakistan,2023,False,0.9657,96.6,1.0
+PAK,Pakistan,2024,False,0.6771,67.7,1.0
+PAK,Pakistan,2025,True,0.1687,16.9,0.0
+PAN,Panama,2010,False,,,
+PAN,Panama,2011,False,,,
+PAN,Panama,2012,False,,,
+PAN,Panama,2013,False,,,
+PAN,Panama,2014,False,0.4333,43.3,1.0
+PAN,Panama,2015,False,0.0716,7.2,0.0
+PAN,Panama,2016,False,0.0802,8.0,0.0
+PAN,Panama,2017,False,0.044,4.4,0.0
+PAN,Panama,2018,False,0.1046,10.5,0.0
+PAN,Panama,2019,False,0.0537,5.4,0.0
+PAN,Panama,2020,False,0.0525,5.2,0.0
+PAN,Panama,2021,False,0.1163,11.6,0.0
+PAN,Panama,2022,False,0.6836,68.4,1.0
+PAN,Panama,2023,False,0.101,10.1,0.0
+PAN,Panama,2024,False,0.0774,7.7,0.0
+PAN,Panama,2025,True,0.0142,1.4,0.0
+PER,Peru,2010,False,,,
+PER,Peru,2011,False,,,
+PER,Peru,2012,False,,,
+PER,Peru,2013,False,,,
+PER,Peru,2014,False,0.2716,27.2,0.0
+PER,Peru,2015,False,0.0377,3.8,0.0
+PER,Peru,2016,False,0.0527,5.3,0.0
+PER,Peru,2017,False,0.077,7.7,0.0
+PER,Peru,2018,False,0.0418,4.2,0.0
+PER,Peru,2019,False,0.0492,4.9,0.0
+PER,Peru,2020,False,0.1907,19.1,0.0
+PER,Peru,2021,False,0.2083,20.8,0.0
+PER,Peru,2022,False,0.5882,58.8,1.0
+PER,Peru,2023,False,0.0888,8.9,0.0
+PER,Peru,2024,False,0.0599,6.0,0.0
+PER,Peru,2025,True,0.033,3.3,0.0
+PHL,Philippines,2010,False,,,
+PHL,Philippines,2011,False,,,
+PHL,Philippines,2012,False,,,
+PHL,Philippines,2013,False,,,
+PHL,Philippines,2014,False,0.0308,3.1,0.0
+PHL,Philippines,2015,False,0.0224,2.2,0.0
+PHL,Philippines,2016,False,0.0382,3.8,0.0
+PHL,Philippines,2017,False,0.1251,12.5,0.0
+PHL,Philippines,2018,False,0.0909,9.1,0.0
+PHL,Philippines,2019,False,0.0421,4.2,0.0
+PHL,Philippines,2020,False,0.1483,14.8,0.0
+PHL,Philippines,2021,False,0.0712,7.1,0.0
+PHL,Philippines,2022,False,0.1691,16.9,0.0
+PHL,Philippines,2023,False,0.0819,8.2,0.0
+PHL,Philippines,2024,False,0.0777,7.8,0.0
+PHL,Philippines,2025,True,0.0397,4.0,0.0
+PNG,Papua New Guinea,2010,False,,,
+PNG,Papua New Guinea,2011,False,,,
+PNG,Papua New Guinea,2012,False,,,
+PNG,Papua New Guinea,2013,False,,,
+PNG,Papua New Guinea,2014,False,0.1008,10.1,0.0
+PNG,Papua New Guinea,2015,False,0.3237,32.4,0.0
+PNG,Papua New Guinea,2016,False,0.1443,14.4,0.0
+PNG,Papua New Guinea,2017,False,0.2151,21.5,0.0
+PNG,Papua New Guinea,2018,False,0.1988,19.9,0.0
+PNG,Papua New Guinea,2019,False,0.1178,11.8,0.0
+PNG,Papua New Guinea,2020,False,0.1516,15.2,0.0
+PNG,Papua New Guinea,2021,False,0.067,6.7,0.0
+PNG,Papua New Guinea,2022,False,0.2462,24.6,0.0
+PNG,Papua New Guinea,2023,False,0.1395,14.0,0.0
+PNG,Papua New Guinea,2024,False,0.0323,3.2,0.0
+PNG,Papua New Guinea,2025,True,0.2108,21.1,0.0
+POL,Poland,2010,False,,,
+POL,Poland,2011,False,,,
+POL,Poland,2012,False,,,
+POL,Poland,2013,False,,,
+POL,Poland,2014,False,0.0831,8.3,0.0
+POL,Poland,2015,False,0.0175,1.8,0.0
+POL,Poland,2016,False,0.0997,10.0,0.0
+POL,Poland,2017,False,0.1356,13.6,0.0
+POL,Poland,2018,False,0.1251,12.5,0.0
+POL,Poland,2019,False,0.1374,13.7,0.0
+POL,Poland,2020,False,0.1837,18.4,0.0
+POL,Poland,2021,False,0.0954,9.5,0.0
+POL,Poland,2022,False,0.8614,86.1,1.0
+POL,Poland,2023,False,0.4381,43.8,1.0
+POL,Poland,2024,False,0.1758,17.6,0.0
+POL,Poland,2025,True,0.0623,6.2,0.0
+PRI,Puerto Rico,2010,False,,,
+PRI,Puerto Rico,2011,False,,,
+PRI,Puerto Rico,2012,False,,,
+PRI,Puerto Rico,2013,False,,,
+PRI,Puerto Rico,2014,False,0.0921,9.2,0.0
+PRI,Puerto Rico,2015,False,0.0317,3.2,0.0
+PRI,Puerto Rico,2016,False,0.0156,1.6,0.0
+PRI,Puerto Rico,2017,False,0.1845,18.4,0.0
+PRI,Puerto Rico,2018,False,0.0518,5.2,0.0
+PRI,Puerto Rico,2019,False,0.0357,3.6,0.0
+PRI,Puerto Rico,2020,False,0.0675,6.8,0.0
+PRI,Puerto Rico,2021,False,0.0698,7.0,0.0
+PRI,Puerto Rico,2022,False,0.5137,51.4,1.0
+PRI,Puerto Rico,2023,False,0.1951,19.5,0.0
+PRI,Puerto Rico,2024,False,0.1263,12.6,0.0
+PRI,Puerto Rico,2025,True,0.0268,2.7,0.0
+PRT,Portugal,2010,False,,,
+PRT,Portugal,2011,False,,,
+PRT,Portugal,2012,False,,,
+PRT,Portugal,2013,False,,,
+PRT,Portugal,2014,False,0.0354,3.5,0.0
+PRT,Portugal,2015,False,0.009,0.9,0.0
+PRT,Portugal,2016,False,0.0107,1.1,0.0
+PRT,Portugal,2017,False,0.0209,2.1,0.0
+PRT,Portugal,2018,False,0.0128,1.3,0.0
+PRT,Portugal,2019,False,0.0136,1.4,0.0
+PRT,Portugal,2020,False,0.1665,16.7,0.0
+PRT,Portugal,2021,False,0.0563,5.6,0.0
+PRT,Portugal,2022,False,0.7249,72.5,1.0
+PRT,Portugal,2023,False,0.1066,10.7,0.0
+PRT,Portugal,2024,False,0.0553,5.5,0.0
+PRT,Portugal,2025,True,0.0182,1.8,0.0
+PRY,Paraguay,2010,False,,,
+PRY,Paraguay,2011,False,,,
+PRY,Paraguay,2012,False,,,
+PRY,Paraguay,2013,False,,,
+PRY,Paraguay,2014,False,0.5828,58.3,1.0
+PRY,Paraguay,2015,False,0.1218,12.2,0.0
+PRY,Paraguay,2016,False,0.0864,8.6,0.0
+PRY,Paraguay,2017,False,0.094,9.4,0.0
+PRY,Paraguay,2018,False,0.0895,9.0,0.0
+PRY,Paraguay,2019,False,0.1736,17.4,0.0
+PRY,Paraguay,2020,False,0.0677,6.8,0.0
+PRY,Paraguay,2021,False,0.094,9.4,0.0
+PRY,Paraguay,2022,False,0.6684,66.8,1.0
+PRY,Paraguay,2023,False,0.2179,21.8,0.0
+PRY,Paraguay,2024,False,0.1484,14.8,0.0
+PRY,Paraguay,2025,True,0.1083,10.8,0.0
+PSE,Palestine,2010,False,,,
+PSE,Palestine,2011,False,,,
+PSE,Palestine,2012,False,,,
+PSE,Palestine,2013,False,,,
+PSE,Palestine,2014,False,0.1383,13.8,0.0
+PSE,Palestine,2015,False,0.0913,9.1,0.0
+PSE,Palestine,2016,False,0.1563,15.6,0.0
+PSE,Palestine,2017,False,0.1798,18.0,0.0
+PSE,Palestine,2018,False,0.0981,9.8,0.0
+PSE,Palestine,2019,False,0.0625,6.2,0.0
+PSE,Palestine,2020,False,0.2654,26.5,0.0
+PSE,Palestine,2021,False,0.0716,7.2,0.0
+PSE,Palestine,2022,False,0.4524,45.2,1.0
+PSE,Palestine,2023,False,0.1359,13.6,0.0
+PSE,Palestine,2024,False,0.8537,85.4,1.0
+PSE,Palestine,2025,True,0.5424,54.2,1.0
+QAT,Qatar,2010,False,,,
+QAT,Qatar,2011,False,,,
+QAT,Qatar,2012,False,,,
+QAT,Qatar,2013,False,,,
+QAT,Qatar,2014,False,0.1059,10.6,0.0
+QAT,Qatar,2015,False,0.0426,4.3,0.0
+QAT,Qatar,2016,False,0.0427,4.3,0.0
+QAT,Qatar,2017,False,0.076,7.6,0.0
+QAT,Qatar,2018,False,0.0463,4.6,0.0
+QAT,Qatar,2019,False,0.0615,6.2,0.0
+QAT,Qatar,2020,False,0.0594,5.9,0.0
+QAT,Qatar,2021,False,0.0286,2.9,0.0
+QAT,Qatar,2022,False,0.5059,50.6,1.0
+QAT,Qatar,2023,False,0.129,12.9,0.0
+QAT,Qatar,2024,False,0.0792,7.9,0.0
+QAT,Qatar,2025,True,0.0396,4.0,0.0
+ROU,Romania,2010,False,,,
+ROU,Romania,2011,False,,,
+ROU,Romania,2012,False,,,
+ROU,Romania,2013,False,,,
+ROU,Romania,2014,False,0.0508,5.1,0.0
+ROU,Romania,2015,False,0.071,7.1,0.0
+ROU,Romania,2016,False,0.0459,4.6,0.0
+ROU,Romania,2017,False,0.0918,9.2,0.0
+ROU,Romania,2018,False,0.3462,34.6,0.0
+ROU,Romania,2019,False,0.1485,14.8,0.0
+ROU,Romania,2020,False,0.242,24.2,0.0
+ROU,Romania,2021,False,0.0988,9.9,0.0
+ROU,Romania,2022,False,0.8044,80.4,1.0
+ROU,Romania,2023,False,0.4426,44.3,1.0
+ROU,Romania,2024,False,0.2338,23.4,0.0
+ROU,Romania,2025,True,0.2319,23.2,0.0
+RUS,Russia,2010,False,,,
+RUS,Russia,2011,False,,,
+RUS,Russia,2012,False,,,
+RUS,Russia,2013,False,,,
+RUS,Russia,2014,False,0.0185,1.8,0.0
+RUS,Russia,2015,False,0.5929,59.3,1.0
+RUS,Russia,2016,False,0.1397,14.0,0.0
+RUS,Russia,2017,False,0.0542,5.4,0.0
+RUS,Russia,2018,False,0.0435,4.4,0.0
+RUS,Russia,2019,False,0.0575,5.8,0.0
+RUS,Russia,2020,False,0.0977,9.8,0.0
+RUS,Russia,2021,False,0.11,11.0,0.0
+RUS,Russia,2022,False,0.4106,41.1,1.0
+RUS,Russia,2023,False,0.1978,19.8,0.0
+RUS,Russia,2024,False,0.3027,30.3,0.0
+RUS,Russia,2025,True,0.2262,22.6,0.0
+RWA,Rwanda,2010,False,,,
+RWA,Rwanda,2011,False,,,
+RWA,Rwanda,2012,False,,,
+RWA,Rwanda,2013,False,,,
+RWA,Rwanda,2014,False,0.0701,7.0,0.0
+RWA,Rwanda,2015,False,0.2322,23.2,0.0
+RWA,Rwanda,2016,False,0.3393,33.9,0.0
+RWA,Rwanda,2017,False,0.4228,42.3,1.0
+RWA,Rwanda,2018,False,0.101,10.1,0.0
+RWA,Rwanda,2019,False,0.1458,14.6,0.0
+RWA,Rwanda,2020,False,0.7326,73.3,1.0
+RWA,Rwanda,2021,False,0.0309,3.1,0.0
+RWA,Rwanda,2022,False,0.6735,67.4,1.0
+RWA,Rwanda,2023,False,0.7408,74.1,1.0
+RWA,Rwanda,2024,False,0.1583,15.8,0.0
+RWA,Rwanda,2025,True,0.2215,22.2,0.0
+SAU,Saudi Arabia,2010,False,,,
+SAU,Saudi Arabia,2011,False,,,
+SAU,Saudi Arabia,2012,False,,,
+SAU,Saudi Arabia,2013,False,,,
+SAU,Saudi Arabia,2014,False,0.1112,11.1,0.0
+SAU,Saudi Arabia,2015,False,0.0441,4.4,0.0
+SAU,Saudi Arabia,2016,False,0.0921,9.2,0.0
+SAU,Saudi Arabia,2017,False,0.0589,5.9,0.0
+SAU,Saudi Arabia,2018,False,0.0172,1.7,0.0
+SAU,Saudi Arabia,2019,False,0.0227,2.3,0.0
+SAU,Saudi Arabia,2020,False,0.241,24.1,0.0
+SAU,Saudi Arabia,2021,False,0.082,8.2,0.0
+SAU,Saudi Arabia,2022,False,0.2363,23.6,0.0
+SAU,Saudi Arabia,2023,False,0.2645,26.4,0.0
+SAU,Saudi Arabia,2024,False,0.1379,13.8,0.0
+SAU,Saudi Arabia,2025,True,0.0952,9.5,0.0
+SDN,Sudan,2010,False,,,
+SDN,Sudan,2011,False,,,
+SDN,Sudan,2012,False,,,
+SDN,Sudan,2013,False,,,
+SDN,Sudan,2014,False,0.6877,68.8,1.0
+SDN,Sudan,2015,False,0.9039,90.4,1.0
+SDN,Sudan,2016,False,0.887,88.7,1.0
+SDN,Sudan,2017,False,0.9114,91.1,1.0
+SDN,Sudan,2018,False,0.9631,96.3,1.0
+SDN,Sudan,2019,False,0.9474,94.7,1.0
+SDN,Sudan,2020,False,0.9376,93.8,1.0
+SDN,Sudan,2021,False,0.9483,94.8,1.0
+SDN,Sudan,2022,False,0.9822,98.2,1.0
+SDN,Sudan,2023,False,0.9405,94.0,1.0
+SDN,Sudan,2024,False,0.964,96.4,1.0
+SDN,Sudan,2025,True,0.9707,97.1,1.0
+SEN,Senegal,2010,False,,,
+SEN,Senegal,2011,False,,,
+SEN,Senegal,2012,False,,,
+SEN,Senegal,2013,False,,,
+SEN,Senegal,2014,False,0.0981,9.8,0.0
+SEN,Senegal,2015,False,0.0677,6.8,0.0
+SEN,Senegal,2016,False,0.0298,3.0,0.0
+SEN,Senegal,2017,False,0.0611,6.1,0.0
+SEN,Senegal,2018,False,0.0653,6.5,0.0
+SEN,Senegal,2019,False,0.0687,6.9,0.0
+SEN,Senegal,2020,False,0.1205,12.0,0.0
+SEN,Senegal,2021,False,0.0235,2.4,0.0
+SEN,Senegal,2022,False,0.4995,50.0,1.0
+SEN,Senegal,2023,False,0.0923,9.2,0.0
+SEN,Senegal,2024,False,0.0361,3.6,0.0
+SEN,Senegal,2025,True,0.057,5.7,0.0
+SGP,Singapore,2010,False,,,
+SGP,Singapore,2011,False,,,
+SGP,Singapore,2012,False,,,
+SGP,Singapore,2013,False,,,
+SGP,Singapore,2014,False,0.1341,13.4,0.0
+SGP,Singapore,2015,False,0.035,3.5,0.0
+SGP,Singapore,2016,False,0.0127,1.3,0.0
+SGP,Singapore,2017,False,0.0118,1.2,0.0
+SGP,Singapore,2018,False,0.0283,2.8,0.0
+SGP,Singapore,2019,False,0.0234,2.3,0.0
+SGP,Singapore,2020,False,0.0578,5.8,0.0
+SGP,Singapore,2021,False,0.1952,19.5,0.0
+SGP,Singapore,2022,False,0.6519,65.2,1.0
+SGP,Singapore,2023,False,0.1266,12.7,0.0
+SGP,Singapore,2024,False,0.0732,7.3,0.0
+SGP,Singapore,2025,True,0.0552,5.5,0.0
+SLB,Solomon Islands,2010,False,,,
+SLB,Solomon Islands,2011,False,,,
+SLB,Solomon Islands,2012,False,,,
+SLB,Solomon Islands,2013,False,,,
+SLB,Solomon Islands,2014,False,0.3305,33.1,0.0
+SLB,Solomon Islands,2015,False,0.0593,5.9,0.0
+SLB,Solomon Islands,2016,False,0.0516,5.2,0.0
+SLB,Solomon Islands,2017,False,0.1018,10.2,0.0
+SLB,Solomon Islands,2018,False,0.2332,23.3,0.0
+SLB,Solomon Islands,2019,False,0.1045,10.4,0.0
+SLB,Solomon Islands,2020,False,0.2663,26.6,0.0
+SLB,Solomon Islands,2021,False,0.0786,7.9,0.0
+SLB,Solomon Islands,2022,False,0.3595,35.9,1.0
+SLB,Solomon Islands,2023,False,0.5522,55.2,1.0
+SLB,Solomon Islands,2024,False,0.2532,25.3,0.0
+SLB,Solomon Islands,2025,True,0.1396,14.0,0.0
+SLE,Sierra Leone,2010,False,,,
+SLE,Sierra Leone,2011,False,,,
+SLE,Sierra Leone,2012,False,,,
+SLE,Sierra Leone,2013,False,,,
+SLE,Sierra Leone,2014,False,0.2142,21.4,0.0
+SLE,Sierra Leone,2015,False,0.1786,17.9,0.0
+SLE,Sierra Leone,2016,False,0.3991,39.9,1.0
+SLE,Sierra Leone,2017,False,0.6463,64.6,1.0
+SLE,Sierra Leone,2018,False,0.629,62.9,1.0
+SLE,Sierra Leone,2019,False,0.6325,63.2,1.0
+SLE,Sierra Leone,2020,False,0.8431,84.3,1.0
+SLE,Sierra Leone,2021,False,0.6644,66.4,1.0
+SLE,Sierra Leone,2022,False,0.8685,86.9,1.0
+SLE,Sierra Leone,2023,False,0.7944,79.4,1.0
+SLE,Sierra Leone,2024,False,0.9413,94.1,1.0
+SLE,Sierra Leone,2025,True,0.1195,12.0,0.0
+SLV,El Salvador,2010,False,,,
+SLV,El Salvador,2011,False,,,
+SLV,El Salvador,2012,False,,,
+SLV,El Salvador,2013,False,,,
+SLV,El Salvador,2014,False,0.034,3.4,0.0
+SLV,El Salvador,2015,False,0.0132,1.3,0.0
+SLV,El Salvador,2016,False,0.016,1.6,0.0
+SLV,El Salvador,2017,False,0.0133,1.3,0.0
+SLV,El Salvador,2018,False,0.0108,1.1,0.0
+SLV,El Salvador,2019,False,0.0107,1.1,0.0
+SLV,El Salvador,2020,False,0.1162,11.6,0.0
+SLV,El Salvador,2021,False,0.1082,10.8,0.0
+SLV,El Salvador,2022,False,0.5941,59.4,1.0
+SLV,El Salvador,2023,False,0.1132,11.3,0.0
+SLV,El Salvador,2024,False,0.0171,1.7,0.0
+SLV,El Salvador,2025,True,0.0144,1.4,0.0
+SOM,Somalia,2013,False,,,
+SOM,Somalia,2014,False,0.1335,13.4,0.0
+SOM,Somalia,2015,False,0.1779,17.8,0.0
+SOM,Somalia,2016,False,0.5018,50.2,1.0
+SOM,Somalia,2017,False,0.6705,67.0,1.0
+SOM,Somalia,2018,False,0.5521,55.2,1.0
+SOM,Somalia,2019,False,0.7055,70.6,1.0
+SOM,Somalia,2020,False,0.3414,34.1,0.0
+SOM,Somalia,2021,False,0.2205,22.0,0.0
+SOM,Somalia,2022,False,0.4491,44.9,1.0
+SOM,Somalia,2023,False,0.3006,30.1,0.0
+SOM,Somalia,2024,False,0.1601,16.0,0.0
+SOM,Somalia,2025,True,0.1641,16.4,0.0
+SRB,Serbia,2010,False,,,
+SRB,Serbia,2011,False,,,
+SRB,Serbia,2012,False,,,
+SRB,Serbia,2013,False,,,
+SRB,Serbia,2014,False,0.0373,3.7,0.0
+SRB,Serbia,2015,False,0.0348,3.5,0.0
+SRB,Serbia,2016,False,0.0749,7.5,0.0
+SRB,Serbia,2017,False,0.1353,13.5,0.0
+SRB,Serbia,2018,False,0.0491,4.9,0.0
+SRB,Serbia,2019,False,0.0885,8.8,0.0
+SRB,Serbia,2020,False,0.1322,13.2,0.0
+SRB,Serbia,2021,False,0.0812,8.1,0.0
+SRB,Serbia,2022,False,0.9026,90.3,1.0
+SRB,Serbia,2023,False,0.7068,70.7,1.0
+SRB,Serbia,2024,False,0.1004,10.0,0.0
+SRB,Serbia,2025,True,0.1451,14.5,0.0
+SSD,South Sudan,2010,False,,,
+SSD,South Sudan,2011,False,,,
+SSD,South Sudan,2012,False,,,
+SSD,South Sudan,2013,False,,,
+SSD,South Sudan,2014,False,0.4867,48.7,1.0
+SSD,South Sudan,2015,False,0.4254,42.5,1.0
+SSD,South Sudan,2016,False,0.8648,86.5,1.0
+SSD,South Sudan,2017,False,0.8965,89.6,1.0
+SSD,South Sudan,2018,False,0.9557,95.6,1.0
+SSD,South Sudan,2019,False,0.952,95.2,1.0
+SSD,South Sudan,2020,False,0.9751,97.5,1.0
+SSD,South Sudan,2021,False,0.8303,83.0,1.0
+SSD,South Sudan,2022,False,0.5081,50.8,1.0
+SSD,South Sudan,2023,False,0.3668,36.7,1.0
+SSD,South Sudan,2024,False,0.8996,90.0,1.0
+SSD,South Sudan,2025,True,0.9628,96.3,1.0
+SUR,Suriname,2010,False,,,
+SUR,Suriname,2011,False,,,
+SUR,Suriname,2012,False,,,
+SUR,Suriname,2013,False,,,
+SUR,Suriname,2014,False,0.0842,8.4,0.0
+SUR,Suriname,2015,False,0.2613,26.1,0.0
+SUR,Suriname,2016,False,0.7438,74.4,1.0
+SUR,Suriname,2017,False,0.7134,71.3,1.0
+SUR,Suriname,2018,False,0.2172,21.7,0.0
+SUR,Suriname,2019,False,0.1656,16.6,0.0
+SUR,Suriname,2020,False,0.6031,60.3,1.0
+SUR,Suriname,2021,False,0.8798,88.0,1.0
+SUR,Suriname,2022,False,0.888,88.8,1.0
+SUR,Suriname,2023,False,0.8551,85.5,1.0
+SUR,Suriname,2024,False,0.4768,47.7,1.0
+SUR,Suriname,2025,True,0.2309,23.1,0.0
+SVK,Slovakia,2010,False,,,
+SVK,Slovakia,2011,False,,,
+SVK,Slovakia,2012,False,,,
+SVK,Slovakia,2013,False,,,
+SVK,Slovakia,2014,False,0.0289,2.9,0.0
+SVK,Slovakia,2015,False,0.026,2.6,0.0
+SVK,Slovakia,2016,False,0.0797,8.0,0.0
+SVK,Slovakia,2017,False,0.0164,1.6,0.0
+SVK,Slovakia,2018,False,0.0986,9.9,0.0
+SVK,Slovakia,2019,False,0.1141,11.4,0.0
+SVK,Slovakia,2020,False,0.1322,13.2,0.0
+SVK,Slovakia,2021,False,0.0869,8.7,0.0
+SVK,Slovakia,2022,False,0.7169,71.7,1.0
+SVK,Slovakia,2023,False,0.4911,49.1,1.0
+SVK,Slovakia,2024,False,0.1539,15.4,0.0
+SVK,Slovakia,2025,True,0.0972,9.7,0.0
+SVN,Slovenia,2010,False,,,
+SVN,Slovenia,2011,False,,,
+SVN,Slovenia,2012,False,,,
+SVN,Slovenia,2013,False,,,
+SVN,Slovenia,2014,False,0.0273,2.7,0.0
+SVN,Slovenia,2015,False,0.0104,1.0,0.0
+SVN,Slovenia,2016,False,0.0069,0.7,0.0
+SVN,Slovenia,2017,False,0.0377,3.8,0.0
+SVN,Slovenia,2018,False,0.0905,9.0,0.0
+SVN,Slovenia,2019,False,0.0246,2.5,0.0
+SVN,Slovenia,2020,False,0.0327,3.3,0.0
+SVN,Slovenia,2021,False,0.0581,5.8,0.0
+SVN,Slovenia,2022,False,0.741,74.1,1.0
+SVN,Slovenia,2023,False,0.1279,12.8,0.0
+SVN,Slovenia,2024,False,0.0224,2.2,0.0
+SVN,Slovenia,2025,True,0.0122,1.2,0.0
+SWE,Sweden,2010,False,,,
+SWE,Sweden,2011,False,,,
+SWE,Sweden,2012,False,,,
+SWE,Sweden,2013,False,,,
+SWE,Sweden,2014,False,0.0202,2.0,0.0
+SWE,Sweden,2015,False,0.0123,1.2,0.0
+SWE,Sweden,2016,False,0.0205,2.1,0.0
+SWE,Sweden,2017,False,0.0484,4.8,0.0
+SWE,Sweden,2018,False,0.0232,2.3,0.0
+SWE,Sweden,2019,False,0.0336,3.4,0.0
+SWE,Sweden,2020,False,0.0637,6.4,0.0
+SWE,Sweden,2021,False,0.0514,5.1,0.0
+SWE,Sweden,2022,False,0.4128,41.3,1.0
+SWE,Sweden,2023,False,0.0938,9.4,0.0
+SWE,Sweden,2024,False,0.0411,4.1,0.0
+SWE,Sweden,2025,True,0.0107,1.1,0.0
+SWZ,Eswatini,2010,False,,,
+SWZ,Eswatini,2011,False,,,
+SWZ,Eswatini,2012,False,,,
+SWZ,Eswatini,2013,False,,,
+SWZ,Eswatini,2014,False,0.0183,1.8,0.0
+SWZ,Eswatini,2015,False,0.0303,3.0,0.0
+SWZ,Eswatini,2016,False,0.053,5.3,0.0
+SWZ,Eswatini,2017,False,0.0602,6.0,0.0
+SWZ,Eswatini,2018,False,0.023,2.3,0.0
+SWZ,Eswatini,2019,False,0.0231,2.3,0.0
+SWZ,Eswatini,2020,False,0.1482,14.8,0.0
+SWZ,Eswatini,2021,False,0.0376,3.8,0.0
+SWZ,Eswatini,2022,False,0.1174,11.7,0.0
+SWZ,Eswatini,2023,False,0.0653,6.5,0.0
+SWZ,Eswatini,2024,False,0.0462,4.6,0.0
+SWZ,Eswatini,2025,True,0.0701,7.0,0.0
+TCD,Chad,2010,False,,,
+TCD,Chad,2011,False,,,
+TCD,Chad,2012,False,,,
+TCD,Chad,2013,False,,,
+TCD,Chad,2014,False,0.4115,41.2,1.0
+TCD,Chad,2015,False,0.2323,23.2,0.0
+TCD,Chad,2016,False,0.3094,30.9,0.0
+TCD,Chad,2017,False,0.1153,11.5,0.0
+TCD,Chad,2018,False,0.2808,28.1,0.0
+TCD,Chad,2019,False,0.1282,12.8,0.0
+TCD,Chad,2020,False,0.1746,17.5,0.0
+TCD,Chad,2021,False,0.0996,10.0,0.0
+TCD,Chad,2022,False,0.2188,21.9,0.0
+TCD,Chad,2023,False,0.4056,40.6,1.0
+TCD,Chad,2024,False,0.1532,15.3,0.0
+TCD,Chad,2025,True,0.0797,8.0,0.0
+TGO,Togo,2010,False,,,
+TGO,Togo,2011,False,,,
+TGO,Togo,2012,False,,,
+TGO,Togo,2013,False,,,
+TGO,Togo,2014,False,0.0537,5.4,0.0
+TGO,Togo,2015,False,0.1118,11.2,0.0
+TGO,Togo,2016,False,0.046,4.6,0.0
+TGO,Togo,2017,False,0.0334,3.3,0.0
+TGO,Togo,2018,False,0.0151,1.5,0.0
+TGO,Togo,2019,False,0.0216,2.2,0.0
+TGO,Togo,2020,False,0.0259,2.6,0.0
+TGO,Togo,2021,False,0.0509,5.1,0.0
+TGO,Togo,2022,False,0.1115,11.2,0.0
+TGO,Togo,2023,False,0.0819,8.2,0.0
+TGO,Togo,2024,False,0.1102,11.0,0.0
+TGO,Togo,2025,True,0.0413,4.1,0.0
+THA,Thailand,2010,False,,,
+THA,Thailand,2011,False,,,
+THA,Thailand,2012,False,,,
+THA,Thailand,2013,False,,,
+THA,Thailand,2014,False,0.0169,1.7,0.0
+THA,Thailand,2015,False,0.0064,0.6,0.0
+THA,Thailand,2016,False,0.0073,0.7,0.0
+THA,Thailand,2017,False,0.0077,0.8,0.0
+THA,Thailand,2018,False,0.0083,0.8,0.0
+THA,Thailand,2019,False,0.0093,0.9,0.0
+THA,Thailand,2020,False,0.0519,5.2,0.0
+THA,Thailand,2021,False,0.0151,1.5,0.0
+THA,Thailand,2022,False,0.1773,17.7,0.0
+THA,Thailand,2023,False,0.0044,0.4,0.0
+THA,Thailand,2024,False,0.0076,0.8,0.0
+THA,Thailand,2025,True,0.0105,1.0,0.0
+TJK,Tajikistan,2010,False,,,
+TJK,Tajikistan,2011,False,,,
+TJK,Tajikistan,2012,False,,,
+TJK,Tajikistan,2013,False,,,
+TJK,Tajikistan,2014,False,0.0877,8.8,0.0
+TJK,Tajikistan,2015,False,0.1129,11.3,0.0
+TJK,Tajikistan,2016,False,0.0802,8.0,0.0
+TJK,Tajikistan,2017,False,0.1074,10.7,0.0
+TJK,Tajikistan,2018,False,0.0757,7.6,0.0
+TJK,Tajikistan,2019,False,0.0818,8.2,0.0
+TJK,Tajikistan,2020,False,0.2089,20.9,0.0
+TJK,Tajikistan,2021,False,0.2671,26.7,0.0
+TJK,Tajikistan,2022,False,0.2803,28.0,0.0
+TJK,Tajikistan,2023,False,0.1633,16.3,0.0
+TJK,Tajikistan,2024,False,0.1282,12.8,0.0
+TJK,Tajikistan,2025,True,0.3715,37.2,1.0
+TKM,Turkmenistan,2010,False,,,
+TKM,Turkmenistan,2011,False,,,
+TKM,Turkmenistan,2012,False,,,
+TKM,Turkmenistan,2013,False,,,
+TKM,Turkmenistan,2014,False,0.2058,20.6,0.0
+TKM,Turkmenistan,2015,False,0.707,70.7,1.0
+TKM,Turkmenistan,2016,False,0.2991,29.9,0.0
+TKM,Turkmenistan,2017,False,0.3658,36.6,1.0
+TKM,Turkmenistan,2018,False,0.7443,74.4,1.0
+TKM,Turkmenistan,2019,False,0.2076,20.8,0.0
+TKM,Turkmenistan,2020,False,0.3486,34.9,0.0
+TKM,Turkmenistan,2021,False,0.6123,61.2,1.0
+TKM,Turkmenistan,2022,False,0.6535,65.4,1.0
+TKM,Turkmenistan,2023,False,0.1086,10.9,0.0
+TKM,Turkmenistan,2024,False,0.2723,27.2,0.0
+TKM,Turkmenistan,2025,True,0.2133,21.3,0.0
+TLS,Timor-Leste,2010,False,,,
+TLS,Timor-Leste,2011,False,,,
+TLS,Timor-Leste,2012,False,,,
+TLS,Timor-Leste,2013,False,,,
+TLS,Timor-Leste,2014,False,0.2297,23.0,0.0
+TLS,Timor-Leste,2015,False,0.0596,6.0,0.0
+TLS,Timor-Leste,2016,False,0.047,4.7,0.0
+TLS,Timor-Leste,2017,False,0.2007,20.1,0.0
+TLS,Timor-Leste,2018,False,0.1512,15.1,0.0
+TLS,Timor-Leste,2019,False,0.1319,13.2,0.0
+TLS,Timor-Leste,2020,False,0.5856,58.6,1.0
+TLS,Timor-Leste,2021,False,0.6923,69.2,1.0
+TLS,Timor-Leste,2022,False,0.4752,47.5,1.0
+TLS,Timor-Leste,2023,False,0.6429,64.3,1.0
+TLS,Timor-Leste,2024,False,0.2728,27.3,0.0
+TLS,Timor-Leste,2025,True,0.3116,31.2,0.0
+TTO,Trinidad and Tobago,2010,False,,,
+TTO,Trinidad and Tobago,2011,False,,,
+TTO,Trinidad and Tobago,2012,False,,,
+TTO,Trinidad and Tobago,2013,False,,,
+TTO,Trinidad and Tobago,2014,False,0.0165,1.6,0.0
+TTO,Trinidad and Tobago,2015,False,0.068,6.8,0.0
+TTO,Trinidad and Tobago,2016,False,0.1516,15.2,0.0
+TTO,Trinidad and Tobago,2017,False,0.273,27.3,0.0
+TTO,Trinidad and Tobago,2018,False,0.0578,5.8,0.0
+TTO,Trinidad and Tobago,2019,False,0.0617,6.2,0.0
+TTO,Trinidad and Tobago,2020,False,0.1005,10.0,0.0
+TTO,Trinidad and Tobago,2021,False,0.048,4.8,0.0
+TTO,Trinidad and Tobago,2022,False,0.204,20.4,0.0
+TTO,Trinidad and Tobago,2023,False,0.1062,10.6,0.0
+TTO,Trinidad and Tobago,2024,False,0.0359,3.6,0.0
+TTO,Trinidad and Tobago,2025,True,0.0258,2.6,0.0
+TUN,Tunisia,2010,False,,,
+TUN,Tunisia,2011,False,,,
+TUN,Tunisia,2012,False,,,
+TUN,Tunisia,2013,False,,,
+TUN,Tunisia,2014,False,0.0658,6.6,0.0
+TUN,Tunisia,2015,False,0.0539,5.4,0.0
+TUN,Tunisia,2016,False,0.0483,4.8,0.0
+TUN,Tunisia,2017,False,0.0527,5.3,0.0
+TUN,Tunisia,2018,False,0.0959,9.6,0.0
+TUN,Tunisia,2019,False,0.1531,15.3,0.0
+TUN,Tunisia,2020,False,0.2815,28.2,0.0
+TUN,Tunisia,2021,False,0.0757,7.6,0.0
+TUN,Tunisia,2022,False,0.47,47.0,1.0
+TUN,Tunisia,2023,False,0.2259,22.6,0.0
+TUN,Tunisia,2024,False,0.1897,19.0,0.0
+TUN,Tunisia,2025,True,0.0791,7.9,0.0
+TUR,Türkiye,2010,False,,,
+TUR,Türkiye,2011,False,,,
+TUR,Türkiye,2012,False,,,
+TUR,Türkiye,2013,False,,,
+TUR,Türkiye,2014,False,0.3163,31.6,0.0
+TUR,Türkiye,2015,False,0.2492,24.9,0.0
+TUR,Türkiye,2016,False,0.2913,29.1,0.0
+TUR,Türkiye,2017,False,0.2692,26.9,0.0
+TUR,Türkiye,2018,False,0.6743,67.4,1.0
+TUR,Türkiye,2019,False,0.6196,62.0,1.0
+TUR,Türkiye,2020,False,0.5824,58.2,1.0
+TUR,Türkiye,2021,False,0.8816,88.2,1.0
+TUR,Türkiye,2022,False,0.9649,96.5,1.0
+TUR,Türkiye,2023,False,0.9644,96.4,1.0
+TUR,Türkiye,2024,False,0.9594,95.9,1.0
+TUR,Türkiye,2025,True,0.9562,95.6,1.0
+TZA,Tanzania,2010,False,,,
+TZA,Tanzania,2011,False,,,
+TZA,Tanzania,2012,False,,,
+TZA,Tanzania,2013,False,,,
+TZA,Tanzania,2014,False,0.0703,7.0,0.0
+TZA,Tanzania,2015,False,0.0491,4.9,0.0
+TZA,Tanzania,2016,False,0.0653,6.5,0.0
+TZA,Tanzania,2017,False,0.0532,5.3,0.0
+TZA,Tanzania,2018,False,0.1173,11.7,0.0
+TZA,Tanzania,2019,False,0.0888,8.9,0.0
+TZA,Tanzania,2020,False,0.3077,30.8,0.0
+TZA,Tanzania,2021,False,0.1208,12.1,0.0
+TZA,Tanzania,2022,False,0.1361,13.6,0.0
+TZA,Tanzania,2023,False,0.0653,6.5,0.0
+TZA,Tanzania,2024,False,0.0625,6.2,0.0
+TZA,Tanzania,2025,True,0.1122,11.2,0.0
+UGA,Uganda,2010,False,,,
+UGA,Uganda,2011,False,,,
+UGA,Uganda,2012,False,,,
+UGA,Uganda,2013,False,,,
+UGA,Uganda,2014,False,0.0294,2.9,0.0
+UGA,Uganda,2015,False,0.0825,8.2,0.0
+UGA,Uganda,2016,False,0.0243,2.4,0.0
+UGA,Uganda,2017,False,0.0747,7.5,0.0
+UGA,Uganda,2018,False,0.0304,3.0,0.0
+UGA,Uganda,2019,False,0.149,14.9,0.0
+UGA,Uganda,2020,False,0.2111,21.1,0.0
+UGA,Uganda,2021,False,0.0323,3.2,0.0
+UGA,Uganda,2022,False,0.2005,20.0,0.0
+UGA,Uganda,2023,False,0.1284,12.8,0.0
+UGA,Uganda,2024,False,0.0819,8.2,0.0
+UGA,Uganda,2025,True,0.093,9.3,0.0
+UKR,Ukraine,2010,False,,,
+UKR,Ukraine,2011,False,,,
+UKR,Ukraine,2012,False,,,
+UKR,Ukraine,2013,False,,,
+UKR,Ukraine,2014,False,0.776,77.6,1.0
+UKR,Ukraine,2015,False,0.8419,84.2,1.0
+UKR,Ukraine,2016,False,0.8772,87.7,1.0
+UKR,Ukraine,2017,False,0.8023,80.2,1.0
+UKR,Ukraine,2018,False,0.7057,70.6,1.0
+UKR,Ukraine,2019,False,0.2038,20.4,0.0
+UKR,Ukraine,2020,False,0.1231,12.3,0.0
+UKR,Ukraine,2021,False,0.3137,31.4,0.0
+UKR,Ukraine,2022,False,0.7136,71.4,1.0
+UKR,Ukraine,2023,False,0.7491,74.9,1.0
+UKR,Ukraine,2024,False,0.2197,22.0,0.0
+UKR,Ukraine,2025,True,0.5297,53.0,1.0
+URY,Uruguay,2010,False,,,
+URY,Uruguay,2011,False,,,
+URY,Uruguay,2012,False,,,
+URY,Uruguay,2013,False,,,
+URY,Uruguay,2014,False,0.085,8.5,0.0
+URY,Uruguay,2015,False,0.3137,31.4,0.0
+URY,Uruguay,2016,False,0.2264,22.6,0.0
+URY,Uruguay,2017,False,0.0404,4.0,0.0
+URY,Uruguay,2018,False,0.2828,28.3,0.0
+URY,Uruguay,2019,False,0.1439,14.4,0.0
+URY,Uruguay,2020,False,0.4858,48.6,1.0
+URY,Uruguay,2021,False,0.1696,17.0,0.0
+URY,Uruguay,2022,False,0.5299,53.0,1.0
+URY,Uruguay,2023,False,0.1334,13.3,0.0
+URY,Uruguay,2024,False,0.1216,12.2,0.0
+URY,Uruguay,2025,True,0.0741,7.4,0.0
+USA,United States,2010,False,,,
+USA,United States,2011,False,,,
+USA,United States,2012,False,,,
+USA,United States,2013,False,,,
+USA,United States,2014,False,0.0609,6.1,0.0
+USA,United States,2015,False,0.0393,3.9,0.0
+USA,United States,2016,False,0.0408,4.1,0.0
+USA,United States,2017,False,0.0685,6.8,0.0
+USA,United States,2018,False,0.0668,6.7,0.0
+USA,United States,2019,False,0.0454,4.5,0.0
+USA,United States,2020,False,0.1506,15.1,0.0
+USA,United States,2021,False,0.1832,18.3,0.0
+USA,United States,2022,False,0.6151,61.5,1.0
+USA,United States,2023,False,0.1731,17.3,0.0
+USA,United States,2024,False,0.0706,7.1,0.0
+USA,United States,2025,True,0.0581,5.8,0.0
+UZB,Uzbekistan,2010,False,,,
+UZB,Uzbekistan,2011,False,,,
+UZB,Uzbekistan,2012,False,,,
+UZB,Uzbekistan,2013,False,,,
+UZB,Uzbekistan,2014,False,0.5657,56.6,1.0
+UZB,Uzbekistan,2015,False,0.3974,39.7,1.0
+UZB,Uzbekistan,2016,False,0.2396,24.0,0.0
+UZB,Uzbekistan,2017,False,0.6704,67.0,1.0
+UZB,Uzbekistan,2018,False,0.6929,69.3,1.0
+UZB,Uzbekistan,2019,False,0.6591,65.9,1.0
+UZB,Uzbekistan,2020,False,0.7454,74.5,1.0
+UZB,Uzbekistan,2021,False,0.6531,65.3,1.0
+UZB,Uzbekistan,2022,False,0.6747,67.5,1.0
+UZB,Uzbekistan,2023,False,0.3874,38.7,1.0
+UZB,Uzbekistan,2024,False,0.204,20.4,0.0
+UZB,Uzbekistan,2025,True,0.1633,16.3,0.0
+VEN,Venezuela,2010,False,,,
+VEN,Venezuela,2011,False,,,
+VEN,Venezuela,2012,False,,,
+VEN,Venezuela,2013,False,,,
+VEN,Venezuela,2014,False,0.9255,92.6,1.0
+VEN,Venezuela,2015,False,0.966,96.6,1.0
+VEN,Venezuela,2016,False,0.893,89.3,1.0
+VEN,Venezuela,2017,False,0.9353,93.5,1.0
+VEN,Venezuela,2018,False,0.9173,91.7,1.0
+VEN,Venezuela,2019,False,0.9643,96.4,1.0
+VEN,Venezuela,2020,False,0.9762,97.6,1.0
+VEN,Venezuela,2021,False,0.9803,98.0,1.0
+VEN,Venezuela,2022,False,0.9845,98.4,1.0
+VEN,Venezuela,2023,False,0.9661,96.6,1.0
+VEN,Venezuela,2024,False,0.981,98.1,1.0
+VEN,Venezuela,2025,True,0.9659,96.6,1.0
+VNM,Vietnam,2010,False,,,
+VNM,Vietnam,2011,False,,,
+VNM,Vietnam,2012,False,,,
+VNM,Vietnam,2013,False,,,
+VNM,Vietnam,2014,False,0.0281,2.8,0.0
+VNM,Vietnam,2015,False,0.0276,2.8,0.0
+VNM,Vietnam,2016,False,0.0399,4.0,0.0
+VNM,Vietnam,2017,False,0.0458,4.6,0.0
+VNM,Vietnam,2018,False,0.0701,7.0,0.0
+VNM,Vietnam,2019,False,0.034,3.4,0.0
+VNM,Vietnam,2020,False,0.0574,5.7,0.0
+VNM,Vietnam,2021,False,0.0635,6.4,0.0
+VNM,Vietnam,2022,False,0.1254,12.5,0.0
+VNM,Vietnam,2023,False,0.1529,15.3,0.0
+VNM,Vietnam,2024,False,0.0867,8.7,0.0
+VNM,Vietnam,2025,True,0.1105,11.0,0.0
+XKX,Kosovo,2010,False,,,
+XKX,Kosovo,2011,False,,,
+XKX,Kosovo,2012,False,,,
+XKX,Kosovo,2013,False,,,
+XKX,Kosovo,2014,False,0.1823,18.2,0.0
+XKX,Kosovo,2015,False,0.0432,4.3,0.0
+XKX,Kosovo,2016,False,0.0444,4.4,0.0
+XKX,Kosovo,2017,False,0.133,13.3,0.0
+XKX,Kosovo,2018,False,0.0892,8.9,0.0
+XKX,Kosovo,2019,False,0.065,6.5,0.0
+XKX,Kosovo,2020,False,0.2321,23.2,0.0
+XKX,Kosovo,2021,False,0.3854,38.5,1.0
+XKX,Kosovo,2022,False,0.9284,92.8,1.0
+XKX,Kosovo,2023,False,0.1079,10.8,0.0
+XKX,Kosovo,2024,False,0.0417,4.2,0.0
+XKX,Kosovo,2025,True,0.0909,9.1,0.0
+YEM,Yemen,2010,False,,,
+YEM,Yemen,2011,False,,,
+YEM,Yemen,2012,False,,,
+YEM,Yemen,2013,False,,,
+YEM,Yemen,2014,False,0.4115,41.2,1.0
+YEM,Yemen,2015,False,0.8426,84.3,1.0
+YEM,Yemen,2016,False,0.7925,79.2,1.0
+YEM,Yemen,2017,False,0.9311,93.1,1.0
+YEM,Yemen,2018,False,0.9284,92.8,1.0
+YEM,Yemen,2019,False,0.9775,97.8,1.0
+YEM,Yemen,2020,False,0.9683,96.8,1.0
+YEM,Yemen,2021,False,0.9717,97.2,1.0
+YEM,Yemen,2022,False,0.9707,97.1,1.0
+YEM,Yemen,2023,False,0.9635,96.4,1.0
+YEM,Yemen,2024,False,0.9618,96.2,1.0
+YEM,Yemen,2025,True,0.9789,97.9,1.0
+ZAF,South Africa,2010,False,,,
+ZAF,South Africa,2011,False,,,
+ZAF,South Africa,2012,False,,,
+ZAF,South Africa,2013,False,,,
+ZAF,South Africa,2014,False,0.0243,2.4,0.0
+ZAF,South Africa,2015,False,0.0222,2.2,0.0
+ZAF,South Africa,2016,False,0.0511,5.1,0.0
+ZAF,South Africa,2017,False,0.053,5.3,0.0
+ZAF,South Africa,2018,False,0.037,3.7,0.0
+ZAF,South Africa,2019,False,0.0872,8.7,0.0
+ZAF,South Africa,2020,False,0.1633,16.3,0.0
+ZAF,South Africa,2021,False,0.0384,3.8,0.0
+ZAF,South Africa,2022,False,0.2233,22.3,0.0
+ZAF,South Africa,2023,False,0.0567,5.7,0.0
+ZAF,South Africa,2024,False,0.0477,4.8,0.0
+ZAF,South Africa,2025,True,0.0384,3.8,0.0
+ZMB,Zambia,2010,False,,,
+ZMB,Zambia,2011,False,,,
+ZMB,Zambia,2012,False,,,
+ZMB,Zambia,2013,False,,,
+ZMB,Zambia,2014,False,0.0276,2.8,0.0
+ZMB,Zambia,2015,False,0.3712,37.1,1.0
+ZMB,Zambia,2016,False,0.6692,66.9,1.0
+ZMB,Zambia,2017,False,0.1356,13.6,0.0
+ZMB,Zambia,2018,False,0.2818,28.2,0.0
+ZMB,Zambia,2019,False,0.2719,27.2,0.0
+ZMB,Zambia,2020,False,0.5638,56.4,1.0
+ZMB,Zambia,2021,False,0.7446,74.5,1.0
+ZMB,Zambia,2022,False,0.625,62.5,1.0
+ZMB,Zambia,2023,False,0.4575,45.8,1.0
+ZMB,Zambia,2024,False,0.7957,79.6,1.0
+ZMB,Zambia,2025,True,0.7193,71.9,1.0
+ZWE,Zimbabwe,2010,False,,,
+ZWE,Zimbabwe,2011,False,,,
+ZWE,Zimbabwe,2012,False,,,
+ZWE,Zimbabwe,2013,False,,,
+ZWE,Zimbabwe,2014,False,0.0866,8.7,0.0
+ZWE,Zimbabwe,2015,False,0.2584,25.8,0.0
+ZWE,Zimbabwe,2016,False,0.2387,23.9,0.0
+ZWE,Zimbabwe,2017,False,0.0424,4.2,0.0
+ZWE,Zimbabwe,2018,False,0.8186,81.9,1.0
+ZWE,Zimbabwe,2019,False,0.9093,90.9,1.0
+ZWE,Zimbabwe,2020,False,0.9402,94.0,1.0
+ZWE,Zimbabwe,2021,False,0.9543,95.4,1.0
+ZWE,Zimbabwe,2022,False,0.9339,93.4,1.0
+ZWE,Zimbabwe,2023,False,0.9363,93.6,1.0
+ZWE,Zimbabwe,2024,False,0.9637,96.4,1.0
+ZWE,Zimbabwe,2025,True,0.9574,95.7,1.0
