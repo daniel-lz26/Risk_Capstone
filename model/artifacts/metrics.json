@@ -1,118 +1,124 @@
 {
   "classification": {
+    "naive_inflation": {
+      "val": {
+        "n": 336,
+        "positives": 94,
+        "roc_auc": 0.848,
+        "pr_auc": 0.76,
+        "precision": 0.718,
+        "recall": 0.596,
+        "f1": 0.651,
+        "brier": null,
+        "threshold": 6.1
+      },
+      "test": {
+        "n": 504,
+        "positives": 132,
+        "roc_auc": 0.8,
+        "pr_auc": 0.731,
+        "precision": 0.422,
+        "recall": 0.758,
+        "f1": 0.542,
+        "brier": null,
+        "threshold": 6.1,
+        "roc_auc_ci95": [
+          0.73,
+          0.856
+        ]
+      }
+    },
     "logistic": {
       "val": {
-        "n": 42,
-        "positives": 9,
-        "roc_auc": 0.438,
-        "pr_auc": 0.294,
-        "precision": 0.214,
-        "recall": 0.333,
-        "f1": 0.261
+        "n": 336,
+        "positives": 94,
+        "roc_auc": 0.79,
+        "pr_auc": 0.652,
+        "precision": 0.591,
+        "recall": 0.585,
+        "f1": 0.588,
+        "brier": 0.153,
+        "threshold": 0.281
       },
       "test": {
-        "n": 46,
-        "positives": 10,
-        "roc_auc": 0.414,
-        "pr_auc": 0.195,
-        "precision": 0.158,
-        "recall": 0.3,
-        "f1": 0.207
+        "n": 504,
+        "positives": 132,
+        "roc_auc": 0.828,
+        "pr_auc": 0.669,
+        "precision": 0.412,
+        "recall": 0.886,
+        "f1": 0.562,
+        "brier": 0.161,
+        "threshold": 0.281,
+        "roc_auc_ci95": [
+          0.78,
+          0.867
+        ]
       }
     },
     "random_forest": {
       "val": {
-        "n": 42,
-        "positives": 9,
-        "roc_auc": 0.424,
-        "pr_auc": 0.207,
-        "precision": 0.15,
-        "recall": 0.333,
-        "f1": 0.207
+        "n": 336,
+        "positives": 94,
+        "roc_auc": 0.763,
+        "pr_auc": 0.682,
+        "precision": 0.729,
+        "recall": 0.543,
+        "f1": 0.622,
+        "brier": 0.149,
+        "threshold": 0.318
       },
       "test": {
-        "n": 46,
-        "positives": 10,
-        "roc_auc": 0.644,
-        "pr_auc": 0.315,
-        "precision": 0.25,
-        "recall": 0.6,
-        "f1": 0.353
+        "n": 504,
+        "positives": 132,
+        "roc_auc": 0.85,
+        "pr_auc": 0.734,
+        "precision": 0.505,
+        "recall": 0.788,
+        "f1": 0.615,
+        "brier": 0.132,
+        "threshold": 0.318,
+        "roc_auc_ci95": [
+          0.797,
+          0.893
+        ]
       }
     },
     "xgboost": {
       "val": {
-        "n": 42,
-        "positives": 9,
-        "roc_auc": 0.407,
-        "pr_auc": 0.194,
-        "precision": 0.214,
-        "recall": 0.333,
-        "f1": 0.261
+        "n": 336,
+        "positives": 94,
+        "roc_auc": 0.79,
+        "pr_auc": 0.685,
+        "precision": 0.65,
+        "recall": 0.553,
+        "f1": 0.598,
+        "brier": 0.148,
+        "threshold": 0.287
       },
       "test": {
-        "n": 46,
-        "positives": 10,
-        "roc_auc": 0.564,
-        "pr_auc": 0.274,
-        "precision": 0.261,
-        "recall": 0.6,
-        "f1": 0.364
-      }
-    }
-  },
-  "regression": {
-    "ridge": {
-      "val": {
-        "n": 42,
-        "mae": 4.668,
-        "r2": -0.221
-      },
-      "test": {
-        "n": 46,
-        "mae": 3.356,
-        "r2": -0.79
-      }
-    },
-    "random_forest": {
-      "val": {
-        "n": 42,
-        "mae": 4.717,
-        "r2": -0.174
-      },
-      "test": {
-        "n": 46,
-        "mae": 3.46,
-        "r2": -0.325
-      }
-    },
-    "xgboost": {
-      "val": {
-        "n": 42,
-        "mae": 5.015,
-        "r2": -0.286
-      },
-      "test": {
-        "n": 46,
-        "mae": 4.004,
-        "r2": -0.5
+        "n": 504,
+        "positives": 132,
+        "roc_auc": 0.852,
+        "pr_auc": 0.727,
+        "precision": 0.466,
+        "recall": 0.841,
+        "f1": 0.6,
+        "brier": 0.14,
+        "threshold": 0.287,
+        "roc_auc_ci95": [
+          0.804,
+          0.891
+        ]
       }
     }
   },
   "split": {
-    "train": 115,
-    "val": 42,
-    "test": 46,
-    "forecast": 24
+    "train": 1354,
+    "val": 336,
+    "test": 504
   },
   "features": [
-    "unrest_per_m",
-    "fatalities_per_m",
-    "violent_per_m",
-    "riot_share",
-    "unrest_yoy",
-    "violent_events_yoy",
-    "fatalities_yoy",
     "gdp_growth",
     "inflation",
     "trade_pct_gdp",
@@ -125,11 +131,153 @@
     "inflation_vol3",
     "gdp_growth_lag1",
     "inflation_lag1",
-    "trade_pct_gdp_lag1",
     "export_growth_lag1",
-    "manuf_pct_gdp_lag1",
-    "fdi_pct_gdp_lag1",
-    "log_gdp_pc_lag1",
-    "unemployment_lag1"
+    "unemployment_lag1",
+    "gov_debt",
+    "current_account",
+    "pol_stability",
+    "gov_effectiveness",
+    "rule_of_law",
+    "food_prod_growth",
+    "undernourishment",
+    "food_import_share"
+  ],
+  "feature_groups": {
+    "economy": [
+      "gdp_growth",
+      "inflation",
+      "trade_pct_gdp",
+      "export_growth",
+      "manuf_pct_gdp",
+      "fdi_pct_gdp",
+      "log_gdp_pc",
+      "unemployment",
+      "gdp_growth_vol3",
+      "inflation_vol3",
+      "gdp_growth_lag1",
+      "inflation_lag1",
+      "export_growth_lag1",
+      "unemployment_lag1"
+    ],
+    "finance": [
+      "gov_debt",
+      "current_account"
+    ],
+    "governance": [
+      "pol_stability",
+      "gov_effectiveness",
+      "rule_of_law"
+    ],
+    "food": [
+      "food_prod_growth",
+      "undernourishment",
+      "food_import_share"
+    ]
+  },
+  "threshold": 0.287,
+  "brier_base_rate": 0.195,
+  "test_breakdown_roc_auc": {
+    "growth_drop_only": {
+      "n": 504,
+      "positives": 60,
+      "naive_inflation": 0.536,
+      "logistic": 0.649,
+      "random_forest": 0.642,
+      "xgboost": 0.664
+    },
+    "high_inflation_only": {
+      "n": 504,
+      "positives": 89,
+      "naive_inflation": 0.953,
+      "logistic": 0.909,
+      "random_forest": 0.942,
+      "xgboost": 0.931
+    },
+    "new_disruptions_inflation_now_under_10": {
+      "n": 375,
+      "positives": 48,
+      "naive_inflation": 0.546,
+      "logistic": 0.71,
+      "random_forest": 0.723,
+      "xgboost": 0.733
+    },
+    "asia_pacific": {
+      "n": 69,
+      "positives": 13,
+      "naive_inflation": 0.9,
+      "logistic": 0.916,
+      "random_forest": 0.876,
+      "xgboost": 0.898
+    }
+  },
+  "xgboost_gain_over_naive_roc_auc": {
+    "all_test_rows": {
+      "gain": 0.052,
+      "ci95": [
+        0.015,
+        0.096
+      ]
+    },
+    "growth_drop_only": {
+      "gain": 0.128,
+      "ci95": [
+        0.066,
+        0.199
+      ]
+    },
+    "high_inflation_only": {
+      "gain": -0.022,
+      "ci95": [
+        -0.039,
+        -0.003
+      ]
+    },
+    "new_disruptions_inflation_now_under_10": {
+      "gain": 0.188,
+      "ci95": [
+        0.088,
+        0.289
+      ]
+    },
+    "asia_pacific": {
+      "gain": -0.001,
+      "ci95": [
+        -0.078,
+        0.086
+      ]
+    }
+  },
+  "ablation_xgboost": {
+    "+ economy": {
+      "val_roc_auc": 0.755,
+      "test_roc_auc": 0.834
+    },
+    "+ finance": {
+      "val_roc_auc": 0.798,
+      "test_roc_auc": 0.836
+    },
+    "+ governance": {
+      "val_roc_auc": 0.788,
+      "test_roc_auc": 0.844
+    },
+    "+ food": {
+      "val_roc_auc": 0.79,
+      "test_roc_auc": 0.852
+    }
+  },
+  "xgboost_test_if_covid_kept": {
+    "n": 504,
+    "positives": 132,
+    "roc_auc": 0.842,
+    "pr_auc": 0.739,
+    "precision": 0.41,
+    "recall": 0.864,
+    "f1": 0.556,
+    "brier": 0.151,
+    "threshold": 0.287
+  },
+  "no_forecast_missing_data": [
+    "Eritrea",
+    "Syria"
   ]
 }

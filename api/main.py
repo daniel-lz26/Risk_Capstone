@@ -14,7 +14,7 @@ from api.routers import countries, overview, simulate
 from api.data import ROOT
 
 app = FastAPI(title="SentinX API", version="0.2.0",
-              description="Country-level supply-chain disruption risk (Asia-Pacific prototype)")
+              description="Country-level supply-chain disruption risk (worldwide)")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
                    allow_methods=["GET", "POST"], allow_headers=["*"])
 app.include_router(overview.router)

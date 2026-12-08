@@ -9,3 +9,5 @@ fastapi
 uvicorn
 joblib
 matplotlib
+pytest
+httpx

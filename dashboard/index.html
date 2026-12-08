@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SentinX Risk Dashboard</title>
-<!-- TODO(prototype): static fallback for the Next.js dashboard (same views, no build step) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.0/plotly.min.js"></script>
 <style>
   :root {
@@ -54,6 +53,13 @@
   .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; }
   select { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border);
            background: var(--surface-1); color: var(--text-primary); }
+  .sim-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .sim-inputs label { font-size: 12.5px; color: var(--text-secondary); }
+  .sim-inputs input { display: block; width: 100%; margin-top: 4px; }
+  input, button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border);
+                  background: var(--surface-1); color: var(--text-primary); }
+  button { cursor: pointer; }
+  button.primary { background: #1c5cab; border-color: #1c5cab; color: #fff; }
   .kpis { display: flex; gap: 20px; flex-wrap: wrap; }
   .kpi .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .kpi .l { font-size: 12px; color: var(--text-secondary); }
@@ -80,7 +86,7 @@
 <body>
 <header>
   <h1>SentinX</h1>
-  <p>Supply-chain disruption early warning · Asia-Pacific prototype · ACLED unrest + World Bank macro → XGBoost + SHAP</p>
+  <p>Supply-chain disruption early warning · Worldwide · World Bank economy and governance, IMF debt, FAO food → XGBoost + SHAP</p>
 </header>
 <main>
   <section class="card">
@@ -91,7 +97,7 @@
 
   <section class="card">
     <h2>Country ranking</h2>
-    <p class="sub">Sorted by fragility score. Alert = P(disruption next year) ≥ 0.5.</p>
+    <p class="sub">Sorted by fragility score. Score = 100 × modelled chance of a disruption next year. <span id="thr"></span></p>
     <div class="scroll"><table id="rank"><thead><tr>
       <th>Country</th><th class="num">Score</th><th class="num">P(alert)</th><th>Alert</th>
     </tr></thead><tbody></tbody></table></div>
@@ -104,22 +110,37 @@
       <div class="kpis" id="kpis"></div>
     </div>
     <div class="trend-grid">
-      <div><p class="sub">Fragility score over time</p><div id="trend-score" class="plot" style="height:260px"></div></div>
-      <div><p class="sub">Civil unrest (protests + riots) per million people</p><div id="trend-unrest" class="plot" style="height:260px"></div></div>
+      <div><p class="sub">Fragility score over time (each year predicted using only earlier data)</p><div id="trend-score" class="plot" style="height:260px"></div></div>
+      <div><p class="sub">Inflation (%)</p><div id="trend-inflation" class="plot" style="height:260px"></div></div>
     </div>
+  </section>
+
+  <section class="card span-2">
+    <h2>What-if simulator</h2>
+    <p class="sub" id="sim-sub">Change an indicator and see how the model's score responds.</p>
+    <form id="sim">
+      <div class="sim-inputs" id="sim-inputs"></div>
+      <div class="row">
+        <button type="submit" class="primary">Run scenario</button>
+        <button type="button" id="sim-reset">Reset</button>
+        <div class="kpis" id="sim-out" aria-live="polite"></div>
+      </div>
+    </form>
+    <p class="note">Shows how the model responds, not what a real policy would achieve. Empty fields keep the country's real value.
+      Previous-year values and 3-year volatility stay the same.</p>
   </section>
 
   <section class="card">
     <h2>Score drivers</h2>
-    <p class="sub" id="drivers-sub">Top SHAP contributions for the latest year (percentage points of growth shortfall).</p>
+    <p class="sub" id="drivers-sub">Top SHAP contributions for the latest year (log-odds).</p>
     <div id="drivers" class="plot" style="height:280px"></div>
   </section>
 
   <section class="card">
     <h2>Model metrics</h2>
-    <p class="sub">Temporal holdout: train ≤2019 · test 2022–23. Preliminary: small sample.</p>
-    <table id="metrics"><thead><tr><th>Model</th><th class="num">Alert ROC-AUC</th><th class="num">Alert F1</th><th class="num">Score MAE</th></tr></thead><tbody></tbody></table>
-    <p class="note">Validation (2020–21) numbers in <code>/metrics</code>.</p>
+    <p class="sub">Tested on 2022–24, years the models never saw. 0.5 = coin flip, 1 = perfect.</p>
+    <table id="metrics"><thead><tr><th>Model</th><th class="num">ROC-AUC</th><th class="num">New disruptions*</th><th class="num">F1</th></tr></thead><tbody></tbody></table>
+    <p class="note">*ROC-AUC for countries whose inflation is still 10% or lower. Full report in <code>/metrics</code>.</p>
   </section>
 </main>
 
@@ -129,9 +150,10 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const get = p => fetch(API + p).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
 const fmt = (v, d = 1) => v == null ? "–" : Number(v).toFixed(d);
 const NICE = {
-  unrest_per_m: "Unrest per million", fatalities_per_m: "Fatalities per million", violent_per_m: "Violent events per million",
-  riot_share: "Riot share of unrest", unrest_yoy: "Unrest YoY change", violent_events_yoy: "Violence YoY change",
-  fatalities_yoy: "Fatalities YoY change", gdp_growth: "GDP growth %", inflation: "Inflation %",
+  gov_debt: "Government debt % GDP", current_account: "Current account % GDP", pol_stability: "Political stability",
+  gov_effectiveness: "Government effectiveness", rule_of_law: "Rule of law", food_prod_growth: "Food production growth %",
+  undernourishment: "Undernourishment %", food_import_share: "Food share of imports %",
+  gdp_growth: "GDP growth %", inflation: "Inflation %",
   trade_pct_gdp: "Trade % GDP", export_growth: "Export growth %", manuf_pct_gdp: "Manufacturing % GDP",
   fdi_pct_gdp: "FDI % GDP", log_gdp_pc: "log GDP per capita", unemployment: "Unemployment %",
   gdp_growth_vol3: "GDP growth volatility (3y)", inflation_vol3: "Inflation volatility (3y)",
@@ -139,6 +161,43 @@ const NICE = {
 const nice = f => NICE[f] || (f.endsWith("_lag1") ? (NICE[f.slice(0, -5)] || f) + " (prev yr)" : f);
 
 let latest = [], selected = null;
+
+// ---- what-if simulator: sends only the changed inputs to POST /simulate ----
+const SIM = ["inflation", "gdp_growth", "unemployment", "gov_debt", "current_account"];
+const simInput = f => document.getElementById("sim-" + f);
+
+function resetSim(country, year, drivers) {
+  document.getElementById("sim-sub").textContent = `${country}, ${year} values. Change one or more and see how the model's score responds.`;
+  document.getElementById("sim-inputs").innerHTML = SIM.map(f => {
+    const v = drivers.find(d => d.feature === f)?.value;
+    return `<label>${nice(f)}<input id="sim-${f}" type="number" step="any" value="${v == null ? "" : v.toFixed(1)}" placeholder="no data"></label>`;
+  }).join("");
+  document.getElementById("sim-out").innerHTML = "";
+}
+
+async function runSim(e) {
+  e.preventDefault();
+  const iso3 = selected, out = document.getElementById("sim-out"), overrides = {};
+  for (const f of SIM) {
+    const el = simInput(f);
+    if (el.value !== "" && el.value !== el.defaultValue) overrides[f] = Number(el.value);
+  }
+  if (!Object.keys(overrides).length) { out.textContent = "Change at least one value first."; return; }
+  out.textContent = "Scoring…";  // the first run takes a few seconds while the API loads the model
+  try {
+    const res = await fetch(API + "/simulate", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                body: JSON.stringify({ iso3, overrides }) });
+    if (!res.ok) throw new Error(res.status);
+    const r = await res.json();
+    if (iso3 !== selected) return;  // another country was picked while waiting
+    const diff = r.simulated.fragility_score - r.baseline.fragility_score;
+    const kpi = (s, label) => `<div class="kpi"><div class="v">${fmt(s.fragility_score)}</div><div class="l">${label} · ${s.alert ? "⚠ Alert" : "No alert"}</div></div>`;
+    out.innerHTML = kpi(r.baseline, "Current") + kpi(r.simulated, "Scenario") +
+      `<div class="kpi"><div class="v" style="color:var(${diff > 0 ? "--up" : "--down"})">${diff > 0 ? "+" : ""}${fmt(diff)}</div><div class="l">Change in score</div></div>`;
+  } catch (err) {
+    if (iso3 === selected) out.innerHTML = `<span class="err">The scenario could not be scored (${err.message}).</span>`;
+  }
+}
 
 function baseLayout(extra = {}) {
   return Object.assign({
@@ -166,7 +225,7 @@ function drawMap() {
                 tickfont: { color: css("--text-secondary") }, titlefont: { color: css("--text-secondary") } },
   }], baseLayout({
     margin: { l: 0, r: 0, t: 0, b: 0 },
-    geo: { projection: { type: "natural earth" }, lonaxis: { range: [58, 182] }, lataxis: { range: [-50, 56] },
+    geo: { projection: { type: "natural earth" }, lataxis: { range: [-58, 85] },
            showframe: false, showcoastlines: false, showland: true, landcolor: css("--grid"),
            showcountries: true, countrycolor: css("--surface-1"), bgcolor: "rgba(0,0,0,0)", showocean: false },
   }), CFG);
@@ -188,10 +247,13 @@ async function select(iso3) {
   selected = iso3;
   document.getElementById("country").value = iso3;
   drawRank();
-  const [hist, drv] = await Promise.all([get(`/countries/${iso3}/history`), get(`/countries/${iso3}/attribution?top=5`)]);
+  const [hist, drv] = await Promise.all([get(`/countries/${iso3}/history`), get(`/countries/${iso3}/attribution`)]);
+  if (iso3 !== selected) return;  // a newer click already replaced this one
+  resetSim(hist.country, drv.year, drv.drivers);
+  document.getElementById("sim-reset").onclick = () => resetSim(hist.country, drv.year, drv.drivers);
   const h = hist.history, last = h[h.length - 1];
   document.getElementById("kpis").innerHTML = `
-    <div class="kpi"><div class="v">${fmt(last.fragility_score)}</div><div class="l">Fragility score (${last.year})</div></div>
+    <div class="kpi"><div class="v">${fmt(last.fragility_score)}</div><div class="l">Fragility score for ${last.year + 1}</div></div>
     <div class="kpi"><div class="v">${fmt(last.alert_prob, 2)}</div><div class="l">P(disruption next yr)</div></div>
     <div class="kpi"><div class="v">${last.alert ? "⚠ Alert" : "No alert"}</div><div class="l">Alert status</div></div>`;
 
@@ -202,30 +264,32 @@ async function select(iso3) {
   }], baseLayout({ hovermode: "x", yaxis: { ...baseLayout().yaxis, range: yrange, rangemode: "tozero" },
                    xaxis: { ...baseLayout().xaxis, dtick: 2 } }), CFG);
   line("trend-score", "fragility_score", css("--series-1"), "score", [0, 100]);
-  line("trend-unrest", "unrest_per_m", css("--series-2"), "events / million");
+  line("trend-inflation", "inflation", css("--series-2"), "% inflation");
 
-  const ds = [...drv.drivers].reverse();
+  const ds = drv.drivers.slice(0, 5).reverse();
   // pad both sides so outside value labels never collide with the category labels
   const lo = Math.min(0, ...ds.map(d => d.shap)), hi = Math.max(0, ...ds.map(d => d.shap)), pad = (hi - lo) * 0.18 || 0.5;
   const xr = [lo < 0 ? lo - pad : 0, hi > 0 ? hi + pad : 0];
   document.getElementById("drivers-sub").textContent =
-    `${hist.country}, ${drv.year}: top SHAP contributions (pp of growth shortfall). Red raises risk, blue lowers it.`;
+    `${hist.country}, ${drv.year}: top SHAP contributions (log-odds). Red raises risk, blue lowers it.`;
   Plotly.react("drivers", [{
     type: "bar", orientation: "h", y: ds.map(d => nice(d.feature)), x: ds.map(d => d.shap),
     marker: { color: ds.map(d => d.shap >= 0 ? css("--up") : css("--down")), line: { width: 0 } },
     text: ds.map(d => (d.shap >= 0 ? "+" : "") + d.shap.toFixed(2)), textposition: "outside", cliponaxis: false,
     textfont: { color: css("--text-secondary") },
     customdata: ds.map(d => d.value == null ? "n/a" : d.value.toFixed(2)),
-    hovertemplate: "<b>%{y}</b><br>value %{customdata}<br>SHAP %{x:+.2f} pp<extra></extra>",
+    hovertemplate: "<b>%{y}</b><br>value %{customdata}<br>SHAP %{x:+.2f}<extra></extra>",
   }], baseLayout({ margin: { l: 190, r: 48, t: 4, b: 30 }, bargap: 0.35,
                    xaxis: { ...baseLayout().xaxis, zeroline: true, zerolinecolor: css("--text-muted"), range: xr } }), CFG);
 }
 
 function drawMetrics(m) {
-  const rows = [["Logistic / Ridge", "logistic", "ridge"], ["Random Forest", "random_forest", "random_forest"], ["XGBoost", "xgboost", "xgboost"]];
-  document.querySelector("#metrics tbody").innerHTML = rows.map(([label, c, r]) => {
-    const ct = m.classification[c].test, rt = m.regression[r].test;
-    return `<tr><td>${label}</td><td class="num">${fmt(ct.roc_auc, 2)}</td><td class="num">${fmt(ct.f1, 2)}</td><td class="num">${fmt(rt.mae, 2)}</td></tr>`;
+  const rows = [["Naive: current inflation", "naive_inflation"], ["Logistic regression", "logistic"],
+                ["Random forest", "random_forest"], ["XGBoost (used)", "xgboost"]];
+  const fresh = m.test_breakdown_roc_auc.new_disruptions_inflation_now_under_10;
+  document.querySelector("#metrics tbody").innerHTML = rows.map(([label, k]) => {
+    const t = m.classification[k].test;
+    return `<tr><td>${label}</td><td class="num">${fmt(t.roc_auc, 2)}</td><td class="num">${fmt(fresh[k], 2)}</td><td class="num">${fmt(t.f1, 2)}</td></tr>`;
   }).join("");
 }
 
@@ -236,8 +300,10 @@ async function init() {
     const sel = document.getElementById("country");
     sel.innerHTML = countries.map(c => `<option value="${c.iso3}">${c.country}</option>`).join("");
     sel.onchange = () => select(sel.value);
+    document.getElementById("sim").onsubmit = runSim;
     document.getElementById("map-sub").textContent =
-      `Fragility score (0–100) for the ${lat[0]?.year} forecast. ${lat.filter(d => d.alert).length} of ${lat.length} countries on alert. Click a country.`;
+      `Fragility score (0–100) for ${lat[0]?.year + 1}, from ${lat[0]?.year} data. ${lat.filter(d => d.alert).length} of ${lat.length} countries on alert. Click a country.`;
+    document.getElementById("thr").textContent = `Alert at ${Math.round(metrics.threshold * 100)} or higher.`;
     drawMap(); drawMetrics(metrics);
     await select(lat[0].iso3);
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { drawMap(); select(selected); });

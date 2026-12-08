@@ -35,9 +35,6 @@ class HistoryPoint(BaseModel):
     fragility_score: float | None
     alert_prob: float | None
     alert: bool | None
-    unrest: float | None
-    unrest_per_m: float | None
-    fatalities: float | None
     gdp_growth: float | None
     inflation: float | None
     trade_pct_gdp: float | None
@@ -81,7 +78,7 @@ class SimulateRequest(BaseModel):
     iso3: str
     overrides: dict[str, float] = Field(
         description="Feature name -> new value, applied to the country's latest inputs",
-        examples=[{"inflation": 12.0, "unrest_per_m": 40.0}])
+        examples=[{"inflation": 12.0, "unemployment": 9.0}])
 
 # one "photo" of the results: score, chance, alert yes/no
 class ScoreSnapshot(BaseModel):

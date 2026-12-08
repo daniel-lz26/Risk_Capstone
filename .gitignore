@@ -221,7 +221,13 @@ __marimo__/
 .streamlit/secrets.toml
 
 # SentinX: large raw downloads stay local
-data/raw/acled/*.xlsx
+data/raw/acled/
 data/raw/metricshour/
 data/raw/worldbank/*.zip
 dashboard/node_modules/
+
+# old ACLED downloads: no longer used, and must not be committed (license)
+data/raw/acled_hdx/
+
+# private course files: proposal, rubric, report drafts
+context/
