@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SentinX Risk Dashboard</title>
-<!-- TODO(prototype): static fallback for the Next.js dashboard (same views, no build step) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.0/plotly.min.js"></script>
 <style>
   :root {
@@ -54,6 +53,13 @@
   .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; }
   select { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border);
            background: var(--surface-1); color: var(--text-primary); }
+  .sim-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .sim-inputs label { font-size: 12.5px; color: var(--text-secondary); }
+  .sim-inputs input { display: block; width: 100%; margin-top: 4px; }
+  input, button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border);
+                  background: var(--surface-1); color: var(--text-primary); }
+  button { cursor: pointer; }
+  button.primary { background: #1c5cab; border-color: #1c5cab; color: #fff; }
   .kpis { display: flex; gap: 20px; flex-wrap: wrap; }
   .kpi .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .kpi .l { font-size: 12px; color: var(--text-secondary); }
@@ -109,6 +115,21 @@
     </div>
   </section>
 
+  <section class="card span-2">
+    <h2>What-if simulator</h2>
+    <p class="sub" id="sim-sub">Change an indicator and see how the model's score responds.</p>
+    <form id="sim">
+      <div class="sim-inputs" id="sim-inputs"></div>
+      <div class="row">
+        <button type="submit" class="primary">Run scenario</button>
+        <button type="button" id="sim-reset">Reset</button>
+        <div class="kpis" id="sim-out" aria-live="polite"></div>
+      </div>
+    </form>
+    <p class="note">Shows how the model responds, not what a real policy would achieve. Empty fields keep the country's real value.
+      Previous-year values and 3-year volatility stay the same.</p>
+  </section>
+
   <section class="card">
     <h2>Score drivers</h2>
     <p class="sub" id="drivers-sub">Top SHAP contributions for the latest year (log-odds).</p>
@@ -140,6 +161,43 @@ const NICE = {
 const nice = f => NICE[f] || (f.endsWith("_lag1") ? (NICE[f.slice(0, -5)] || f) + " (prev yr)" : f);
 
 let latest = [], selected = null;
+
+// ---- what-if simulator: sends only the changed inputs to POST /simulate ----
+const SIM = ["inflation", "gdp_growth", "unemployment", "gov_debt", "current_account"];
+const simInput = f => document.getElementById("sim-" + f);
+
+function resetSim(country, year, drivers) {
+  document.getElementById("sim-sub").textContent = `${country}, ${year} values. Change one or more and see how the model's score responds.`;
+  document.getElementById("sim-inputs").innerHTML = SIM.map(f => {
+    const v = drivers.find(d => d.feature === f)?.value;
+    return `<label>${nice(f)}<input id="sim-${f}" type="number" step="any" value="${v == null ? "" : v.toFixed(1)}" placeholder="no data"></label>`;
+  }).join("");
+  document.getElementById("sim-out").innerHTML = "";
+}
+
+async function runSim(e) {
+  e.preventDefault();
+  const iso3 = selected, out = document.getElementById("sim-out"), overrides = {};
+  for (const f of SIM) {
+    const el = simInput(f);
+    if (el.value !== "" && el.value !== el.defaultValue) overrides[f] = Number(el.value);
+  }
+  if (!Object.keys(overrides).length) { out.textContent = "Change at least one value first."; return; }
+  out.textContent = "Scoring…";  // the first run takes a few seconds while the API loads the model
+  try {
+    const res = await fetch(API + "/simulate", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                body: JSON.stringify({ iso3, overrides }) });
+    if (!res.ok) throw new Error(res.status);
+    const r = await res.json();
+    if (iso3 !== selected) return;  // another country was picked while waiting
+    const diff = r.simulated.fragility_score - r.baseline.fragility_score;
+    const kpi = (s, label) => `<div class="kpi"><div class="v">${fmt(s.fragility_score)}</div><div class="l">${label} · ${s.alert ? "⚠ Alert" : "No alert"}</div></div>`;
+    out.innerHTML = kpi(r.baseline, "Current") + kpi(r.simulated, "Scenario") +
+      `<div class="kpi"><div class="v" style="color:var(${diff > 0 ? "--up" : "--down"})">${diff > 0 ? "+" : ""}${fmt(diff)}</div><div class="l">Change in score</div></div>`;
+  } catch (err) {
+    if (iso3 === selected) out.innerHTML = `<span class="err">The scenario could not be scored (${err.message}).</span>`;
+  }
+}
 
 function baseLayout(extra = {}) {
   return Object.assign({
@@ -189,7 +247,10 @@ async function select(iso3) {
   selected = iso3;
   document.getElementById("country").value = iso3;
   drawRank();
-  const [hist, drv] = await Promise.all([get(`/countries/${iso3}/history`), get(`/countries/${iso3}/attribution?top=5`)]);
+  const [hist, drv] = await Promise.all([get(`/countries/${iso3}/history`), get(`/countries/${iso3}/attribution`)]);
+  if (iso3 !== selected) return;  // a newer click already replaced this one
+  resetSim(hist.country, drv.year, drv.drivers);
+  document.getElementById("sim-reset").onclick = () => resetSim(hist.country, drv.year, drv.drivers);
   const h = hist.history, last = h[h.length - 1];
   document.getElementById("kpis").innerHTML = `
     <div class="kpi"><div class="v">${fmt(last.fragility_score)}</div><div class="l">Fragility score for ${last.year + 1}</div></div>
@@ -205,7 +266,7 @@ async function select(iso3) {
   line("trend-score", "fragility_score", css("--series-1"), "score", [0, 100]);
   line("trend-inflation", "inflation", css("--series-2"), "% inflation");
 
-  const ds = [...drv.drivers].reverse();
+  const ds = drv.drivers.slice(0, 5).reverse();
   // pad both sides so outside value labels never collide with the category labels
   const lo = Math.min(0, ...ds.map(d => d.shap)), hi = Math.max(0, ...ds.map(d => d.shap)), pad = (hi - lo) * 0.18 || 0.5;
   const xr = [lo < 0 ? lo - pad : 0, hi > 0 ? hi + pad : 0];
@@ -239,6 +300,7 @@ async function init() {
     const sel = document.getElementById("country");
     sel.innerHTML = countries.map(c => `<option value="${c.iso3}">${c.country}</option>`).join("");
     sel.onchange = () => select(sel.value);
+    document.getElementById("sim").onsubmit = runSim;
     document.getElementById("map-sub").textContent =
       `Fragility score (0–100) for ${lat[0]?.year + 1}, from ${lat[0]?.year} data. ${lat.filter(d => d.alert).length} of ${lat.length} countries on alert. Click a country.`;
     document.getElementById("thr").textContent = `Alert at ${Math.round(metrics.threshold * 100)} or higher.`;
