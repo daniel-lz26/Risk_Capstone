@@ -51,8 +51,6 @@ GROUPS = {
     "finance": ["gov_debt", "current_account"],
     "governance": ["pol_stability", "gov_effectiveness", "rule_of_law"],
     "food": ["food_prod_growth", "undernourishment", "food_import_share"],
-    "unrest": ["unrest_per_m", "violent_per_m", "fatalities_per_m",
-               "unrest_yoy", "violent_events_yoy", "fatalities_yoy"],
 }
 FEATURES = [f for group in GROUPS.values() for f in group]
 

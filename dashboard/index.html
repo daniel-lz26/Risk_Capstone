@@ -80,7 +80,7 @@
 <body>
 <header>
   <h1>SentinX</h1>
-  <p>Supply-chain disruption early warning · Worldwide · ACLED unrest, World Bank economy and governance, IMF debt, FAO food → XGBoost + SHAP</p>
+  <p>Supply-chain disruption early warning · Worldwide · World Bank economy and governance, IMF debt, FAO food → XGBoost + SHAP</p>
 </header>
 <main>
   <section class="card">
@@ -105,7 +105,7 @@
     </div>
     <div class="trend-grid">
       <div><p class="sub">Fragility score over time (each year predicted using only earlier data)</p><div id="trend-score" class="plot" style="height:260px"></div></div>
-      <div><p class="sub">Demonstrations per million people</p><div id="trend-unrest" class="plot" style="height:260px"></div></div>
+      <div><p class="sub">Inflation (%)</p><div id="trend-inflation" class="plot" style="height:260px"></div></div>
     </div>
   </section>
 
@@ -129,12 +129,10 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const get = p => fetch(API + p).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
 const fmt = (v, d = 1) => v == null ? "–" : Number(v).toFixed(d);
 const NICE = {
-  unrest_per_m: "Unrest per million", fatalities_per_m: "Fatalities per million", violent_per_m: "Violent events per million",
   gov_debt: "Government debt % GDP", current_account: "Current account % GDP", pol_stability: "Political stability",
   gov_effectiveness: "Government effectiveness", rule_of_law: "Rule of law", food_prod_growth: "Food production growth %",
   undernourishment: "Undernourishment %", food_import_share: "Food share of imports %",
-  unrest_yoy: "Unrest YoY change", violent_events_yoy: "Violence YoY change",
-  fatalities_yoy: "Fatalities YoY change", gdp_growth: "GDP growth %", inflation: "Inflation %",
+  gdp_growth: "GDP growth %", inflation: "Inflation %",
   trade_pct_gdp: "Trade % GDP", export_growth: "Export growth %", manuf_pct_gdp: "Manufacturing % GDP",
   fdi_pct_gdp: "FDI % GDP", log_gdp_pc: "log GDP per capita", unemployment: "Unemployment %",
   gdp_growth_vol3: "GDP growth volatility (3y)", inflation_vol3: "Inflation volatility (3y)",
@@ -205,7 +203,7 @@ async function select(iso3) {
   }], baseLayout({ hovermode: "x", yaxis: { ...baseLayout().yaxis, range: yrange, rangemode: "tozero" },
                    xaxis: { ...baseLayout().xaxis, dtick: 2 } }), CFG);
   line("trend-score", "fragility_score", css("--series-1"), "score", [0, 100]);
-  line("trend-unrest", "unrest_per_m", css("--series-2"), "events / million");
+  line("trend-inflation", "inflation", css("--series-2"), "% inflation");
 
   const ds = [...drv.drivers].reverse();
   // pad both sides so outside value labels never collide with the category labels

@@ -14,7 +14,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data" / "processed"
 ART = ROOT / "model" / "artifacts"
-HISTORY_FEATURES = ["unrest", "unrest_per_m", "fatalities", "gdp_growth", "inflation", "trade_pct_gdp"]
+HISTORY_FEATURES = ["gdp_growth", "inflation", "trade_pct_gdp"]
 SCORE_UNITS = "log-odds of a disruption next year"
 
 # Records helper function
@@ -62,7 +62,7 @@ class Store:
         # finds which year is this country's latest
         year = int(self.latest(1).set_index("iso3").loc[iso3, "year"])
         # picks out that one country-year row 
-        # self.features keeps only 25 columns the model knows about (table has ~50)
+        # self.features keeps only the columns the model knows about
         row = self.table[(self.table["iso3"] == iso3) & (self.table["year"] == year)][self.features]
         return year, row.reset_index(drop=True)
 

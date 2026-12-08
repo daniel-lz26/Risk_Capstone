@@ -1,7 +1,7 @@
 """
 SentinX - merge all sources into the model table, build features and the target.
 
-Input : data/processed/{wdi,acled_global,extra}_country_year.csv
+Input : data/processed/{wdi,extra}_country_year.csv
 Output: data/processed/model_table.csv
 
 Usage (from repo root):
@@ -58,7 +58,6 @@ def macro_features(wdi: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    acled = pd.read_csv(P / "acled_global_country_year.csv", keep_default_na=False, na_values=[""])
     extra = pd.read_csv(P / "extra_country_year.csv").sort_values(["iso3", "year"])
 
     # World Bank value first; where it is blank, use the IMF figure
@@ -72,11 +71,8 @@ def main() -> None:
     extra["food_prod_growth"] = extra.groupby("iso3")["food_prod_index"].pct_change(fill_method=None) * 100
     extra[LATE] = extra.groupby("iso3")[LATE].shift(1)
 
-    # WDI is the backbone; ACLED is left-joined, so "not covered by ACLED yet" stays blank instead of zero
+    # WDI is the backbone; the other sources are left-joined, so missing values stay blank
     df = wdi.merge(extra.drop(columns=["food_prod_index", "inflation_fill", "gdp_growth_fill"]), on=["iso3", "year"], how="left", validate="1:1")
-    df = df.merge(acled, on=["iso3", "year"], how="left", validate="1:1")
-    for src, dst in [("unrest", "unrest_per_m"), ("fatalities", "fatalities_per_m"), ("violent_events", "violent_per_m")]:
-        df[dst] = df[src] / df["population"] * 1e6
 
     cc = coco.CountryConverter().data.drop_duplicates("ISO3").set_index("ISO3")
     df.insert(1, "country", df["iso3"].map(cc["name_short"]))
