@@ -231,3 +231,4 @@ data/raw/acled_hdx/
 
 # private course files: proposal, rubric, report drafts
 context/
+.DS_Store
