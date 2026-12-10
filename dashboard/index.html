@@ -3,152 +3,393 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SentinX Risk Dashboard</title>
+<title>SentinX - Disruption Early Warning</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.0/plotly.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+<!-- Open Props: design tokens only (easing curves); it does not style any elements -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-props@1.7.23/open-props.min.css">
 <style>
   :root {
-    color-scheme: light;
-    --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #e2e1dc;
-    --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #7a7974;
-    --grid: #e8e7e2;
-    --seq-0: #cde2fb; --seq-1: #86b6ef; --seq-2: #3987e5; --seq-3: #1c5cab; --seq-4: #0d366b;
-    --series-1: #2a78d6; --series-2: #eb6834;
-    --up: #e34948; --down: #2a78d6;  /* SHAP: raises risk / lowers risk */
-    --critical: #d03b3b; --good: #0ca30c;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --surface-0: #111110; --surface-1: #1a1a19; --border: #2e2e2b;
-      --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e86;
-      --grid: #2a2a27;
-      --seq-0: #184f95; --seq-1: #256abf; --seq-2: #3987e5; --seq-3: #86b6ef; --seq-4: #cde2fb;
-      --series-1: #3987e5; --series-2: #d95926;
-      --up: #e66767; --down: #3987e5;
-    }
-  }
-  :root[data-theme="dark"] {
     color-scheme: dark;
-    --surface-0: #111110; --surface-1: #1a1a19; --border: #2e2e2b;
-    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e86;
-    --grid: #2a2a27;
-    --seq-0: #184f95; --seq-1: #256abf; --seq-2: #3987e5; --seq-3: #86b6ef; --seq-4: #cde2fb;
-    --series-1: #3987e5; --series-2: #d95926;
-    --up: #e66767; --down: #3987e5;
+    --bg: #000;
+    --line: #1f1f1f;          /* hairline rules */
+    --line-strong: #333;
+    --hover: #0c0c0c;
+    --text: #ededed; --text-2: #a1a1a1; --text-3: #6b6b6b;
+    /* risk scale: low risk fades into the black, high risk glows red */
+    --risk-0: #262626; --risk-1: #4d3332; --risk-2: #86362f; --risk-3: #c8382c; --risk-4: #ff4d3d;
+    --alert: #ff4d3d;
+    --down: #d4d4d4;          /* SHAP / simulator: lowers risk (kept neutral, color is reserved for risk) */
+    --mono: "Roboto Mono", ui-monospace, Menlo, monospace;
+    --sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: var(--ease-out-4, cubic-bezier(0.16, 1, 0.3, 1));
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--surface-0); color: var(--text-primary);
-         font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  header { padding: 20px 16px 8px; max-width: 1280px; margin: 0 auto; display: flex;
-           flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
-  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
-  header p { margin: 0; color: var(--text-secondary); flex: 1 1 320px; }
-  main { max-width: 1280px; margin: 0 auto; padding: 8px 16px 32px; display: grid; gap: 16px;
-         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
-          padding: 14px 16px; min-width: 0; }
-  .card h2 { font-size: 15px; margin: 0 0 2px; }
-  .card .sub { color: var(--text-secondary); font-size: 12.5px; margin: 0 0 8px; }
-  .span-2 { grid-column: 1 / -1; }
-  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; }
-  select { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border);
-           background: var(--surface-1); color: var(--text-primary); }
-  .sim-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 12px; }
-  .sim-inputs label { font-size: 12.5px; color: var(--text-secondary); }
-  .sim-inputs input { display: block; width: 100%; margin-top: 4px; }
-  input, button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border);
-                  background: var(--surface-1); color: var(--text-primary); }
-  button { cursor: pointer; }
-  button.primary { background: #1c5cab; border-color: #1c5cab; color: #fff; }
-  .kpis { display: flex; gap: 20px; flex-wrap: wrap; }
-  .kpi .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .kpi .l { font-size: 12px; color: var(--text-secondary); }
-  .trend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .trend-grid > div { min-width: 0; }
+  html, body { background: var(--bg); }
+  body { margin: 0; color: var(--text); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  .mono { font-family: var(--mono); }
+  .muted { color: var(--text-3); }
+  ::selection { background: #fff; color: #000; }
+
+  /* ---------- app shell: fixed sidebar + content ---------- */
+  .app { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; }
+  aside { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
+          border-right: 1px solid var(--line); padding: 22px 0 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 20px 22px; }
+  .brand svg { flex: none; }
+  .brand b { font-weight: 500; font-size: 16px; letter-spacing: -0.01em; }
+  .brand span { display: block; font: 10px/1.2 var(--mono); letter-spacing: 0.14em; color: var(--text-3); text-transform: uppercase; margin-top: 2px; }
+  .menu-btn { display: none; }
+
+  /* country search */
+  .search { position: relative; padding: 0 16px 18px; border-bottom: 1px solid var(--line); }
+  .search input { width: 100%; font: 13px var(--sans); color: var(--text); background: transparent;
+                  border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 10px 8px 30px;
+                  transition: border-color .2s var(--ease); }
+  .search input::placeholder { color: var(--text-3); }
+  .search input:focus { outline: none; border-color: var(--text-2); }
+  .search svg { position: absolute; left: 27px; top: 10px; color: var(--text-3); pointer-events: none; }
+  .results { list-style: none; margin: 6px 0 0; padding: 4px 0; position: absolute; left: 16px; right: 16px; z-index: 20;
+             background: #050505; border: 1px solid var(--line-strong); border-radius: 6px; display: none; max-height: 320px; overflow: auto; }
+  .results.open { display: block; animation: drop-in .18s var(--ease); }
+  .results li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+  .results li span { font: 11px var(--mono); color: var(--text-3); }
+  .results li.act, .results li:hover { background: #141414; }
+  .current { padding: 14px 20px 0; }
+  .current .k { font: 10px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); }
+  .current .n { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 13px; }
+  .current .n .mono { font-size: 12px; }
+
+  nav { padding: 18px 10px; display: flex; flex-direction: column; gap: 2px; }
+  nav a { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px;
+          color: var(--text-2); text-decoration: none; font-size: 13.5px; transition: color .2s var(--ease), background-color .2s var(--ease); }
+  nav a i { font: normal 10.5px var(--mono); color: var(--text-3); width: 16px; }
+  nav a:hover { color: var(--text); background: var(--hover); }
+  nav a.active { color: var(--text); }
+  nav a.active::before { content: ""; position: absolute; left: -10px; top: 8px; bottom: 8px; width: 2px; background: var(--text);
+                         animation: grow-y .35s var(--ease); }
+  nav a.active i { color: var(--alert); }
+
+  .foot { margin-top: auto; padding: 16px 20px 0; border-top: 1px solid var(--line); font: 11px/1.9 var(--mono); color: var(--text-3); }
+  .foot div { display: flex; justify-content: space-between; }
+  .foot b { font-weight: 400; color: var(--text-2); }
+
+  /* ---------- views ---------- */
+  main { padding: 36px 48px 72px; min-width: 0; max-width: 1280px; width: 100%; }
+  .view { display: none; }
+  .view.active { display: block; animation: view-in .5s var(--ease) both; }
+  .view-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+               padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font: 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); margin: 0 0 8px; }
+  h1 { font-size: 30px; font-weight: 400; letter-spacing: -0.025em; line-height: 1.15; margin: 0; }
+  .lede { color: var(--text-2); max-width: 70ch; margin: 8px 0 0; }
+  .head-links { display: flex; gap: 18px; }
+  .head-links a { color: var(--text-2); text-decoration: none; font-size: 13px; border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; transition: color .2s, border-color .2s; }
+  .head-links a:hover { color: var(--text); border-color: var(--text); }
+
+  .block { padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .block:last-child { border-bottom: 0; }
+  .label { font: 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); margin: 0 0 4px; }
+  .sub { color: var(--text-2); font-size: 13px; margin: 0 0 14px; }
+  .note { color: var(--text-3); font-size: 12.5px; margin: 14px 0 0; max-width: 80ch; }
+  code { font: 12px var(--mono); color: var(--text-2); }
+
+  /* KPIs: columns split by vertical hairlines, no enclosures */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .kpi { padding: 22px 24px; border-left: 1px solid var(--line); min-width: 0; }
+  .kpi:first-child { border-left: 0; padding-left: 0; }
+  .kpi .v { font: 400 30px/1.15 var(--mono); letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi .v.txt { font-family: var(--sans); font-size: 24px; letter-spacing: -0.015em; padding-top: 4px; }
+  .kpi .v small { font-size: 14px; color: var(--text-3); letter-spacing: 0; }
+  .kpi .l { font-size: 12px; color: var(--text-3); margin-top: 6px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; }
+  .split > div { min-width: 0; padding: 26px 28px 0; }
+  .split > div:first-child { padding-left: 0; border-right: 1px solid var(--line); }
+  .split > div:last-child { padding-right: 0; }
+
   .plot { width: 100%; }
-  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; }
-  th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--border); }
-  th { color: var(--text-secondary); font-weight: 500; font-size: 12px; }
+  .fade { opacity: 0; transition: opacity .9s var(--ease); }
+  .fade.in { opacity: 1; }
+
+  /* alert marker */
+  .alert { display: inline-flex; align-items: center; gap: 7px; color: var(--alert); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+  .alert::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--alert);
+                   box-shadow: 0 0 0 0 rgba(255, 77, 61, .6); animation: pulse 2.2s infinite; }
+  .ok { color: var(--text-3); font-size: 12.5px; }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { font: 10.5px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); font-weight: 400;
+       text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line-strong); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { padding-left: 0; }
   td.num, th.num { text-align: right; }
-  tbody tr { cursor: pointer; }
-  tbody tr:hover, tbody tr.sel { background: color-mix(in srgb, var(--series-1) 10%, transparent); }
-  .badge { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; color: var(--text-primary); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-  .scroll { max-height: 440px; overflow: auto; }
-  .note { color: var(--text-muted); font-size: 12px; margin-top: 6px; }
-  .err { color: var(--critical); }
+  td.num { font-family: var(--mono); font-size: 13px; }
+  #rank thead th { position: sticky; top: 0; background: var(--bg); z-index: 1; }
+  #rank tbody tr { cursor: pointer; transition: background-color .15s var(--ease); animation: row-in .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 18ms); }
+  #rank tbody tr:hover { background: var(--hover); }
+  #rank tbody tr.sel td:nth-child(2) { color: #fff; }
+  #rank tbody tr.sel td:first-child { color: var(--alert); }
+  .rk { font: 12px var(--mono); color: var(--text-3); width: 48px; }
+  .iso { font: 12px var(--mono); color: var(--text-3); }
+  .score { display: inline-flex; align-items: center; justify-content: flex-end; gap: 12px; }
+  .bar { width: 120px; height: 3px; background: #161616; }
+  .bar > span { display: block; height: 100%; transform-origin: left; animation: grow-x .9s var(--ease) both; animation-delay: calc(var(--i, 0) * 18ms + .1s); }
+  .filter { width: 240px; font: 13px var(--sans); color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--line-strong);
+            padding: 6px 0; transition: border-color .2s; }
+  .filter:focus { outline: none; border-color: var(--text-2); }
+
+  /* simulator */
+  .sim { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .sim > div { min-width: 0; }
+  .sim-inputs { padding-right: 36px; border-right: 1px solid var(--line); }
+  .slider { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .slider:last-child { border-bottom: 0; }
+  .slider .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+  .slider .name { font-size: 13.5px; color: var(--text-2); }
+  .slider .val { font: 500 15px var(--mono); color: var(--text); }
+  .slider .base { font: 11px var(--mono); color: var(--text-3); margin-left: 10px; }
+  .slider.changed .name { color: var(--text); }
+  .slider.changed .val { color: var(--alert); }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; background: transparent; margin: 0; cursor: pointer; }
+  input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--text-2) var(--p, 50%), #262626 var(--p, 50%)); }
+  input[type=range]::-moz-range-track { height: 2px; background: #262626; }
+  input[type=range]::-moz-range-progress { height: 2px; background: var(--text-2); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%;
+                                            background: #fff; border: 3px solid #000; box-shadow: 0 0 0 1px #fff; transition: transform .2s var(--ease-spring-3, ease); }
+  input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 3px solid #000; box-shadow: 0 0 0 1px #fff; }
+  input[type=range]:active::-webkit-slider-thumb { transform: scale(1.3); }
+  input[type=range]:focus { outline: none; }
+  input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px #fff, 0 0 0 5px rgba(255,255,255,.18); }
+  .slider.nodata input { opacity: .35; }
+
+  .sim-out { padding-left: 36px; position: sticky; top: 24px; align-self: start; }
+  .sim-nums { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 12px; padding: 18px 0 26px; }
+  .sim-nums .v { font: 300 52px/1 var(--mono); letter-spacing: -0.04em; }
+  .sim-nums .arrow { color: var(--text-3); font: 22px var(--mono); padding-bottom: 10px; }
+  .sim-nums .l { font-size: 12px; color: var(--text-3); margin-top: 8px; }
+  .delta { font: 400 22px var(--mono); padding: 18px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+  .delta.up { color: var(--alert); } .delta.down { color: var(--down); }
+  .delta .l { font: 12px var(--sans); color: var(--text-3); }
+  .gauge { position: relative; height: 34px; margin: 8px 0 4px; }
+  .gauge .track { position: absolute; left: 0; right: 0; top: 15px; height: 4px;
+                  background: linear-gradient(to right, var(--risk-0), var(--risk-1), var(--risk-2), var(--risk-3), var(--risk-4)); }
+  .gauge .thr { position: absolute; top: 8px; height: 18px; width: 1px; background: var(--text-3); }
+  .gauge .mk { position: absolute; top: 6px; width: 2px; height: 22px; transform: translateX(-1px); transition: left .9s var(--ease); }
+  .gauge .mk.b { background: var(--text-3); }
+  .gauge .mk.s { background: #fff; box-shadow: 0 0 12px rgba(255,255,255,.5); }
+  .gauge-scale { display: flex; justify-content: space-between; font: 10.5px var(--mono); color: var(--text-3); }
+  .status { font: 12px var(--mono); color: var(--text-3); min-height: 18px; margin-top: 14px; }
+  .status.busy::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--text-2); animation: blink 1s infinite; }
+  .btn { font: 13px var(--sans); color: var(--text-2); background: transparent; border: 1px solid var(--line-strong); border-radius: 6px;
+         padding: 7px 14px; cursor: pointer; transition: color .2s, border-color .2s, transform .15s; }
+  .btn:hover { color: var(--text); border-color: var(--text-2); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { outline: 1px solid var(--text); outline-offset: 2px; }
+
+  .err { color: var(--text-2); padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .err b { color: var(--alert); font-weight: 500; }
+  .err code { color: var(--text); }
+
+  /* ---------- motion ---------- */
+  @keyframes view-in { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes row-in { from { opacity: 0; transform: translateX(-6px); } }
+  @keyframes grow-x { from { transform: scaleX(0); } }
+  @keyframes grow-y { from { transform: scaleY(0); } }
+  @keyframes drop-in { from { opacity: 0; transform: translateY(-4px); } }
+  @keyframes blink { 50% { opacity: .2; } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,77,61,.55); } 70% { box-shadow: 0 0 0 6px rgba(255,77,61,0); } 100% { box-shadow: 0 0 0 0 rgba(255,77,61,0); } }
+
+  /* ---------- small screens: sidebar collapses into a top bar ---------- */
   @media (max-width: 900px) {
-    main { grid-template-columns: 1fr; }
-    .trend-grid { grid-template-columns: 1fr; }
+    .app { grid-template-columns: 1fr; }
+    aside { position: sticky; z-index: 30; height: auto; padding: 0; border-right: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+    .brand { padding: 14px 18px; }
+    .menu-btn { display: block; margin-left: auto; background: none; border: 0; color: var(--text); padding: 6px; cursor: pointer; }
+    .drawer { display: none; max-height: calc(100vh - 56px); overflow: auto; padding-bottom: 16px; }
+    aside.open .drawer { display: block; animation: drop-in .25s var(--ease); }
+    .search { padding-top: 4px; }
+    main { padding: 24px 18px 56px; }
+    .split, .sim { grid-template-columns: 1fr; }
+    .split > div, .split > div:first-child { padding: 22px 0 0; border-right: 0; }
+    .split > div + div { border-top: 1px solid var(--line); margin-top: 22px; }
+    .sim-inputs { padding-right: 0; border-right: 0; }
+    .sim-out { padding-left: 0; position: static; border-top: 1px solid var(--line); margin-top: 8px; }
+    #map { height: 300px !important; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .kpi { padding: 16px 14px; }
+    .kpi:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .kpi .v { font-size: 24px; }
+    .bar { width: 56px; }
+    .hide-sm { display: none; }
+    h1 { font-size: 24px; }
+  }
+  @media (min-width: 901px) { .drawer { display: contents; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .fade { opacity: 1; }
   }
 </style>
 </head>
 <body>
-<header>
-  <h1>SentinX</h1>
-  <p>Supply-chain disruption early warning · Worldwide · World Bank economy and governance, IMF debt, FAO food → XGBoost + SHAP</p>
-</header>
-<main>
-  <section class="card">
-    <h2>Risk heat map</h2>
-    <p class="sub" id="map-sub">Fragility score (0–100), latest forecast year. Click a country to inspect it.</p>
-    <div id="map" class="plot" style="height:440px"></div>
-  </section>
-
-  <section class="card">
-    <h2>Country ranking</h2>
-    <p class="sub">Sorted by fragility score. Score = 100 × modelled chance of a disruption next year. <span id="thr"></span></p>
-    <div class="scroll"><table id="rank"><thead><tr>
-      <th>Country</th><th class="num">Score</th><th class="num">P(alert)</th><th>Alert</th>
-    </tr></thead><tbody></tbody></table></div>
-  </section>
-
-  <section class="card span-2">
-    <div class="row">
-      <h2 style="margin:0">Country view</h2>
-      <select id="country" aria-label="Country"></select>
-      <div class="kpis" id="kpis"></div>
+<div class="app">
+  <aside id="side">
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <path d="M11 2.5 L20 18.5 H2 Z" fill="none" stroke="#ededed" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="11" cy="13.2" r="2.2" fill="#ff4d3d"/>
+      </svg>
+      <div><b>SentinX</b><span>Early warning</span></div>
+      <button class="menu-btn" id="menu" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
     </div>
-    <div class="trend-grid">
-      <div><p class="sub">Fragility score over time (each year predicted using only earlier data)</p><div id="trend-score" class="plot" style="height:260px"></div></div>
-      <div><p class="sub">Inflation (%)</p><div id="trend-inflation" class="plot" style="height:260px"></div></div>
-    </div>
-  </section>
-
-  <section class="card span-2">
-    <h2>What-if simulator</h2>
-    <p class="sub" id="sim-sub">Change an indicator and see how the model's score responds.</p>
-    <form id="sim">
-      <div class="sim-inputs" id="sim-inputs"></div>
-      <div class="row">
-        <button type="submit" class="primary">Run scenario</button>
-        <button type="button" id="sim-reset">Reset</button>
-        <div class="kpis" id="sim-out" aria-live="polite"></div>
+    <div class="drawer">
+      <div class="search">
+        <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        <input id="q" type="search" placeholder="Search countries" autocomplete="off" aria-label="Search countries" aria-controls="results">
+        <ul class="results" id="results" role="listbox"></ul>
+        <div class="current"><div class="k">Selected</div><div class="n" id="current"><span class="muted">-</span></div></div>
       </div>
-    </form>
-    <p class="note">Shows how the model responds, not what a real policy would achieve. Empty fields keep the country's real value.
-      Previous-year values and 3-year volatility stay the same.</p>
-  </section>
+      <nav id="nav">
+        <a href="#overview" data-view="overview"><i>01</i>Overview</a>
+        <a href="#ranking" data-view="ranking"><i>02</i>Ranking</a>
+        <a href="#country" data-view="country"><i>03</i>Country</a>
+        <a href="#simulator" data-view="simulator"><i>04</i>Simulator</a>
+        <a href="#drivers" data-view="drivers"><i>05</i>Drivers</a>
+        <a href="#metrics" data-view="metrics"><i>06</i>Model</a>
+      </nav>
+      <div class="foot" id="foot">
+        <div><span>Model</span><b>XGBoost</b></div>
+        <div><span>Data through</span><b id="f-data">-</b></div>
+        <div><span>Forecast</span><b id="f-fc">-</b></div>
+      </div>
+    </div>
+  </aside>
 
-  <section class="card">
-    <h2>Score drivers</h2>
-    <p class="sub" id="drivers-sub">Top SHAP contributions for the latest year (log-odds).</p>
-    <div id="drivers" class="plot" style="height:280px"></div>
-  </section>
+  <main id="main">
+    <!-- 01 overview -->
+    <section class="view" id="v-overview">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">01 / Overview</p>
+          <h1>Supply-chain disruption risk</h1>
+          <p class="lede">Each country's modelled chance of an economic disruption next year, from World Bank economy and governance, IMF debt and FAO food data.</p>
+        </div>
+      </div>
+      <div class="kpis" id="stats"></div>
+      <div class="block" style="border-top:1px solid var(--line)">
+        <p class="label">Risk map</p>
+        <p class="sub" id="map-sub">Fragility score (0-100). Click a country to inspect it.</p>
+        <div id="map" class="plot fade" style="height:520px"></div>
+      </div>
+    </section>
 
-  <section class="card">
-    <h2>Model metrics</h2>
-    <p class="sub">Tested on 2022–24, years the models never saw. 0.5 = coin flip, 1 = perfect.</p>
-    <table id="metrics"><thead><tr><th>Model</th><th class="num">ROC-AUC</th><th class="num">New disruptions*</th><th class="num">F1</th></tr></thead><tbody></tbody></table>
-    <p class="note">*ROC-AUC for countries whose inflation is still 10% or lower. Full report in <code>/metrics</code>.</p>
-  </section>
-</main>
+    <!-- 02 ranking -->
+    <section class="view" id="v-ranking">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">02 / Ranking</p>
+          <h1>Country ranking</h1>
+          <p class="lede">Sorted by fragility score. Score = 100 x modelled chance of a disruption next year. <span id="thr"></span></p>
+        </div>
+        <input class="filter" id="filter" type="search" placeholder="Filter table" aria-label="Filter ranking table">
+      </div>
+      <table id="rank"><thead><tr>
+        <th>#</th><th>Country</th><th class="hide-sm">ISO</th><th class="num">Score</th><th class="num hide-sm">P(alert)</th><th>Status</th>
+      </tr></thead><tbody></tbody></table>
+    </section>
+
+    <!-- 03 country -->
+    <section class="view" id="v-country">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow" id="c-eyebrow">03 / Country</p>
+          <h1 id="c-name">-</h1>
+        </div>
+        <div class="head-links"><a href="#drivers">Score drivers</a><a href="#simulator">Run a scenario</a></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="split" style="border-top:1px solid var(--line)">
+        <div><p class="label">Fragility score</p><p class="sub">Each year predicted using only earlier data. Dashed line = alert threshold.</p><div id="trend-score" class="plot" style="height:300px"></div></div>
+        <div><p class="label">Inflation</p><p class="sub">Annual consumer price inflation (%).</p><div id="trend-inflation" class="plot" style="height:300px"></div></div>
+      </div>
+    </section>
+
+    <!-- 04 simulator -->
+    <section class="view" id="v-simulator">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">04 / What-if simulator</p>
+          <h1 id="sim-title">-</h1>
+          <p class="lede" id="sim-sub">Move an indicator and see how the model's score responds.</p>
+        </div>
+        <button type="button" class="btn" id="sim-reset">Reset</button>
+      </div>
+      <div class="sim">
+        <div class="sim-inputs" id="sim-inputs"></div>
+        <div class="sim-out" aria-live="polite">
+          <div class="sim-nums">
+            <div><div class="v" id="s-base">-</div><div class="l">Current score</div></div>
+            <div class="arrow">&rarr;</div>
+            <div><div class="v" id="s-sim">-</div><div class="l" id="s-sim-l">Scenario score</div></div>
+          </div>
+          <div class="gauge"><div class="track"></div><div class="thr" id="g-thr"></div><div class="mk b" id="g-b"></div><div class="mk s" id="g-s"></div></div>
+          <div class="gauge-scale"><span>0</span><span>50</span><span>100</span></div>
+          <div class="delta" id="s-delta" style="margin-top:18px"><span class="l">Change in score</span><span id="s-delta-v">0.0</span></div>
+          <div class="status" id="s-status"></div>
+          <p class="note">Shows how the model responds, not what a real policy would achieve. Untouched sliders keep the country's real value.
+            Previous-year values and 3-year volatility stay the same.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 drivers -->
+    <section class="view" id="v-drivers">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">05 / Score drivers</p>
+          <h1 id="d-title">-</h1>
+          <p class="lede" id="drivers-sub">Top SHAP contributions for the latest year (log-odds).</p>
+        </div>
+      </div>
+      <div class="block">
+        <p class="label">SHAP contribution</p>
+        <p class="sub">Red raises the risk score, gray lowers it.</p>
+        <div id="drivers" class="plot" style="height:400px"></div>
+      </div>
+    </section>
+
+    <!-- 06 model -->
+    <section class="view" id="v-metrics">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow">06 / Model</p>
+          <h1>Model performance</h1>
+          <p class="lede">Tested on 2022-24, years the models never saw. ROC-AUC: 0.5 = coin flip, 1 = perfect.</p>
+        </div>
+      </div>
+      <div class="kpis" id="m-kpis"></div>
+      <div class="block" style="border-top:1px solid var(--line)">
+        <p class="label">Model comparison</p>
+        <table id="metrics"><thead><tr><th>Model</th><th class="num">ROC-AUC</th><th class="num">New disruptions*</th><th class="num">F1</th></tr></thead><tbody></tbody></table>
+        <p class="note">*ROC-AUC for countries whose inflation is still 10% or lower. Full report at <code>/metrics</code>. API reference at <code>/docs</code>.</p>
+      </div>
+    </section>
+  </main>
+</div>
 
 <script>
 const API = location.protocol.startsWith("http") && location.port !== "3000" ? location.origin : "http://localhost:8000";
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const get = p => fetch(API + p).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
-const fmt = (v, d = 1) => v == null ? "–" : Number(v).toFixed(d);
+const fmt = (v, d = 1) => v == null ? "-" : Number(v).toFixed(d);
+const $ = id => document.getElementById(id);
 const NICE = {
   gov_debt: "Government debt % GDP", current_account: "Current account % GDP", pol_stability: "Political stability",
   gov_effectiveness: "Government effectiveness", rule_of_law: "Rule of law", food_prod_growth: "Food production growth %",
@@ -160,156 +401,328 @@ const NICE = {
 };
 const nice = f => NICE[f] || (f.endsWith("_lag1") ? (NICE[f.slice(0, -5)] || f) + " (prev yr)" : f);
 
-let latest = [], selected = null;
-
-// ---- what-if simulator: sends only the changed inputs to POST /simulate ----
-const SIM = ["inflation", "gdp_growth", "unemployment", "gov_debt", "current_account"];
-const simInput = f => document.getElementById("sim-" + f);
-
-function resetSim(country, year, drivers) {
-  document.getElementById("sim-sub").textContent = `${country}, ${year} values. Change one or more and see how the model's score responds.`;
-  document.getElementById("sim-inputs").innerHTML = SIM.map(f => {
-    const v = drivers.find(d => d.feature === f)?.value;
-    return `<label>${nice(f)}<input id="sim-${f}" type="number" step="any" value="${v == null ? "" : v.toFixed(1)}" placeholder="no data"></label>`;
-  }).join("");
-  document.getElementById("sim-out").innerHTML = "";
+// ---- risk color: interpolates the gray-to-red scale for a 0-100 score ----
+const RISK = () => [0, 1, 2, 3, 4].map(i => css(`--risk-${i}`));
+function riskColor(score) {
+  const stops = RISK(), t = Math.min(1, Math.max(0, score / 100)) * 4, i = Math.min(3, Math.floor(t)), f = t - i;
+  const a = stops[i].match(/\w\w/g).map(h => parseInt(h, 16)), b = stops[i + 1].match(/\w\w/g).map(h => parseInt(h, 16));
+  return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(",")})`;
 }
 
-async function runSim(e) {
-  e.preventDefault();
-  const iso3 = selected, out = document.getElementById("sim-out"), overrides = {};
-  for (const f of SIM) {
-    const el = simInput(f);
-    if (el.value !== "" && el.value !== el.defaultValue) overrides[f] = Number(el.value);
-  }
-  if (!Object.keys(overrides).length) { out.textContent = "Change at least one value first."; return; }
-  out.textContent = "Scoring…";  // the first run takes a few seconds while the API loads the model
-  try {
-    const res = await fetch(API + "/simulate", { method: "POST", headers: { "Content-Type": "application/json" },
-                                                body: JSON.stringify({ iso3, overrides }) });
-    if (!res.ok) throw new Error(res.status);
-    const r = await res.json();
-    if (iso3 !== selected) return;  // another country was picked while waiting
-    const diff = r.simulated.fragility_score - r.baseline.fragility_score;
-    const kpi = (s, label) => `<div class="kpi"><div class="v">${fmt(s.fragility_score)}</div><div class="l">${label} · ${s.alert ? "⚠ Alert" : "No alert"}</div></div>`;
-    out.innerHTML = kpi(r.baseline, "Current") + kpi(r.simulated, "Scenario") +
-      `<div class="kpi"><div class="v" style="color:var(${diff > 0 ? "--up" : "--down"})">${diff > 0 ? "+" : ""}${fmt(diff)}</div><div class="l">Change in score</div></div>`;
-  } catch (err) {
-    if (iso3 === selected) out.innerHTML = `<span class="err">The scenario could not be scored (${err.message}).</span>`;
-  }
+// ---- count-up numbers: num() writes the final value (correct even without animation),
+// then countUp() animates every [data-count] inside an element from data-from (default 0) to that value ----
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
+const num = (v, d = 1, plus = false, from = 0) => v == null ? fmt(v) :
+  `<span data-count="${v}" data-dec="${d}" data-from="${from}"${plus ? ' data-plus="1"' : ""}>${plus && v > 0 ? "+" : ""}${fmt(v, d)}</span>`;
+function countUp(root, ms = 900) {
+  if (REDUCED.matches) return;
+  root.querySelectorAll("[data-count]").forEach(el => {
+    const to = Number(el.dataset.count), from = Number(el.dataset.from || 0), dec = Number(el.dataset.dec),
+          plus = el.dataset.plus === "1", t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / ms), v = from + (to - from) * (1 - Math.pow(1 - p, 4));  // ease-out quart
+      el.textContent = (plus && v > 0 ? "+" : "") + v.toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
 }
 
+let latest = [], countries = [], selected = null, threshold = 0.5, current = null;
+
+// ---------------- views (hash routing) ----------------
+const VIEWS = ["overview", "ranking", "country", "simulator", "drivers", "metrics"];
+function show(view) {
+  if (!VIEWS.includes(view)) view = "overview";
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "v-" + view));
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("active", a.dataset.view === view));
+  $("side").classList.remove("open"); $("menu").setAttribute("aria-expanded", "false");
+  window.scrollTo({ top: 0 });
+  const v = $("v-" + view);
+  // charts drawn while their view was hidden have no width yet; size them now that the view is visible
+  requestAnimationFrame(() => v.querySelectorAll(".js-plotly-plot").forEach(p => Plotly.Plots.resize(p)));
+  if (view === "ranking") drawRank();      // replay the row entrance each visit
+  countUp(v);
+}
+const go = view => { if (location.hash === "#" + view) show(view); else location.hash = view; };
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+$("menu").onclick = () => { const o = $("side").classList.toggle("open"); $("menu").setAttribute("aria-expanded", o); };
+
+// ---------------- sidebar country search ----------------
+let hits = [], act = 0;
+function renderResults() {
+  const q = $("q").value.trim().toLowerCase(), ul = $("results");
+  hits = q ? countries.filter(c => c.country.toLowerCase().includes(q) || c.iso3.toLowerCase() === q)
+                      .sort((a, b) => a.country.toLowerCase().indexOf(q) - b.country.toLowerCase().indexOf(q)).slice(0, 8) : [];
+  act = 0;
+  ul.innerHTML = hits.length ? hits.map((c, i) => `<li role="option" data-i="${i}" class="${i === act ? "act" : ""}">${c.country}<span>${c.iso3}</span></li>`).join("")
+                             : (q ? `<li class="muted" style="cursor:default">No match</li>` : "");
+  ul.classList.toggle("open", !!q);
+  ul.querySelectorAll("li[data-i]").forEach(li => li.onmousedown = e => { e.preventDefault(); pick(hits[li.dataset.i]); });
+}
+function pick(c) {
+  if (!c) return;
+  $("q").value = ""; $("results").classList.remove("open"); $("q").blur();
+  select(c.iso3); go("country");
+}
+$("q").oninput = renderResults;
+$("q").onkeydown = e => {
+  const lis = $("results").querySelectorAll("li[data-i]");
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault(); if (!lis.length) return;
+    act = (act + (e.key === "ArrowDown" ? 1 : -1) + lis.length) % lis.length;
+    lis.forEach((li, i) => li.classList.toggle("act", i === act));
+  } else if (e.key === "Enter") { e.preventDefault(); pick(hits[act]); }
+  else if (e.key === "Escape") { $("q").value = ""; renderResults(); }
+};
+$("q").onblur = () => setTimeout(() => $("results").classList.remove("open"), 100);
+addEventListener("keydown", e => {   // "/" focuses the search from anywhere
+  if (e.key === "/" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); $("q").focus(); }
+});
+
+// ---------------- charts ----------------
 function baseLayout(extra = {}) {
   return Object.assign({
     paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-    font: { family: "system-ui, -apple-system, Segoe UI, sans-serif", size: 12, color: css("--text-secondary") },
+    font: { family: "Roboto, system-ui, sans-serif", size: 12, color: css("--text-2") },
     margin: { l: 44, r: 12, t: 8, b: 32 },
-    hoverlabel: { bgcolor: css("--surface-1"), bordercolor: css("--border"), font: { color: css("--text-primary") } },
-    xaxis: { gridcolor: css("--grid"), zerolinecolor: css("--grid"), linecolor: css("--border"), fixedrange: true },
-    yaxis: { gridcolor: css("--grid"), zerolinecolor: css("--border"), linecolor: css("--border"), fixedrange: true },
+    hoverlabel: { bgcolor: "#0a0a0a", bordercolor: "#333", font: { family: "Roboto Mono, monospace", size: 12, color: css("--text") } },
+    xaxis: { gridcolor: css("--line"), zerolinecolor: css("--line"), linecolor: css("--line-strong"), fixedrange: true,
+             tickfont: { family: "Roboto Mono, monospace", size: 11, color: css("--text-3") } },
+    yaxis: { gridcolor: css("--line"), zerolinecolor: css("--line-strong"), linecolor: css("--line"), fixedrange: true,
+             tickfont: { family: "Roboto Mono, monospace", size: 11, color: css("--text-3") } },
     showlegend: false,
   }, extra);
 }
 const CFG = { displayModeBar: false, responsive: true };
 
 function drawMap() {
-  const scale = [0, 0.25, 0.5, 0.75, 1].map((s, i) => [s, css(`--seq-${i}`)]);
+  const scale = RISK().map((c, i) => [i / 4, c]);
   Plotly.react("map", [{
     type: "choropleth", locationmode: "ISO-3",
     locations: latest.map(d => d.iso3), z: latest.map(d => d.fragility_score),
     text: latest.map(d => d.country), customdata: latest.map(d => [d.alert_prob, d.alert ? "ALERT" : "no alert", d.year]),
-    hovertemplate: "<b>%{text}</b><br>Fragility score %{z:.1f}<br>P(disruption) %{customdata[0]:.2f} · %{customdata[1]}<br>Forecast from %{customdata[2]}<extra></extra>",
+    hovertemplate: "<b>%{text}</b><br>Score %{z:.1f}<br>P(disruption) %{customdata[0]:.2f}  %{customdata[1]}<br>From %{customdata[2]} data<extra></extra>",
     zmin: 0, zmax: 100, colorscale: scale,
-    marker: { line: { color: css("--surface-1"), width: 1 } },
-    colorbar: { title: { text: "Score", side: "top" }, thickness: 10, len: 0.7, outlinewidth: 0,
-                tickfont: { color: css("--text-secondary") }, titlefont: { color: css("--text-secondary") } },
+    marker: { line: { color: "#000", width: 0.6 } },
+    colorbar: { title: { text: "SCORE", side: "top", font: { family: "Roboto Mono, monospace", size: 10, color: css("--text-3") } },
+                thickness: 6, len: 0.55, outlinewidth: 0, x: 1, tickvals: [0, 25, 50, 75, 100],
+                tickfont: { family: "Roboto Mono, monospace", size: 10, color: css("--text-3") } },
   }], baseLayout({
     margin: { l: 0, r: 0, t: 0, b: 0 },
     geo: { projection: { type: "natural earth" }, lataxis: { range: [-58, 85] },
-           showframe: false, showcoastlines: false, showland: true, landcolor: css("--grid"),
-           showcountries: true, countrycolor: css("--surface-1"), bgcolor: "rgba(0,0,0,0)", showocean: false },
-  }), CFG);
-  const el = document.getElementById("map");
+           showframe: false, showcoastlines: false, showland: true, landcolor: "#0e0e0e",
+           showcountries: true, countrycolor: "#000", bgcolor: "rgba(0,0,0,0)", showocean: false, showlakes: false },
+  }), CFG).then(() => requestAnimationFrame(() => $("map").classList.add("in")));
+  const el = $("map");
   el.removeAllListeners?.("plotly_click");
-  el.on("plotly_click", e => select(e.points[0].location));
+  el.on("plotly_click", e => { select(e.points[0].location); go("country"); });
 }
 
 function drawRank() {
+  const q = $("filter").value.trim().toLowerCase();
   const tb = document.querySelector("#rank tbody");
-  tb.innerHTML = latest.map(d => `<tr data-iso="${d.iso3}" class="${d.iso3 === selected ? "sel" : ""}">
-    <td>${d.country}</td><td class="num">${fmt(d.fragility_score)}</td><td class="num">${fmt(d.alert_prob, 2)}</td>
-    <td>${d.alert ? `<span class="badge"><span class="dot" style="background:var(--critical)"></span>⚠ Alert</span>`
-                  : `<span class="badge" style="color:var(--text-muted)">–</span>`}</td></tr>`).join("");
-  tb.querySelectorAll("tr").forEach(tr => tr.onclick = () => select(tr.dataset.iso));
+  tb.innerHTML = latest.map((d, i) => ({ ...d, rank: i + 1 }))
+    .filter(d => !q || d.country.toLowerCase().includes(q) || d.iso3.toLowerCase().includes(q))
+    .map((d, i) => `<tr data-iso="${d.iso3}" class="${d.iso3 === selected ? "sel" : ""}" style="--i:${Math.min(i, 30)}">
+      <td class="rk">${String(d.rank).padStart(3, "0")}</td><td>${d.country}</td><td class="iso hide-sm">${d.iso3}</td>
+      <td class="num"><span class="score"><span class="bar"><span style="width:${Math.min(100, Math.max(0, d.fragility_score))}%;background:${riskColor(d.fragility_score)}"></span></span>${fmt(d.fragility_score)}</span></td>
+      <td class="num hide-sm">${fmt(d.alert_prob, 2)}</td>
+      <td>${d.alert ? `<span class="alert">Alert</span>` : `<span class="ok">Normal</span>`}</td></tr>`).join("");
+  tb.querySelectorAll("tr").forEach(tr => tr.onclick = () => { select(tr.dataset.iso); go("country"); });
 }
+$("filter").oninput = drawRank;
 
 async function select(iso3) {
+  if (iso3 === selected && current) return;
   selected = iso3;
-  document.getElementById("country").value = iso3;
-  drawRank();
-  const [hist, drv] = await Promise.all([get(`/countries/${iso3}/history`), get(`/countries/${iso3}/attribution`)]);
-  if (iso3 !== selected) return;  // a newer click already replaced this one
-  resetSim(hist.country, drv.year, drv.drivers);
-  document.getElementById("sim-reset").onclick = () => resetSim(hist.country, drv.year, drv.drivers);
+  const s = latest.find(d => d.iso3 === iso3);
+  $("current").innerHTML = s ? `<span>${s.country}</span><span class="mono" style="color:${s.alert ? css("--alert") : css("--text-2")}">${fmt(s.fragility_score)}</span>`
+                             : `<span>${iso3}</span>`;
+  let hist, drv;
+  try {
+    [hist, drv] = await Promise.all([get(`/countries/${iso3}/history`), get(`/countries/${iso3}/attribution`)]);
+  } catch (e) {
+    if (iso3 === selected) $("c-name").textContent = `Could not load ${iso3} (${e.message})`;
+    return;
+  }
+  if (iso3 !== selected) return;  // a newer pick already replaced this one
+  current = { hist, drv };
   const h = hist.history, last = h[h.length - 1];
-  document.getElementById("kpis").innerHTML = `
-    <div class="kpi"><div class="v">${fmt(last.fragility_score)}</div><div class="l">Fragility score for ${last.year + 1}</div></div>
-    <div class="kpi"><div class="v">${fmt(last.alert_prob, 2)}</div><div class="l">P(disruption next yr)</div></div>
-    <div class="kpi"><div class="v">${last.alert ? "⚠ Alert" : "No alert"}</div><div class="l">Alert status</div></div>`;
 
-  const line = (id, key, color, title, yrange) => Plotly.react(id, [{
-    x: h.map(d => d.year), y: h.map(d => d[key]), type: "scatter", mode: "lines+markers",
-    line: { color, width: 2 }, marker: { size: 7, color, line: { color: css("--surface-1"), width: 2 } },
-    hovertemplate: `%{x}: %{y:.1f} ${title}<extra></extra>`,
-  }], baseLayout({ hovermode: "x", yaxis: { ...baseLayout().yaxis, range: yrange, rangemode: "tozero" },
-                   xaxis: { ...baseLayout().xaxis, dtick: 2 } }), CFG);
-  line("trend-score", "fragility_score", css("--series-1"), "score", [0, 100]);
-  line("trend-inflation", "inflation", css("--series-2"), "% inflation");
+  // country view
+  $("c-eyebrow").textContent = `03 / Country / ${iso3}`;
+  $("c-name").textContent = hist.country;
+  $("kpis").innerHTML = `
+    <div class="kpi"><div class="v"${last.alert ? ' style="color:var(--alert)"' : ""}>${num(last.fragility_score)}</div><div class="l">Fragility score for ${last.year + 1}</div></div>
+    <div class="kpi"><div class="v">${num(last.alert_prob, 2)}</div><div class="l">P(disruption next year)</div></div>
+    <div class="kpi"><div class="v txt">${last.alert ? `<span class="alert" style="font-size:20px">Alert</span>` : `<span style="color:var(--text-2)">Normal</span>`}</div><div class="l">Alert status</div></div>
+    <div class="kpi"><div class="v">${num(last.inflation)}<small> %</small></div><div class="l">Inflation, ${last.year}</div></div>`;
+  if ($("v-country").classList.contains("active")) countUp($("kpis"));
 
-  const ds = drv.drivers.slice(0, 5).reverse();
-  // pad both sides so outside value labels never collide with the category labels
+  const years = h.map(d => d.year);
+  Plotly.react("trend-score", [{
+    x: years, y: h.map(d => d.fragility_score), type: "scatter", mode: "lines+markers",
+    line: { color: css("--text"), width: 1.5 },
+    marker: { size: 8, color: h.map(d => riskColor(d.fragility_score ?? 0)), line: { color: "#000", width: 2 } },
+    hovertemplate: "%{x}  score %{y:.1f}<extra></extra>",
+  }], baseLayout({ hovermode: "x", yaxis: { ...baseLayout().yaxis, range: [0, 100] }, xaxis: { ...baseLayout().xaxis, dtick: 2 },
+                   shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: threshold * 100, y1: threshold * 100,
+                              line: { color: css("--alert"), width: 1, dash: "dot" } }] }), CFG);
+  Plotly.react("trend-inflation", [{
+    x: years, y: h.map(d => d.inflation), type: "scatter", mode: "lines", fill: "tozeroy",
+    line: { color: css("--text-2"), width: 1.5 }, fillcolor: "rgba(255,255,255,0.04)",
+    hovertemplate: "%{x}  %{y:.1f}% inflation<extra></extra>",
+  }], baseLayout({ hovermode: "x", yaxis: { ...baseLayout().yaxis, rangemode: "tozero" }, xaxis: { ...baseLayout().xaxis, dtick: 2 } }), CFG);
+
+  // drivers view
+  const ds = drv.drivers.slice(0, 8).reverse();
   const lo = Math.min(0, ...ds.map(d => d.shap)), hi = Math.max(0, ...ds.map(d => d.shap)), pad = (hi - lo) * 0.18 || 0.5;
-  const xr = [lo < 0 ? lo - pad : 0, hi > 0 ? hi + pad : 0];
-  document.getElementById("drivers-sub").textContent =
-    `${hist.country}, ${drv.year}: top SHAP contributions (log-odds). Red raises risk, blue lowers it.`;
+  $("d-title").textContent = hist.country;
+  $("drivers-sub").textContent = `Top SHAP contributions to the ${drv.year + 1} score, from ${drv.year} data (log-odds).`;
   Plotly.react("drivers", [{
     type: "bar", orientation: "h", y: ds.map(d => nice(d.feature)), x: ds.map(d => d.shap),
-    marker: { color: ds.map(d => d.shap >= 0 ? css("--up") : css("--down")), line: { width: 0 } },
+    marker: { color: ds.map(d => d.shap >= 0 ? css("--alert") : "#5a5a5a"), line: { width: 0 } },
     text: ds.map(d => (d.shap >= 0 ? "+" : "") + d.shap.toFixed(2)), textposition: "outside", cliponaxis: false,
-    textfont: { color: css("--text-secondary") },
+    textfont: { family: "Roboto Mono, monospace", size: 11, color: css("--text-2") },
     customdata: ds.map(d => d.value == null ? "n/a" : d.value.toFixed(2)),
     hovertemplate: "<b>%{y}</b><br>value %{customdata}<br>SHAP %{x:+.2f}<extra></extra>",
-  }], baseLayout({ margin: { l: 190, r: 48, t: 4, b: 30 }, bargap: 0.35,
-                   xaxis: { ...baseLayout().xaxis, zeroline: true, zerolinecolor: css("--text-muted"), range: xr } }), CFG);
+  }], baseLayout({ margin: { l: 210, r: 56, t: 4, b: 30 }, bargap: 0.55,
+                   yaxis: { ...baseLayout().yaxis, gridcolor: "rgba(0,0,0,0)", tickfont: { family: "Roboto, sans-serif", size: 12.5, color: css("--text-2") } },
+                   xaxis: { ...baseLayout().xaxis, zeroline: true, zerolinecolor: css("--text-3"), range: [lo < 0 ? lo - pad : 0, hi > 0 ? hi + pad : 0] } }), CFG);
+
+  resetSim();
+  const active = document.querySelector(".view.active");
+  if (active) requestAnimationFrame(() => active.querySelectorAll(".js-plotly-plot").forEach(p => Plotly.Plots.resize(p)));
+  if ($("v-ranking").classList.contains("active")) {
+    document.querySelectorAll("#rank tbody tr").forEach(tr => tr.classList.toggle("sel", tr.dataset.iso === iso3));
+  }
+}
+
+// ---------------- what-if simulator: sliders, scored on release, only changed inputs go to POST /simulate ----------------
+const SIM = ["inflation", "gdp_growth", "unemployment", "gov_debt", "current_account"];
+const RANGE = { inflation: [-5, 60, 0.1], gdp_growth: [-20, 20, 0.1], unemployment: [0, 40, 0.1], gov_debt: [0, 250, 1], current_account: [-30, 30, 0.1] };
+let baseScore = null, simSeq = 0, simTimer = null;
+
+function setGauge(id, score) { $(id).style.left = `${Math.min(100, Math.max(0, score))}%`; }
+function fill(el) { el.style.setProperty("--p", `${(el.value - el.min) / (el.max - el.min) * 100}%`); }
+
+function resetSim() {
+  if (!current) return;
+  const { hist, drv } = current, h = hist.history, last = h[h.length - 1];
+  $("sim-title").textContent = hist.country;
+  $("sim-sub").textContent = `Starting from ${hist.country}'s ${drv.year} values. Release a slider to score the scenario.`;
+  $("sim-inputs").innerHTML = SIM.map(f => {
+    const v = drv.drivers.find(d => d.feature === f)?.value;
+    let [mn, mx, st] = RANGE[f];
+    if (v != null) { mn = Math.min(mn, Math.floor(v)); mx = Math.max(mx, Math.ceil(v)); }
+    const start = v == null ? (mn + mx) / 2 : v;
+    return `<div class="slider${v == null ? " nodata" : ""}" id="row-${f}">
+      <div class="top"><span class="name">${nice(f)}</span><span><span class="val" id="val-${f}">${v == null ? "no data" : fmt(v)}</span><span class="base">base ${v == null ? "n/a" : fmt(v)}</span></span></div>
+      <input type="range" id="sim-${f}" min="${mn}" max="${mx}" step="${st}" value="${start}" data-base="${v == null ? "" : v}" aria-label="${nice(f)}">
+    </div>`;
+  }).join("");
+  SIM.forEach(f => {
+    const el = $("sim-" + f); fill(el);
+    el.oninput = () => {
+      el.dataset.touched = "1"; fill(el);
+      $("val-" + f).textContent = fmt(el.value);
+      $("row-" + f).classList.toggle("changed", el.dataset.base === "" || Math.abs(el.value - el.dataset.base) > 1e-9);
+      $("row-" + f).classList.remove("nodata");
+    };
+    el.onchange = () => { clearTimeout(simTimer); simTimer = setTimeout(runSim, 120); };
+  });
+  baseScore = last.fragility_score;
+  $("g-thr").style.left = `${threshold * 100}%`;
+  $("s-base").innerHTML = num(baseScore);
+  $("s-sim").innerHTML = num(baseScore); $("s-sim").style.color = "";
+  $("s-sim-l").textContent = last.alert ? "Scenario score - Alert" : "Scenario score";
+  setGauge("g-b", baseScore); setGauge("g-s", baseScore);
+  $("s-delta").className = "delta"; $("s-delta-v").textContent = "0.0";
+  $("s-status").className = "status"; $("s-status").textContent = "No changes yet";
+  simSeq++;
+  if ($("v-simulator").classList.contains("active")) countUp($("v-simulator"));
+}
+$("sim-reset").onclick = resetSim;
+
+async function runSim() {
+  const iso3 = selected, overrides = {}, seq = ++simSeq;
+  for (const f of SIM) {
+    const el = $("sim-" + f);
+    if (!el.dataset.touched) continue;
+    if (el.dataset.base === "" || Math.abs(el.value - el.dataset.base) > 1e-9) overrides[f] = Number(el.value);
+  }
+  if (!Object.keys(overrides).length) { resetSim(); return; }
+  const prev = Number($("s-sim").textContent) || baseScore;
+  $("s-status").className = "status busy"; $("s-status").textContent = "Scoring";  // the first run takes a few seconds while the API loads the model
+  try {
+    const res = await fetch(API + "/simulate", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                body: JSON.stringify({ iso3, overrides }) });
+    if (!res.ok) throw new Error(res.status);
+    const r = await res.json();
+    if (iso3 !== selected || seq !== simSeq) return;  // stale: another country or a newer move happened meanwhile
+    const b = r.baseline.fragility_score, s = r.simulated.fragility_score, diff = s - b;
+    $("s-base").innerHTML = num(b);
+    $("s-sim").innerHTML = num(s, 1, false, prev);
+    $("s-sim").style.color = diff > 0.05 ? css("--alert") : "";
+    $("s-sim-l").textContent = r.simulated.alert ? "Scenario score - Alert" : "Scenario score - No alert";
+    setGauge("g-b", b); setGauge("g-s", s);
+    $("s-delta").className = "delta " + (diff > 0.05 ? "up" : diff < -0.05 ? "down" : "");
+    $("s-delta-v").innerHTML = num(diff, 1, true);
+    countUp($("s-sim"), 800); countUp($("s-delta"), 800);
+    $("s-status").className = "status";
+    $("s-status").textContent = `${Object.keys(overrides).length} indicator${Object.keys(overrides).length > 1 ? "s" : ""} changed`;
+  } catch (err) {
+    if (iso3 === selected && seq === simSeq) { $("s-status").className = "status"; $("s-status").textContent = `The scenario could not be scored (${err.message}).`; }
+  }
+}
+
+// ---------------- overview + model ----------------
+function drawStats(lat, m) {
+  const onAlert = lat.filter(d => d.alert).length;
+  const scores = lat.map(d => d.fragility_score).sort((a, b) => a - b);
+  const median = scores.length % 2 ? scores[(scores.length - 1) / 2] : (scores[scores.length / 2 - 1] + scores[scores.length / 2]) / 2;
+  const top = lat.reduce((a, b) => b.fragility_score > a.fragility_score ? b : a);
+  $("stats").innerHTML = `
+    <div class="kpi"><div class="v" style="color:var(--alert)">${num(onAlert, 0)}<small> / ${lat.length}</small></div><div class="l">Countries on alert</div></div>
+    <div class="kpi"><div class="v">${num(median)}</div><div class="l">Median fragility score</div></div>
+    <div class="kpi"><div class="v txt" title="${top.country}">${top.country}</div><div class="l">Highest risk, score ${fmt(top.fragility_score)}</div></div>
+    <div class="kpi"><div class="v">${top.year + 1}</div><div class="l">Forecast year</div></div>
+    <div class="kpi"><div class="v">${num(m.classification.xgboost.test.roc_auc, 2)}</div><div class="l">Model test ROC-AUC</div></div>`;
 }
 
 function drawMetrics(m) {
   const rows = [["Naive: current inflation", "naive_inflation"], ["Logistic regression", "logistic"],
                 ["Random forest", "random_forest"], ["XGBoost (used)", "xgboost"]];
-  const fresh = m.test_breakdown_roc_auc.new_disruptions_inflation_now_under_10;
+  const fresh = m.test_breakdown_roc_auc.new_disruptions_inflation_now_under_10, x = m.classification.xgboost.test;
+  $("m-kpis").innerHTML = `
+    <div class="kpi"><div class="v">${num(x.roc_auc, 2)}</div><div class="l">XGBoost test ROC-AUC</div></div>
+    <div class="kpi"><div class="v">${num(x.f1, 2)}</div><div class="l">F1 at alert threshold</div></div>
+    <div class="kpi"><div class="v">${num(m.threshold * 100, 0)}</div><div class="l">Alert threshold (score)</div></div>
+    <div class="kpi"><div class="v">${num(m.split.test, 0)}</div><div class="l">Test country-years</div></div>`;
   document.querySelector("#metrics tbody").innerHTML = rows.map(([label, k]) => {
-    const t = m.classification[k].test;
-    return `<tr><td>${label}</td><td class="num">${fmt(t.roc_auc, 2)}</td><td class="num">${fmt(fresh[k], 2)}</td><td class="num">${fmt(t.f1, 2)}</td></tr>`;
+    const t = m.classification[k].test, used = k === "xgboost";
+    return `<tr${used ? ' style="color:#fff"' : ""}><td>${label}</td><td class="num">${fmt(t.roc_auc, 2)}</td><td class="num">${fmt(fresh[k], 2)}</td><td class="num">${fmt(t.f1, 2)}</td></tr>`;
   }).join("");
 }
 
 async function init() {
+  show(location.hash.slice(1));
   try {
-    const [lat, countries, metrics] = await Promise.all([get("/heatmap"), get("/countries"), get("/metrics")]);
-    latest = lat;
-    const sel = document.getElementById("country");
-    sel.innerHTML = countries.map(c => `<option value="${c.iso3}">${c.country}</option>`).join("");
-    sel.onchange = () => select(sel.value);
-    document.getElementById("sim").onsubmit = runSim;
-    document.getElementById("map-sub").textContent =
-      `Fragility score (0–100) for ${lat[0]?.year + 1}, from ${lat[0]?.year} data. ${lat.filter(d => d.alert).length} of ${lat.length} countries on alert. Click a country.`;
-    document.getElementById("thr").textContent = `Alert at ${Math.round(metrics.threshold * 100)} or higher.`;
-    drawMap(); drawMetrics(metrics);
+    const [lat, cs, metrics] = await Promise.all([get("/heatmap"), get("/countries"), get("/metrics")]);
+    latest = lat; countries = cs; threshold = metrics.threshold;
+    const y = lat[0]?.year;
+    $("f-data").textContent = y; $("f-fc").textContent = y + 1;
+    $("map-sub").textContent = `Fragility score (0-100) for ${y + 1}, from ${y} data. ${lat.filter(d => d.alert).length} of ${lat.length} countries on alert. Click a country to inspect it.`;
+    $("thr").textContent = `Alert at ${Math.round(threshold * 100)} or higher.`;
+    drawStats(lat, metrics); drawMetrics(metrics); drawRank();
+    await document.fonts?.ready;  // draw charts after Roboto loads so Plotly sizes its labels with the right font
+    drawMap();
     await select(lat[0].iso3);
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { drawMap(); select(selected); });
+    show(location.hash.slice(1));
   } catch (e) {
-    document.querySelector("main").insertAdjacentHTML("afterbegin",
-      `<section class="card span-2 err">Could not reach the SentinX API at ${API} (${e.message}). Start it with <code>uvicorn api.main:app</code>.</section>`);
+    document.querySelectorAll(".view").forEach(v => v.querySelector(".view-head")?.insertAdjacentHTML("afterend",
+      `<p class="err"><b>API unreachable.</b> Could not reach the SentinX API at ${API} (${e.message}). Start it with <code>uvicorn api.main:app</code>.</p>`));
   }
 }
 init();

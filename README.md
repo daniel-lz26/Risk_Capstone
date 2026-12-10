@@ -15,11 +15,12 @@ downloads are needed. You need Python and an internet connection (the dashboard 
 2. Create a virtual environment and install the libraries:
    ```
    python -m venv .venv
-   .venv\Scripts\python -m pip install -r requirements.txt
+   .venv\Scripts\python -m pip install -r requirements.txt 
    ```
 3. Start the application:
    ```
-   .venv\Scripts\python -m uvicorn api.main:app
+   .venv\Scripts\python -m uvicorn api.main:app (Windows)
+   .venv/bin/python -m uvicorn api.main:app (MacOS)
    ```
 4. Open http://localhost:8000/dashboard/ in a web browser. The API documentation is at http://localhost:8000/docs.
 5. To stop the application, press Ctrl+C in the terminal.
