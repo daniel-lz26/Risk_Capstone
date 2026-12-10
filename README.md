@@ -6,30 +6,31 @@ from public economic, governance, debt and food data. Outputs a **fragility scor
 
 **How the numbers are calculated, results and limitations: [docs/METHODS.md](docs/METHODS.md)**
 
-## Run (from the repo root)
+## Install and run
 
-```bash
-pip install -r requirements.txt
-```
+Tested on Windows 10 with Python 3.13. The processed data and trained model are included, so no data
+downloads are needed. You need Python and an internet connection (the dashboard loads its chart library from the internet).
 
-The processed data and trained model are in the repo, so you can skip straight to step 3.
+1. Download the zip, extract it, open the folder in your IDE (ex: VS Code or PyCharm), and open a terminal in that folder.
+2. Create a virtual environment and install the libraries:
+   ```
+   python -m venv .venv
+   .venv\Scripts\python -m pip install -r requirements.txt
+   ```
+3. Start the application:
+   ```
+   .venv\Scripts\python -m uvicorn api.main:app
+   ```
+4. Open http://localhost:8000/dashboard/ in a web browser. The API documentation is at http://localhost:8000/docs.
+5. To stop the application, press Ctrl+C in the terminal.
 
-| Step | Command | Output |
-|---|---|---|
-| 1. Data pipeline | `python pipeline/run_pipeline.py` | `data/processed/*_country_year.csv`, `model_table.csv` |
-| 2. Train, evaluate, explain | `python model/train.py` | `model/artifacts/`, `data/processed/predictions.csv` |
-| 3. API + dashboard | `uvicorn api.main:app --reload` | http://localhost:8000/dashboard/ and http://localhost:8000/docs |
-| 4. Tests | `pytest` | |
-| 5. Lint | `ruff check .` | |
+On macOS or Linux, use `python3` to create the environment and replace `.venv\Scripts\python` with `.venv/bin/python`.
 
-Debt data and IMF gap-fills come from the MetricsHour download (`data/raw/metricshour/`, not in git). Without it, the
-pipeline keeps the committed `extra_country_year.csv`.
+### Troubleshooting
 
-## API
-
-`GET /health`, `/countries`, `/heatmap`, `/countries/{iso3}/history`, `/countries/{iso3}/forecast`,
-`/countries/{iso3}/attribution`, `/metrics`, and `POST /simulate`
-
-## Next steps
-
-Two-year forecast, uncertainty range around each score, full Next.js dashboard.
+| Problem | Solution |
+|---|---|
+| "Could not reach the SentinX API" | Check that the terminal running the application is still open |
+| The map and charts are blank | Check the internet connection, then reload the page |
+| Port 8000 is already in use | Add `--port 8001` to the start command and open http://localhost:8001/dashboard/ |
+| The first simulation is slow | This is normal; later ones are fast |
