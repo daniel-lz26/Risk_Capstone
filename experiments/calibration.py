@@ -10,6 +10,7 @@ Input : data/processed/predictions.csv   (fragility_score, from the year-by-year
 Usage (from repo root):
     python experiments/calibration.py
 """
+
 import pandas as pd
 
 BANDS = [0, 10, 20, 30, 50, 70, 90, 100]
@@ -24,9 +25,7 @@ rows = rows[rows["year"].between(2022, 2024) & rows["disruption_next"].notna()]
 
 # right=True: a score of exactly 10.0 counts in the 0-10 band, not 10-20
 rows["band"] = pd.cut(rows["fragility_score"], BANDS, labels=LABELS, include_lowest=True, right=True)
-out = rows.groupby("band", observed=True).agg(cases=("iso3", "size"),
-                                               average_score=("fragility_score", "mean"),
-                                               actually_disrupted=("disruption_next", "mean"))
+out = rows.groupby("band", observed=True).agg(cases=("iso3", "size"), average_score=("fragility_score", "mean"), actually_disrupted=("disruption_next", "mean"))
 out["average_score"] = out["average_score"].round().astype(int)
 out["actually_disrupted"] = (out["actually_disrupted"] * 100).round().astype(int).astype(str) + "%"
 

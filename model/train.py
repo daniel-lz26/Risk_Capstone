@@ -16,6 +16,7 @@ Evaluation protocol (years are feature years; the predicted event is one year la
 Usage (from repo root):
     python model/train.py
 """
+
 import json
 from pathlib import Path
 
@@ -27,8 +28,7 @@ import shap
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (average_precision_score, brier_score_loss, f1_score, precision_recall_curve,
-                             precision_score, recall_score, roc_auc_score)
+from sklearn.metrics import average_precision_score, brier_score_loss, f1_score, precision_recall_curve, precision_score, recall_score, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
 from xgboost import XGBClassifier
@@ -41,13 +41,26 @@ PRED_PATH = Path("data/processed/predictions.csv")
 ART = Path("model/artifacts")
 SEED = 42
 TARGET = "disruption_next"
-COVID_YEAR = 2019         # feature year whose label is 2020
+COVID_YEAR = 2019  # feature year whose label is 2020
 FIRST_BACKTEST_YEAR = 2014  # walk-forward history starts once there are 3 years to learn from
 
 GROUPS = {
-    "economy": ["gdp_growth", "inflation", "trade_pct_gdp", "export_growth", "manuf_pct_gdp", "fdi_pct_gdp",
-                "log_gdp_pc", "unemployment", "gdp_growth_vol3", "inflation_vol3",
-                "gdp_growth_lag1", "inflation_lag1", "export_growth_lag1", "unemployment_lag1"],
+    "economy": [
+        "gdp_growth",
+        "inflation",
+        "trade_pct_gdp",
+        "export_growth",
+        "manuf_pct_gdp",
+        "fdi_pct_gdp",
+        "log_gdp_pc",
+        "unemployment",
+        "gdp_growth_vol3",
+        "inflation_vol3",
+        "gdp_growth_lag1",
+        "inflation_lag1",
+        "export_growth_lag1",
+        "unemployment_lag1",
+    ],
     "finance": ["gov_debt", "current_account"],
     "governance": ["pol_stability", "gov_effectiveness", "rule_of_law"],
     "food": ["food_prod_growth", "undernourishment", "food_import_share"],
@@ -61,15 +74,15 @@ def make_models() -> dict:
     return {
         # arcsinh (a log that accepts negatives) stops hyperinflation outliers from swamping the linear model
         "logistic": make_pipeline(impute(), FunctionTransformer(np.arcsinh), StandardScaler(), LogisticRegression(max_iter=2000, C=0.5)),
-        "random_forest": make_pipeline(impute(), RandomForestClassifier(
-            n_estimators=300, max_depth=5, min_samples_leaf=3, random_state=SEED)),
+        "random_forest": make_pipeline(impute(), RandomForestClassifier(n_estimators=300, max_depth=5, min_samples_leaf=3, random_state=SEED)),
         "xgboost": make_xgb(),
     }
 
 
 def make_xgb() -> XGBClassifier:
-    return XGBClassifier(max_depth=3, n_estimators=200, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8,
-                         reg_lambda=1.0, eval_metric="logloss", random_state=SEED)
+    return XGBClassifier(
+        max_depth=3, n_estimators=200, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8, reg_lambda=1.0, eval_metric="logloss", random_state=SEED
+    )
 
 
 def fit(model, rows: pd.DataFrame, features=FEATURES):
@@ -89,11 +102,17 @@ def best_threshold(y, p) -> float:
 
 def scores(y, p, threshold: float, is_prob: bool = True) -> dict:
     y, pred = np.asarray(y).astype(int), (np.asarray(p) >= threshold).astype(int)
-    return {"n": len(y), "positives": int(y.sum()),
-            "roc_auc": round(roc_auc_score(y, p), 3), "pr_auc": round(average_precision_score(y, p), 3),
-            "precision": round(precision_score(y, pred, zero_division=0), 3),
-            "recall": round(recall_score(y, pred), 3), "f1": round(f1_score(y, pred), 3),
-            "brier": round(brier_score_loss(y, p), 3) if is_prob else None, "threshold": round(threshold, 3)}
+    return {
+        "n": len(y),
+        "positives": int(y.sum()),
+        "roc_auc": round(roc_auc_score(y, p), 3),
+        "pr_auc": round(average_precision_score(y, p), 3),
+        "precision": round(precision_score(y, pred, zero_division=0), 3),
+        "recall": round(recall_score(y, pred), 3),
+        "f1": round(f1_score(y, pred), 3),
+        "brier": round(brier_score_loss(y, p), 3) if is_prob else None,
+        "threshold": round(threshold, 3),
+    }
 
 
 def auc_interval(rows: pd.DataFrame, p: np.ndarray, n: int = 1000) -> list[float]:
@@ -117,8 +136,7 @@ def gain_interval(y, p, base, countries, n: int = 1000) -> dict:
         s = np.concatenate([idx[i] for i in rng.integers(0, len(idx), len(idx))])
         if 0 < y[s].sum() < len(s):
             out.append(roc_auc_score(y[s], p[s]) - roc_auc_score(y[s], base[s]))
-    return {"gain": round(roc_auc_score(y, p) - roc_auc_score(y, base), 3),
-            "ci95": [round(float(q), 3) for q in np.percentile(out, [2.5, 97.5])]}
+    return {"gain": round(roc_auc_score(y, p) - roc_auc_score(y, base), 3), "ci95": [round(float(q), 3) for q in np.percentile(out, [2.5, 97.5])]}
 
 
 def evaluate(lab: pd.DataFrame) -> dict:
@@ -126,15 +144,13 @@ def evaluate(lab: pd.DataFrame) -> dict:
     val = lab[lab["year"].between(2020, 2021)]
     test = lab[lab["year"].between(2022, 2024)].reset_index(drop=True)
     trainval = pd.concat([train, val])
-    result = {"classification": {}, "split": {"train": len(train), "val": len(val), "test": len(test)},
-              "features": FEATURES, "feature_groups": GROUPS}
+    result = {"classification": {}, "split": {"train": len(train), "val": len(val), "test": len(test)}, "features": FEATURES, "feature_groups": GROUPS}
 
     # naive rule every model has to beat: "inflation is high now, so trouble next year"
     fill = train["inflation"].median()
     nv, nt = val["inflation"].fillna(fill), test["inflation"].fillna(fill)
     t = best_threshold(val[TARGET], nv)
-    result["classification"]["naive_inflation"] = {"val": scores(val[TARGET], nv, t, False),
-                                                   "test": scores(test[TARGET], nt, t, False)}
+    result["classification"]["naive_inflation"] = {"val": scores(val[TARGET], nv, t, False), "test": scores(test[TARGET], nt, t, False)}
     result["classification"]["naive_inflation"]["test"]["roc_auc_ci95"] = auc_interval(test, nt.values)
     test_p = {"naive_inflation": nt.values}
     for name, model in make_models().items():
@@ -150,16 +166,21 @@ def evaluate(lab: pd.DataFrame) -> dict:
     calm = (test["inflation"] <= 10).values
     asia = test["iso3"].isin(ASIA_PACIFIC).values
     g, i = test["growth_hit_next"].notna().values, test["inflation_hit_next"].notna().values
-    views = {"growth_drop_only": (g, "growth_hit_next"), "high_inflation_only": (i, "inflation_hit_next"),
-             "new_disruptions_inflation_now_under_10": (calm, TARGET), "asia_pacific": (asia, TARGET)}
+    views = {
+        "growth_drop_only": (g, "growth_hit_next"),
+        "high_inflation_only": (i, "inflation_hit_next"),
+        "new_disruptions_inflation_now_under_10": (calm, TARGET),
+        "asia_pacific": (asia, TARGET),
+    }
     result["test_breakdown_roc_auc"] = {
-        v: {"n": int(m.sum()), "positives": int(test.loc[m, col].sum()),
-            **{k: round(roc_auc_score(test.loc[m, col], p[m]), 3) for k, p in test_p.items()}}
-        for v, (m, col) in views.items()}
+        v: {"n": int(m.sum()), "positives": int(test.loc[m, col].sum()), **{k: round(roc_auc_score(test.loc[m, col], p[m]), 3) for k, p in test_p.items()}}
+        for v, (m, col) in views.items()
+    }
 
     result["xgboost_gain_over_naive_roc_auc"] = {
         v: gain_interval(test.loc[m, col].values, test_p["xgboost"][m], test_p["naive_inflation"][m], test.loc[m, "iso3"])
-        for v, (m, col) in {"all_test_rows": (np.ones(len(test), bool), TARGET), **views}.items()}
+        for v, (m, col) in {"all_test_rows": (np.ones(len(test), bool), TARGET), **views}.items()
+    }
 
     # does each dataset help? XGBoost with groups added one at a time
     result["ablation_xgboost"], feats = {}, []
@@ -167,7 +188,8 @@ def evaluate(lab: pd.DataFrame) -> dict:
         feats = feats + cols
         result["ablation_xgboost"]["+ " + group] = {
             "val_roc_auc": round(roc_auc_score(val[TARGET], proba(fit(make_xgb(), train, feats), val, feats)), 3),
-            "test_roc_auc": round(roc_auc_score(test[TARGET], proba(fit(make_xgb(), trainval, feats), test, feats)), 3)}
+            "test_roc_auc": round(roc_auc_score(test[TARGET], proba(fit(make_xgb(), trainval, feats), test, feats)), 3),
+        }
 
     # sensitivity: what if the COVID rows had been kept in training?
     with_covid = fit(make_xgb(), lab[lab["year"] <= 2021])

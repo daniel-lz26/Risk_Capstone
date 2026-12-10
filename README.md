@@ -20,6 +20,7 @@ The processed data and trained model are in the repo, so you can skip straight t
 | 2. Train, evaluate, explain | `python model/train.py` | `model/artifacts/`, `data/processed/predictions.csv` |
 | 3. API + dashboard | `uvicorn api.main:app --reload` | http://localhost:8000/dashboard/ and http://localhost:8000/docs |
 | 4. Tests | `pytest` | |
+| 5. Lint | `ruff check .` | |
 
 Debt data and IMF gap-fills come from the MetricsHour download (`data/raw/metricshour/`, not in git). Without it, the
 pipeline keeps the committed `extra_country_year.csv`.

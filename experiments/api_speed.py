@@ -7,6 +7,7 @@ Each endpoint is called once first and not timed, so the one-time model/SHAP loa
 Usage (from repo root):
     python experiments/api_speed.py
 """
+
 import statistics
 import sys
 import time

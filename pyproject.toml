@@ -1,3 +1,11 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+extend-exclude = ["frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]  # style errors, likely bugs, whitespace
+ignore = ["E731"]         # short lambdas are used on purpose in model/train.py and experiments

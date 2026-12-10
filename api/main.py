@@ -5,6 +5,7 @@ Run (from repo root):
     uvicorn api.main:app --reload
 Docs: http://localhost:8000/docs   Dashboard: http://localhost:8000/dashboard/
 """
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
@@ -13,10 +14,8 @@ from api.routers import countries, overview, simulate
 
 from api.data import ROOT
 
-app = FastAPI(title="SentinX API", version="0.2.0",
-              description="Country-level supply-chain disruption risk (worldwide)")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
-                   allow_methods=["GET", "POST"], allow_headers=["*"])
+app = FastAPI(title="SentinX API", version="0.2.0", description="Country-level supply-chain disruption risk (worldwide)")
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"], allow_methods=["GET", "POST"], allow_headers=["*"])
 app.include_router(overview.router)
 app.include_router(countries.router)
 app.include_router(simulate.router)

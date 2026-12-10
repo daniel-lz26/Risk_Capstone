@@ -7,6 +7,7 @@ Output: data/processed/extra_country_year.csv
     Food       : FAO series republished in World Bank WDI (API database 2)
     Finance    : IMF World Economic Outlook / World Bank, via the MetricsHour compilation (metricshour.com)
 """
+
 from pathlib import Path
 
 import pandas as pd
@@ -17,13 +18,18 @@ YEARS = range(2009, 2026)  # one year earlier than the panel, because these get 
 
 GOVERNANCE = {"GOV_WGI_PV.EST": "pol_stability", "GOV_WGI_GE.EST": "gov_effectiveness", "GOV_WGI_RL.EST": "rule_of_law"}
 FOOD = {"AG.PRD.FOOD.XD": "food_prod_index", "SN.ITK.DEFC.ZS": "undernourishment", "TM.VAL.FOOD.ZS.UN": "food_import_share"}
-FINANCE = {"government_debt_gdp_pct": "gov_debt", "current_account_gdp_pct": "current_account",
-           # only used by merge.py to fill gaps in the World Bank series (e.g. Argentina, Venezuela, USA 2025)
-           "inflation_pct": "inflation_fill", "gdp_growth_pct": "gdp_growth_fill"}
+FINANCE = {
+    "government_debt_gdp_pct": "gov_debt",
+    "current_account_gdp_pct": "current_account",
+    # only used by merge.py to fill gaps in the World Bank series (e.g. Argentina, Venezuela, USA 2025)
+    "inflation_pct": "inflation_fill",
+    "gdp_growth_pct": "gdp_growth_fill",
+}
 
 
 def fetch(series: dict, db: int) -> pd.DataFrame:
     import wbgapi as wb
+
     parts = []
     for code, name in series.items():
         wide = wb.data.DataFrame(code, time=YEARS, db=db)

@@ -1,4 +1,5 @@
 """Checks on the label rule and the published forecasts (run from repo root: pytest)."""
+
 import json
 
 import pandas as pd
@@ -6,23 +7,27 @@ import pytest
 
 from pipeline.merge import macro_features
 
-BASE = {"gdp_pc": 1000.0, "trade_pct_gdp": 50.0, "export_growth": 1.0, "manuf_pct_gdp": 10.0,
-        "fdi_pct_gdp": 1.0, "unemployment": 5.0}
+BASE = {"gdp_pc": 1000.0, "trade_pct_gdp": 50.0, "export_growth": 1.0, "manuf_pct_gdp": 10.0, "fdi_pct_gdp": 1.0, "unemployment": 5.0}
 
 
 def label(next_growth, next_inflation):
     """Three normal years (4% growth, 3% inflation), then the given fourth year."""
-    rows = [{"iso3": "AAA", "year": 2011 + i, "gdp_growth": g, "inflation": p, **BASE}
-            for i, (g, p) in enumerate([(4, 3), (4, 3), (4, 3), (next_growth, next_inflation)])]
+    rows = [
+        {"iso3": "AAA", "year": 2011 + i, "gdp_growth": g, "inflation": p, **BASE}
+        for i, (g, p) in enumerate([(4, 3), (4, 3), (4, 3), (next_growth, next_inflation)])
+    ]
     return macro_features(pd.DataFrame(rows)).loc[2, "disruption_next"]
 
 
-@pytest.mark.parametrize("growth, inflation, expected", [
-    (4, 3, 0),     # nothing happens
-    (1.5, 3, 0),   # 2.5 points below trend: not enough
-    (0.5, 3, 1),   # 3.5 points below trend
-    (4, 11, 1),    # inflation above 10%
-])
+@pytest.mark.parametrize(
+    "growth, inflation, expected",
+    [
+        (4, 3, 0),  # nothing happens
+        (1.5, 3, 0),  # 2.5 points below trend: not enough
+        (0.5, 3, 1),  # 3.5 points below trend
+        (4, 11, 1),  # inflation above 10%
+    ],
+)
 def test_label_rule(growth, inflation, expected):
     assert label(growth, inflation) == expected
 

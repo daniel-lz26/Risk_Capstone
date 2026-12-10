@@ -1,4 +1,5 @@
 """SentinX: what-if simulator: re-score a country with user-changed indicator values."""
+
 from fastapi import APIRouter, Depends, HTTPException
 
 from api.data import Store, get_store
@@ -25,6 +26,12 @@ def simulate(req: SimulateRequest, store: Store = Depends(get_store), scorer: Sc
         scenario[feature] = value
 
     baseline, simulated = scorer.score(base), scorer.score(scenario)
-    return {"iso3": iso3, "country": store.latest(1).set_index("iso3").loc[iso3, "country"], "year": year,
-            "overrides": req.overrides, "baseline": baseline, "simulated": simulated,
-            "drivers": simulated["drivers"]}
+    return {
+        "iso3": iso3,
+        "country": store.latest(1).set_index("iso3").loc[iso3, "country"],
+        "year": year,
+        "overrides": req.overrides,
+        "baseline": baseline,
+        "simulated": simulated,
+        "drivers": simulated["drivers"],
+    }

@@ -1,4 +1,5 @@
 """SentinX: whole-map and service endpoints: heatmap, metrics, health."""
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from api.data import Store, get_store, records
@@ -16,8 +17,7 @@ def health():
 def heatmap(horizon: int = Query(1, ge=1, le=2), store: Store = Depends(get_store)):
     """Latest forecast for every country in one call, for the choropleth."""
     if horizon not in store.horizons():
-        raise HTTPException(status_code=404,
-                            detail=f"No {horizon}-year forecast yet; available horizons: {store.horizons()}")
+        raise HTTPException(status_code=404, detail=f"No {horizon}-year forecast yet; available horizons: {store.horizons()}")
     latest = store.latest(horizon)
     return records(latest[["iso3", "country", "year", "horizon", "fragility_score", "alert_prob", "alert"]])
 

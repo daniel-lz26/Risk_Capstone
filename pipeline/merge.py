@@ -7,6 +7,7 @@ Output: data/processed/model_table.csv
 Usage (from repo root):
     python pipeline/merge.py
 """
+
 from pathlib import Path
 
 import country_converter as coco
@@ -16,16 +17,14 @@ import pandas as pd
 P = Path("data/processed")
 OUT_PATH = P / "model_table.csv"
 
-MACRO = ["gdp_growth", "inflation", "trade_pct_gdp", "export_growth", "manuf_pct_gdp",
-         "fdi_pct_gdp", "log_gdp_pc", "unemployment"]
+MACRO = ["gdp_growth", "inflation", "trade_pct_gdp", "export_growth", "manuf_pct_gdp", "fdi_pct_gdp", "log_gdp_pc", "unemployment"]
 # published well after the year they describe, so row t uses the value for t-1
-LATE = ["pol_stability", "gov_effectiveness", "rule_of_law",
-        "food_prod_growth", "undernourishment", "food_import_share"]
+LATE = ["pol_stability", "gov_effectiveness", "rule_of_law", "food_prod_growth", "undernourishment", "food_import_share"]
 
-SHORTFALL_PP = 3.0      # next-year growth this far below the trailing 3y mean -> disruption
+SHORTFALL_PP = 3.0  # next-year growth this far below the trailing 3y mean -> disruption
 INFLATION_ALERT = 10.0  # or next-year inflation above this
 MIN_POPULATION = 500_000  # micro-states have extremely volatile statistics
-FORECAST_YEAR = 2025    # latest complete feature year; forecasts are for the year after
+FORECAST_YEAR = 2025  # latest complete feature year; forecasts are for the year after
 
 
 def macro_features(wdi: pd.DataFrame) -> pd.DataFrame:
@@ -62,7 +61,8 @@ def main() -> None:
 
     # World Bank value first; where it is blank, use the IMF figure
     wdi = pd.read_csv(P / "wdi_country_year.csv").merge(
-        extra[["iso3", "year", "inflation_fill", "gdp_growth_fill"]], on=["iso3", "year"], how="left", validate="1:1")
+        extra[["iso3", "year", "inflation_fill", "gdp_growth_fill"]], on=["iso3", "year"], how="left", validate="1:1"
+    )
     for c in ["inflation", "gdp_growth"]:
         wdi[f"{c}_is_imf"] = wdi[c].isna() & wdi[f"{c}_fill"].notna()
         wdi[c] = wdi[c].fillna(wdi.pop(f"{c}_fill"))

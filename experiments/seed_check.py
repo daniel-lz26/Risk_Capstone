@@ -1,7 +1,7 @@
 """How much do the reported XGBoost / random forest numbers depend on the random seed? (reporting only, nothing is tuned)"""
+
 import sys
 
-import numpy as np
 import pandas as pd
 from sklearn.metrics import f1_score, precision_score, recall_score, roc_auc_score
 
@@ -22,8 +22,17 @@ def run(make, feats, seeds=range(20)):
         pv, pt = fit(tr).predict_proba(va[feats])[:, 1], fit(trva).predict_proba(te[feats])[:, 1]
         t = best_threshold(va[TARGET], pv)
         a = pt >= t
-        out.append([roc_auc_score(va[TARGET], pv), roc_auc_score(y, pt), roc_auc_score(y[calm], pt[calm]),
-                    t, precision_score(y, a), recall_score(y, a), f1_score(y, a)])
+        out.append(
+            [
+                roc_auc_score(va[TARGET], pv),
+                roc_auc_score(y, pt),
+                roc_auc_score(y[calm], pt[calm]),
+                t,
+                precision_score(y, a),
+                recall_score(y, a),
+                f1_score(y, a),
+            ]
+        )
     r = pd.DataFrame(out, columns=["val_auc", "test_auc", "test_auc_infl<=10", "threshold", "precision", "recall", "f1"])
     return " | ".join(f"{c} {r[c].mean():.3f} ({r[c].min():.3f}-{r[c].max():.3f})" for c in r)
 

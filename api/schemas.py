@@ -2,6 +2,7 @@
 SentinX: Pydantic response models. These are the API contract: FastAPI validates every response
 against them and publishes them in the OpenAPI schema at /docs.
 """
+
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -72,19 +73,22 @@ class Attribution(BaseModel):
     units: str
     drivers: list[Driver]
 
+
 # schemas for requests
 # what user sends in (iso3 = country, overrides = the changes)
 class SimulateRequest(BaseModel):
     iso3: str
     overrides: dict[str, float] = Field(
-        description="Feature name -> new value, applied to the country's latest inputs",
-        examples=[{"inflation": 12.0, "unemployment": 9.0}])
+        description="Feature name -> new value, applied to the country's latest inputs", examples=[{"inflation": 12.0, "unemployment": 9.0}]
+    )
+
 
 # one "photo" of the results: score, chance, alert yes/no
 class ScoreSnapshot(BaseModel):
     fragility_score: float = Field(ge=0, le=100)
     alert_prob: float = Field(ge=0, le=1)
     alert: bool
+
 
 # baseline = before photo (real numbers)
 # simulated = after photo ( with user changes)
@@ -98,5 +102,6 @@ class SimulateResult(BaseModel):
     baseline: ScoreSnapshot = Field(description="Model output for the unchanged inputs")
     simulated: ScoreSnapshot = Field(description="Model output with the overrides applied")
     drivers: list[Driver] = Field(description="SHAP drivers of the simulated score, largest first")
+
 
 Metrics = dict[str, Any]  # evaluation report from model/train.py; passed through as-is

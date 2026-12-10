@@ -1,4 +1,5 @@
 """SentinX: per-country endpoints; list, history, forecast and SHAP attribution."""
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from api.data import Store, get_store, records
@@ -28,18 +29,16 @@ def country_history(iso3: str = Depends(valid_iso3), store: Store = Depends(get_
 
 
 @router.get("/{iso3}/forecast", response_model=Forecast)
-def country_forecast(iso3: str = Depends(valid_iso3), horizon: int = Query(1, ge=1, le=2),
-                     store: Store = Depends(get_store)):
+def country_forecast(iso3: str = Depends(valid_iso3), horizon: int = Query(1, ge=1, le=2), store: Store = Depends(get_store)):
     row = store.forecast(iso3, horizon)
     if row is None:
-        raise HTTPException(status_code=404,
-                            detail=f"No {horizon}-year forecast yet; available horizons: {store.horizons()}")
+        raise HTTPException(status_code=404, detail=f"No {horizon}-year forecast yet; available horizons: {store.horizons()}")
     return {**row, "base_year": row["year"], "target_year": row["year"] + horizon}
 
 
 @router.get("/{iso3}/attribution", response_model=Attribution)
-def country_attribution(iso3: str = Depends(valid_iso3),
-                        top: int | None = Query(None, ge=1, description="Only the N largest drivers"),
-                        store: Store = Depends(get_store)):
+def country_attribution(
+    iso3: str = Depends(valid_iso3), top: int | None = Query(None, ge=1, description="Only the N largest drivers"), store: Store = Depends(get_store)
+):
     country = store.latest(1).set_index("iso3").loc[iso3, "country"]
     return {"iso3": iso3, "country": country, **store.attribution(iso3, top)}

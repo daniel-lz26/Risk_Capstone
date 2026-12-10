@@ -8,6 +8,7 @@ The 2022-2024 test years are never read here.
 
 Usage (from repo root): python experiments/reserves.py
 """
+
 import sys
 from pathlib import Path
 
@@ -21,9 +22,11 @@ from train import FEATURES, TARGET, make_xgb  # noqa: E402
 RAW = Path("data/raw/metricshour/metricshour_global_economic_indicators.csv")
 SEEDS = range(20)
 SERIES = ["foreign_reserves_usd", "imports_usd", "external_debt_usd", "gdp_usd"]
-SETS = {"current model": [],
-        "+ import cover": ["import_cover_months"],
-        "+ all reserves/debt": ["import_cover_months", "reserves_pct_gdp", "reserves_change", "ext_debt_pct_gdp"]}
+SETS = {
+    "current model": [],
+    "+ import cover": ["import_cover_months"],
+    "+ all reserves/debt": ["import_cover_months", "reserves_pct_gdp", "reserves_change", "ext_debt_pct_gdp"],
+}
 
 
 def new_features() -> pd.DataFrame:
@@ -33,11 +36,13 @@ def new_features() -> pd.DataFrame:
     full = pd.MultiIndex.from_product([w.index.levels[0], range(2009, 2026)], names=["iso3", "year"])
     w = w.reindex(full)  # no gaps, so shift(1) is always exactly one year
     g = w.groupby("iso3")
-    out = pd.DataFrame({
-        "import_cover_months": w["foreign_reserves_usd"] / (w["imports_usd"] / 12),
-        "reserves_pct_gdp": w["foreign_reserves_usd"] / w["gdp_usd"] * 100,
-        "reserves_change": (w["foreign_reserves_usd"] / g["foreign_reserves_usd"].shift(1) - 1) * 100,
-    })
+    out = pd.DataFrame(
+        {
+            "import_cover_months": w["foreign_reserves_usd"] / (w["imports_usd"] / 12),
+            "reserves_pct_gdp": w["foreign_reserves_usd"] / w["gdp_usd"] * 100,
+            "reserves_change": (w["foreign_reserves_usd"] / g["foreign_reserves_usd"].shift(1) - 1) * 100,
+        }
+    )
     # external debt is published late -> previous year's value
     out["ext_debt_pct_gdp"] = (w["external_debt_usd"] / w["gdp_usd"] * 100).groupby("iso3").shift(1)
     return out.replace([np.inf, -np.inf], np.nan).reset_index()
@@ -50,8 +55,10 @@ def main() -> None:
     print("\nSri Lanka:\n", df[(df.iso3 == "LKA") & df.year.between(2017, 2021)][["year", *cols]].round(1).to_string(index=False))
 
     lab = df[df[TARGET].notna() & (df["year"] != 2019) & (df["year"] <= 2021)]
-    folds = {"walk-forward 2014-18": [(lab[lab.year < y], lab[lab.year == y]) for y in range(2014, 2019)],
-             "validation 2020-21": [(lab[lab.year < 2019], lab[lab.year >= 2020])]}
+    folds = {
+        "walk-forward 2014-18": [(lab[lab.year < y], lab[lab.year == y]) for y in range(2014, 2019)],
+        "validation 2020-21": [(lab[lab.year < 2019], lab[lab.year >= 2020])],
+    }
     rows, per_seed = [], {}
     for name, extra in SETS.items():
         feats = FEATURES + extra
@@ -70,8 +77,17 @@ def main() -> None:
                     per_seed[name, fold, k].append(np.mean(v, axis=0))
     for (name, fold, subset), v in per_seed.items():
         v, base = np.array(v), np.array(per_seed["current model", fold, subset])
-        rows.append({"fold": fold, "rows": subset, "data": name, "roc_auc": v[:, 0].mean(), "pr_auc": v[:, 1].mean(),
-                     "auc_gain": (v - base)[:, 0].mean(), "seeds_better": f"{int(((v - base)[:, 0] > 0).sum())}/{len(v)}"})
+        rows.append(
+            {
+                "fold": fold,
+                "rows": subset,
+                "data": name,
+                "roc_auc": v[:, 0].mean(),
+                "pr_auc": v[:, 1].mean(),
+                "auc_gain": (v - base)[:, 0].mean(),
+                "seeds_better": f"{int(((v - base)[:, 0] > 0).sum())}/{len(v)}",
+            }
+        )
     print("\n", pd.DataFrame(rows).sort_values(["fold", "rows"], kind="stable").round(3).to_string(index=False))
 
 

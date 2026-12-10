@@ -7,6 +7,7 @@ Output: data/processed/wdi_country_year.csv  -> one row per (iso3, year), one co
 Usage (from repo root):
     python pipeline/worldbank.py
 """
+
 import logging
 from pathlib import Path
 
@@ -38,11 +39,14 @@ def load_databank_csv(path: Path) -> pd.DataFrame:
     df = pd.read_csv(path, na_values="..")
     df = df[df["Series Code"].isin(SERIES)]  # also drops the footer rows
     year_cols = [c for c in df.columns if c[:4].isdigit()]
-    long = df.melt(id_vars=["Country Code", "Series Code"], value_vars=year_cols,
-                   var_name="year", value_name="value")
+    long = df.melt(id_vars=["Country Code", "Series Code"], value_vars=year_cols, var_name="year", value_name="value")
     long["year"] = long["year"].str[:4].astype(int)
-    out = (long.pivot_table(index=["Country Code", "year"], columns="Series Code", values="value")
-           .rename(columns=SERIES).reset_index().rename(columns={"Country Code": "iso3"}))
+    out = (
+        long.pivot_table(index=["Country Code", "year"], columns="Series Code", values="value")
+        .rename(columns=SERIES)
+        .reset_index()
+        .rename(columns={"Country Code": "iso3"})
+    )
     out.columns.name = None
     return out
 
@@ -50,6 +54,7 @@ def load_databank_csv(path: Path) -> pd.DataFrame:
 def fetch_wbgapi(codes: list[str]) -> pd.DataFrame:
     """Same series via the World Bank API (fallback / gap filler)."""
     import wbgapi as wb
+
     df = wb.data.DataFrame(codes, time=YEARS, labels=False, columns="series").reset_index()
     df = df.rename(columns={"economy": "iso3", "time": "year", **SERIES})
     df["year"] = df["year"].astype(str).str.replace("YR", "").astype(int)

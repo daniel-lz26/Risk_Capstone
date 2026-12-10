@@ -2,12 +2,14 @@
 SentinX: service layer. Loads the trained XGBoost model (from model/artifacts) once and re-scores feature rows on demand,
 for the what-if simulator. Every other endpoint reads precomputed results from api/data.py.
 """
+
 from functools import lru_cache
 
 import joblib
 import pandas as pd
 
 from api.data import ART, get_store
+
 
 # loading the models
 class Scorer:
@@ -25,10 +27,14 @@ class Scorer:
         sv = pd.Series(self.explainer.shap_values(row)[0], index=row.columns)
         order = sv.abs().sort_values(ascending=False).index
         values = row.iloc[0]
-        drivers = [{"feature": f, "value": None if pd.isna(values[f]) else round(float(values[f]), 3),
-                    "shap": round(float(sv[f]), 3)} for f in order]
-        return {"fragility_score": round(alert_prob * 100, 1),  # the score IS the probability
-                "alert_prob": alert_prob, "alert": alert_prob >= self.threshold, "drivers": drivers}
+        drivers = [{"feature": f, "value": None if pd.isna(values[f]) else round(float(values[f]), 3), "shap": round(float(sv[f]), 3)} for f in order]
+        return {
+            "fragility_score": round(alert_prob * 100, 1),  # the score IS the probability
+            "alert_prob": alert_prob,
+            "alert": alert_prob >= self.threshold,
+            "drivers": drivers,
+        }
+
 
 # build scorer first time then keep hanging back same one
 # models load once, not on every request
