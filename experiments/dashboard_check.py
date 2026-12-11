@@ -1,8 +1,8 @@
 """
 SentinX - browser check of the dashboard in Chrome (Playwright).
 
-Clicks through the dashboard the way a user would: picks countries from the search list and the ranking,
-runs the what-if simulator with changed, unchanged, empty and missing values, and fakes server errors.
+Clicks through the dashboard the way a user would: picks countries from the search list, the Country view list and the
+ranking, runs the what-if simulator with changed, unchanged, empty and missing values, and fakes server errors.
 
 Needs the API running first (from the repo root, in a separate terminal):
     .venv\\Scripts\\python -m uvicorn api.main:app
@@ -61,6 +61,12 @@ def slide(page: Page, feature: str, value: float) -> None:
     page.locator(f"#sim-{feature}").evaluate("(el, v) => { el.value = v; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); }", value)
 
 
+def run_scenario(page: Page) -> None:
+    """Click Run scenario and wait for the score to come back."""
+    with page.expect_response("**/simulate"):
+        page.click("#sim-run")
+
+
 def sim_status(page: Page, expected: str) -> str:
     """Wait until the simulator status contains `expected` and return it."""
     page.wait_for_function(f"document.querySelector('#s-status').textContent.includes({expected!r})", timeout=TIMEOUT_MS)
@@ -100,8 +106,10 @@ def run(url: str, headed: bool, plotly_file: str | None) -> None:
         check("Ranking lists every forecast country", rows == 168, f"{rows} rows")
         stats = page.locator("#stats").inner_text()
         check("Overview shows countries on alert", "/ 168" in stats, stats.replace("\n", " "))
-        check("Alert threshold shown as 29", "Alert at 29" in page.locator("#thr").inner_text())
+        check("Alert threshold shown as 28.7", "Alert at 28.7" in page.locator("#thr").inner_text())
         check("Map is drawn", page.locator("#map.js-plotly-plot").count() == 1)
+        land = page.evaluate("document.getElementById('map').layout.geo.landcolor")
+        check("Map: countries without a forecast are grey", land == "#555555", land)
 
         # ---------- country list (sidebar search) ----------
         search_and_pick(page, "Bolivia")
@@ -114,6 +122,14 @@ def run(url: str, headed: bool, plotly_file: str | None) -> None:
         search_and_pick(page, "lka", use_enter=True)
         wait_for_country(page, "Sri Lanka")
         check("Search list: ISO code + Enter picks Sri Lanka", country_name(page) == "Sri Lanka")
+
+        # ---------- country list (Country view) ----------
+        options = page.locator("#c-pick option").count()
+        check("Country view list has every forecast country", options == 168, f"{options} options")
+        check("Country view list shows the selected country", page.locator("#c-pick").input_value() == "LKA")
+        page.select_option("#c-pick", "BOL")
+        wait_for_country(page, "Bolivia")
+        check("Country view list: picking Bolivia opens it", country_name(page) == "Bolivia")
 
         page.fill("#q", "zzzz")
         check("Search list: no match message", "No match" in page.locator("#results").inner_text())
@@ -139,13 +155,19 @@ def run(url: str, headed: bool, plotly_file: str | None) -> None:
         # ---------- drivers panel ----------
         go_to(page, "drivers")
         check("Score drivers panel shows the selected country", page.locator("#d-title").inner_text() == "Venezuela")
-        check("Score drivers chart has bars", page.locator("#drivers .bars .point").count() >= 5)
+        bars = page.locator("#drivers .bars .point").count()
+        check("Score drivers chart shows the five strongest factors", bars == 5, f"{bars} bars")
+        colors = page.evaluate("document.getElementById('drivers').data[0].marker.color")
+        check("Score drivers: bars are red (raise) or blue (lower)", set(colors) <= {"#ff4d3d", "#4c8dff"}, str(set(colors)))
 
         # ---------- simulator: changed value ----------
         search_and_pick(page, "Bolivia")
         wait_for_country(page, "Bolivia")
         go_to(page, "simulator")
         slide(page, "inflation", 5)
+        status = sim_status(page, "moved")
+        check("Simulator (moved): nothing is scored until Run scenario", sim_score(page) == 79.2, str(sim_score(page)))
+        run_scenario(page)
         status = sim_status(page, "changed")
         check("Simulator (changed): Bolivia inflation 19.5 -> 5 gives 21.7", sim_score(page) == 21.7, f"{sim_score(page)}, {status}")
         check("Simulator (changed): status says 1 indicator changed", "1 indicator changed" in status, status)
@@ -158,7 +180,7 @@ def run(url: str, headed: bool, plotly_file: str | None) -> None:
         # ---------- simulator: empty scenario (nothing changed) ----------
         requests: list[str] = []  # Reset just re-drew the sliders, so none are touched
         page.on("request", lambda r: requests.append(r.url) if r.url.endswith("/simulate") else None)
-        page.locator("#sim-inflation").dispatch_event("change")  # release without moving
+        page.click("#sim-run")  # Run scenario without moving anything
         page.wait_for_timeout(500)
         check("Simulator (empty): no request is sent when nothing changed", not requests, f"{len(requests)} requests")
         check("Simulator (empty): status stays 'No changes yet'", "No changes yet" in page.locator("#s-status").inner_text())
@@ -166,10 +188,10 @@ def run(url: str, headed: bool, plotly_file: str | None) -> None:
         # ---------- simulator: unchanged value (moved, then put back) ----------
         # sliders snap to 0.1 steps, so "back" can be a hair off the stored value (-1.6 vs -1.582); the score must not move
         base = float(base_value(page, "gdp_growth"))
-        with page.expect_response("**/simulate"):
-            slide(page, "gdp_growth", base + 3)
-        with page.expect_response("**/simulate"):
-            slide(page, "gdp_growth", base)
+        slide(page, "gdp_growth", base + 3)
+        run_scenario(page)
+        slide(page, "gdp_growth", base)
+        run_scenario(page)
         page.wait_for_timeout(300)
         check("Simulator (unchanged): moving a slider back keeps score 79.2", sim_score(page) == 79.2, str(sim_score(page)))
 
@@ -180,6 +202,7 @@ def run(url: str, headed: bool, plotly_file: str | None) -> None:
         row = page.locator("#row-gov_debt")
         check("Simulator (missing): Sri Lanka gov debt shows 'no data'", "nodata" in row.get_attribute("class") and "no data" in row.inner_text())
         slide(page, "gov_debt", 120)
+        run_scenario(page)
         status = sim_status(page, "changed")
         check("Simulator (missing): filling a missing value is scored", "1 indicator changed" in status, status)
 
@@ -202,6 +225,7 @@ def run(url: str, headed: bool, plotly_file: str | None) -> None:
         open_dashboard(page, url)
         go_to(page, "simulator")
         slide(page, "inflation", 5)
+        page.click("#sim-run")
         status = sim_status(page, "could not be scored")
         check("Server error on simulate: shows 'could not be scored (500)'", "(500)" in status, status)
         page.close()

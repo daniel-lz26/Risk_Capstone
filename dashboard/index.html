@@ -18,9 +18,11 @@
     --line-strong: #333;
     --hover: #0c0c0c;
     --text: #ededed; --text-2: #a1a1a1; --text-3: #6b6b6b;
-    /* risk scale: low risk fades into the black, high risk glows red */
-    --risk-0: #262626; --risk-1: #4d3332; --risk-2: #86362f; --risk-3: #c8382c; --risk-4: #ff4d3d;
+    /* risk scale: low risk is pale, high risk is dark red (darker = higher risk) */
+    --risk-0: #f3d9d4; --risk-1: #e8968a; --risk-2: #d6513f; --risk-3: #a3241a; --risk-4: #5c0e08;
     --alert: #ff4d3d;
+    --lower: #4c8dff;         /* score drivers: lowers risk */
+    --no-data: #555555;       /* map: countries with no forecast */
     --down: #d4d4d4;          /* SHAP / simulator: lowers risk (kept neutral, color is reserved for risk) */
     --mono: "Roboto Mono", ui-monospace, Menlo, monospace;
     --sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -85,6 +87,10 @@
   .eyebrow { font: 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); margin: 0 0 8px; }
   h1 { font-size: 30px; font-weight: 400; letter-spacing: -0.025em; line-height: 1.15; margin: 0; }
   .lede { color: var(--text-2); max-width: 70ch; margin: 8px 0 0; }
+  .head-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+  .pick { font: 13px var(--sans); color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 6px;
+          padding: 7px 10px; max-width: 240px; cursor: pointer; transition: border-color .2s var(--ease); }
+  .pick:hover, .pick:focus { outline: none; border-color: var(--text-2); }
   .head-links { display: flex; gap: 18px; }
   .head-links a { color: var(--text-2); text-decoration: none; font-size: 13px; border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; transition: color .2s, border-color .2s; }
   .head-links a:hover { color: var(--text); border-color: var(--text); }
@@ -187,6 +193,8 @@
   .btn { font: 13px var(--sans); color: var(--text-2); background: transparent; border: 1px solid var(--line-strong); border-radius: 6px;
          padding: 7px 14px; cursor: pointer; transition: color .2s, border-color .2s, transform .15s; }
   .btn:hover { color: var(--text); border-color: var(--text-2); }
+  .btn.primary { color: var(--bg); background: var(--text); border-color: var(--text); }
+  .btn.primary:hover { background: #fff; border-color: #fff; color: var(--bg); }
   .btn:active { transform: scale(.97); }
   .btn:focus-visible { outline: 1px solid var(--text); outline-offset: 2px; }
 
@@ -280,7 +288,7 @@
       <div class="kpis" id="stats"></div>
       <div class="block" style="border-top:1px solid var(--line)">
         <p class="label">Risk map</p>
-        <p class="sub" id="map-sub">Fragility score (0-100). Click a country to inspect it.</p>
+        <p class="sub" id="map-sub">Fragility score (0-100). Darker = higher risk; grey = no forecast. Click a country to inspect it.</p>
         <div id="map" class="plot fade" style="height:520px"></div>
       </div>
     </section>
@@ -307,7 +315,10 @@
           <p class="eyebrow" id="c-eyebrow">03 / Country</p>
           <h1 id="c-name">-</h1>
         </div>
-        <div class="head-links"><a href="#drivers">Score drivers</a><a href="#simulator">Run a scenario</a></div>
+        <div class="head-tools">
+          <select class="pick" id="c-pick" aria-label="Choose a country"></select>
+          <div class="head-links"><a href="#drivers">Score drivers</a><a href="#simulator">Run a scenario</a></div>
+        </div>
       </div>
       <div class="kpis" id="kpis"></div>
       <div class="split" style="border-top:1px solid var(--line)">
@@ -324,7 +335,10 @@
           <h1 id="sim-title">-</h1>
           <p class="lede" id="sim-sub">Move an indicator and see how the model's score responds.</p>
         </div>
-        <button type="button" class="btn" id="sim-reset">Reset</button>
+        <div class="head-tools">
+          <button type="button" class="btn primary" id="sim-run">Run scenario</button>
+          <button type="button" class="btn" id="sim-reset">Reset</button>
+        </div>
       </div>
       <div class="sim">
         <div class="sim-inputs" id="sim-inputs"></div>
@@ -350,12 +364,12 @@
         <div>
           <p class="eyebrow">05 / Score drivers</p>
           <h1 id="d-title">-</h1>
-          <p class="lede" id="drivers-sub">Top SHAP contributions for the latest year (log-odds).</p>
+          <p class="lede" id="drivers-sub">The five strongest SHAP contributions for the latest year (log-odds).</p>
         </div>
       </div>
       <div class="block">
         <p class="label">SHAP contribution</p>
-        <p class="sub">Red raises the risk score, gray lowers it.</p>
+        <p class="sub">Red raises the risk score, blue lowers it.</p>
         <div id="drivers" class="plot" style="height:400px"></div>
       </div>
     </section>
@@ -506,7 +520,7 @@ function drawMap() {
   }], baseLayout({
     margin: { l: 0, r: 0, t: 0, b: 0 },
     geo: { projection: { type: "natural earth" }, lataxis: { range: [-58, 85] },
-           showframe: false, showcoastlines: false, showland: true, landcolor: "#0e0e0e",
+           showframe: false, showcoastlines: false, showland: true, landcolor: css("--no-data"),
            showcountries: true, countrycolor: "#000", bgcolor: "rgba(0,0,0,0)", showocean: false, showlakes: false },
   }), CFG).then(() => requestAnimationFrame(() => $("map").classList.add("in")));
   const el = $("map");
@@ -531,6 +545,7 @@ $("filter").oninput = drawRank;
 async function select(iso3) {
   if (iso3 === selected && current) return;
   selected = iso3;
+  $("c-pick").value = iso3;
   const s = latest.find(d => d.iso3 === iso3);
   $("current").innerHTML = s ? `<span>${s.country}</span><span class="mono" style="color:${s.alert ? css("--alert") : css("--text-2")}">${fmt(s.fragility_score)}</span>`
                              : `<span>${iso3}</span>`;
@@ -571,13 +586,13 @@ async function select(iso3) {
   }], baseLayout({ hovermode: "x", yaxis: { ...baseLayout().yaxis, rangemode: "tozero" }, xaxis: { ...baseLayout().xaxis, dtick: 2 } }), CFG);
 
   // drivers view
-  const ds = drv.drivers.slice(0, 8).reverse();
+  const ds = drv.drivers.slice(0, 5).reverse();  // the five strongest factors
   const lo = Math.min(0, ...ds.map(d => d.shap)), hi = Math.max(0, ...ds.map(d => d.shap)), pad = (hi - lo) * 0.18 || 0.5;
   $("d-title").textContent = hist.country;
-  $("drivers-sub").textContent = `Top SHAP contributions to the ${drv.year + 1} score, from ${drv.year} data (log-odds).`;
+  $("drivers-sub").textContent = `The five strongest SHAP contributions to the ${drv.year + 1} score, from ${drv.year} data (log-odds).`;
   Plotly.react("drivers", [{
     type: "bar", orientation: "h", y: ds.map(d => nice(d.feature)), x: ds.map(d => d.shap),
-    marker: { color: ds.map(d => d.shap >= 0 ? css("--alert") : "#5a5a5a"), line: { width: 0 } },
+    marker: { color: ds.map(d => d.shap >= 0 ? css("--alert") : css("--lower")), line: { width: 0 } },
     text: ds.map(d => (d.shap >= 0 ? "+" : "") + d.shap.toFixed(2)), textposition: "outside", cliponaxis: false,
     textfont: { family: "Roboto Mono, monospace", size: 11, color: css("--text-2") },
     customdata: ds.map(d => d.value == null ? "n/a" : d.value.toFixed(2)),
@@ -594,10 +609,10 @@ async function select(iso3) {
   }
 }
 
-// ---------------- what-if simulator: sliders, scored on release, only changed inputs go to POST /simulate ----------------
+// ---------------- what-if simulator: sliders, scored with Run scenario, only changed inputs go to POST /simulate ----------------
 const SIM = ["inflation", "gdp_growth", "unemployment", "gov_debt", "current_account"];
 const RANGE = { inflation: [-5, 60, 0.1], gdp_growth: [-20, 20, 0.1], unemployment: [0, 40, 0.1], gov_debt: [0, 250, 1], current_account: [-30, 30, 0.1] };
-let baseScore = null, simSeq = 0, simTimer = null;
+let baseScore = null, simSeq = 0;
 
 function setGauge(id, score) { $(id).style.left = `${Math.min(100, Math.max(0, score))}%`; }
 function fill(el) { el.style.setProperty("--p", `${(el.value - el.min) / (el.max - el.min) * 100}%`); }
@@ -606,7 +621,7 @@ function resetSim() {
   if (!current) return;
   const { hist, drv } = current, h = hist.history, last = h[h.length - 1];
   $("sim-title").textContent = hist.country;
-  $("sim-sub").textContent = `Starting from ${hist.country}'s ${drv.year} values. Release a slider to score the scenario.`;
+  $("sim-sub").textContent = `Starting from ${hist.country}'s ${drv.year} values. Move the sliders, then click Run scenario.`;
   $("sim-inputs").innerHTML = SIM.map(f => {
     const v = drv.drivers.find(d => d.feature === f)?.value;
     let [mn, mx, st] = RANGE[f];
@@ -624,8 +639,10 @@ function resetSim() {
       $("val-" + f).textContent = fmt(el.value);
       $("row-" + f).classList.toggle("changed", el.dataset.base === "" || Math.abs(el.value - el.dataset.base) > 1e-9);
       $("row-" + f).classList.remove("nodata");
+      const n = Object.keys(simOverrides()).length;
+      $("s-status").className = "status";
+      $("s-status").textContent = n ? `${n} indicator${n > 1 ? "s" : ""} moved. Click Run scenario to score.` : "No changes yet";
     };
-    el.onchange = () => { clearTimeout(simTimer); simTimer = setTimeout(runSim, 120); };
   });
   baseScore = last.fragility_score;
   $("g-thr").style.left = `${threshold * 100}%`;
@@ -639,14 +656,21 @@ function resetSim() {
   if ($("v-simulator").classList.contains("active")) countUp($("v-simulator"));
 }
 $("sim-reset").onclick = resetSim;
+$("sim-run").onclick = runSim;
 
-async function runSim() {
-  const iso3 = selected, overrides = {}, seq = ++simSeq;
+// slider values that differ from the country's real value (or fill a missing one)
+function simOverrides() {
+  const overrides = {};
   for (const f of SIM) {
     const el = $("sim-" + f);
-    if (!el.dataset.touched) continue;
+    if (!el || !el.dataset.touched) continue;
     if (el.dataset.base === "" || Math.abs(el.value - el.dataset.base) > 1e-9) overrides[f] = Number(el.value);
   }
+  return overrides;
+}
+
+async function runSim() {
+  const iso3 = selected, overrides = simOverrides(), seq = ++simSeq;
   if (!Object.keys(overrides).length) { resetSim(); return; }
   const prev = Number($("s-sim").textContent) || baseScore;
   $("s-status").className = "status busy"; $("s-status").textContent = "Scoring";  // the first run takes a few seconds while the API loads the model
@@ -693,7 +717,7 @@ function drawMetrics(m) {
   $("m-kpis").innerHTML = `
     <div class="kpi"><div class="v">${num(x.roc_auc, 2)}</div><div class="l">XGBoost test ROC-AUC</div></div>
     <div class="kpi"><div class="v">${num(x.f1, 2)}</div><div class="l">F1 at alert threshold</div></div>
-    <div class="kpi"><div class="v">${num(m.threshold * 100, 0)}</div><div class="l">Alert threshold (score)</div></div>
+    <div class="kpi"><div class="v">${num(m.threshold * 100, 1)}</div><div class="l">Alert threshold (score)</div></div>
     <div class="kpi"><div class="v">${num(m.split.test, 0)}</div><div class="l">Test country-years</div></div>`;
   document.querySelector("#metrics tbody").innerHTML = rows.map(([label, k]) => {
     const t = m.classification[k].test, used = k === "xgboost";
@@ -706,10 +730,12 @@ async function init() {
   try {
     const [lat, cs, metrics] = await Promise.all([get("/heatmap"), get("/countries"), get("/metrics")]);
     latest = lat; countries = cs; threshold = metrics.threshold;
+    $("c-pick").innerHTML = cs.map(c => `<option value="${c.iso3}">${c.country}</option>`).join("");  // /countries is sorted by name
+    $("c-pick").onchange = e => select(e.target.value);
     const y = lat[0]?.year;
     $("f-data").textContent = y; $("f-fc").textContent = y + 1;
-    $("map-sub").textContent = `Fragility score (0-100) for ${y + 1}, from ${y} data. ${lat.filter(d => d.alert).length} of ${lat.length} countries on alert. Click a country to inspect it.`;
-    $("thr").textContent = `Alert at ${Math.round(threshold * 100)} or higher.`;
+    $("map-sub").textContent = `Fragility score (0-100) for ${y + 1}, from ${y} data. Darker = higher risk; grey = no forecast. ${lat.filter(d => d.alert).length} of ${lat.length} countries on alert. Click a country to inspect it.`;
+    $("thr").textContent = `Alert at ${(threshold * 100).toFixed(1)} or higher.`;
     drawStats(lat, metrics); drawMetrics(metrics); drawRank();
     await document.fonts?.ready;  // draw charts after Roboto loads so Plotly sizes its labels with the right font
     drawMap();
