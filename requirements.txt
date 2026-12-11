@@ -1,5 +1,4 @@
 pandas
-openpyxl
 country_converter
 wbgapi
 scikit-learn
