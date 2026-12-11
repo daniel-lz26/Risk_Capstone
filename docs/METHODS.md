@@ -143,17 +143,6 @@ ACLED, they narrowly pass (+0.002 and +0.015). We still left them out: +0.002 is
   fixed the gap-filling, made the logistic baseline robust to hyperinflation, and re-ran. Tree-model settings were not
   changed in response to test results.
 - **One-year forecasts only.** The two-year forecast is not built yet.
-
-## 8. Questions to be ready for
-
-- **Why XGBoost and not random forest?** XGBoost was our planned model, chosen before testing. The two are about equal: over 20
-  seeds random forest averages 0.849 and XGBoost 0.844. Switching afterwards would be picking a winner with the answers in hand.
-- **Why is there no unrest data?** We tested ACLED. It did not improve the model, and its license does not allow this use.
-- **Why not a random train/test split?** It would let the model learn from 2023 to "predict" 2022.
-- **Isn't it just predicting inflation?** Partly, and we measured it (section 6). Where inflation is still low, the naive
-  rule is near a coin flip (0.55) and the model reaches 0.73 (0.72 averaged over 20 seeds).
-- **Why is North Korea missing?** It has no published growth or inflation data, so any score would be invented.
-
 ## Sources
 
 Full list, with references to paste into the report: [DATA_SOURCES.md](DATA_SOURCES.md)

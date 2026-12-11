@@ -29,11 +29,6 @@ def records(df: pd.DataFrame) -> list[dict]:
 class Store:
     def __init__(self) -> None:
         self.pred = pd.read_csv(PROCESSED / "predictions.csv")
-        # TODO: Our proposal says API should support 2-year forecasts and a "range"
-        # around each score. Our data doesn't have those yet, so these lines
-        # add 2 empty-ish columns to the data so the API has the right shape.
-        # This is temporary.
-        # Fill the columns the API contract expects until the model output includes them.
         if "horizon" not in self.pred:
             self.pred["horizon"] = 1
         for col in ["score_lo", "score_hi"]:
